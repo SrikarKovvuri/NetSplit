@@ -54,9 +54,11 @@ Run that command on the login node, then:
     # Run setup inside an allocation; the preparation job also stages weights.
     campaign="/insomnia001/depts/edu/users/$USER/netsplit-$(date -u +%Y%m%dT%H%M%SZ)"
     mkdir -p "$campaign"
-    sbatch scripts/prepare.sbatch "$campaign"
+    prep=$(sbatch --parsable scripts/prepare.sbatch "$campaign")
+    sbatch --dependency=afterok:$prep scripts/campaign.sbatch "$campaign" sweep
 
-Wait for NETSPLIT_SMOKE_COMPLETE in the preparation log. The model path is saved
+Preparation uses a CPU-only allocation. Wait for NETSPLIT_ASSETS_READY in its log;
+the dependent two-GPU campaign then performs smoke/correctness before expansion. The model path is saved
 in $campaign/manifests/model-path.txt. Then set NETSPLIT_RUNTIME=$campaign/runtime,
 NETSPLIT_RESULTS=$campaign/runs, and NETSPLIT_MODEL to the saved model path.
 
