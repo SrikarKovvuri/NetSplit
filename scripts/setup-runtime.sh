@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Dependencies only: no GPU computations, no new container pull.
 set -euo pipefail
+: "${SLURM_JOB_ID:?Run dependency preparation inside a Slurm allocation}"
 root=$(pwd -P)
 image=${NETSPLIT_SIF:-"$HOME/vllm-runtime/containers/vllm.sif"}
 runtime=${NETSPLIT_RUNTIME:-"$HOME/netsplit-runtime"}

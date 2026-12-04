@@ -51,7 +51,14 @@ The packager prints the exact mkdir/tar/cd command for its source snapshot.
 Run that command on the login node, then:
 
     bash scripts/probe-hpc.sh
-    bash scripts/setup-runtime.sh
+    # Run setup inside an allocation; the preparation job also stages weights.
+    campaign="/insomnia001/depts/edu/users/$USER/netsplit-$(date -u +%Y%m%dT%H%M%SZ)"
+    mkdir -p "$campaign"
+    sbatch scripts/prepare.sbatch "$campaign"
+
+Wait for NETSPLIT_SMOKE_COMPLETE in the preparation log. The model path is saved
+in $campaign/manifests/model-path.txt. Then set NETSPLIT_RUNTIME=$campaign/runtime,
+NETSPLIT_RESULTS=$campaign/runs, and NETSPLIT_MODEL to the saved model path.
 
 The setup reuses $HOME/vllm-runtime/containers/vllm.sif and creates an isolated
 venv over its existing PyTorch. It installs the pinned Transformers interface
