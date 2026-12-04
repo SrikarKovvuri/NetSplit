@@ -14,6 +14,18 @@ from .runner import FixedSplit, Injector
 from .workload import make_workload
 
 
+def next_matrix_size(means):
+    """Propose a new measurement, never infer or report an unmeasured slowdown."""
+    best = min(means, key=lambda size: abs(means[size] - 1.5))
+    # GEMM work scales approximately as n^3; the proposal is still measured.
+    estimate = best * (0.5 / max(0.01, means[best] - 1)) ** (1 / 3)
+    proposal = max(128, min(8192, round(estimate / 128) * 128))
+    available = [s for s in range(128, 8193, 128) if s not in means]
+    if not available:
+        raise RuntimeError("All bounded calibration dimensions have been tested")
+    return min(available, key=lambda s: abs(s - proposal))
+
+
 class Campaign:
     def __init__(self, model, tokenizer, metadata, output, seed=1234, matrix_dtype="bfloat16"):
         self.model, self.tokenizer, self.metadata = model.cpu(), tokenizer, metadata
@@ -52,9 +64,16 @@ class Campaign:
         return RunConfig(seed=self.seed, matrix_dtype=self.matrix_dtype, **kwargs)
 
     def calibrate(self, sizes):
-        # Reference is B=4, prompt=128, split=14, 128 output tokens, 3 paired trials.
-        rows = []
-        for size in sizes:
+        # Reference: B4, P128, split14, O128. Three pairs for every tested size.
+        rows, means = [], {}
+        candidates = list(dict.fromkeys(sizes))
+        if not candidates or any(s < 1 or s > 8192 for s in candidates):
+            raise ValueError("Calibration sizes must be in [1,8192]")
+        initial_count = len(candidates)
+        for index in range(initial_count + 3):
+            size = candidates[index] if index < len(candidates) else next_matrix_size(means)
+            if size not in candidates:
+                candidates.append(size)
             for trial in range(3):
                 order = ["healthy", "always"] if trial % 2 == 0 else ["always", "healthy"]
                 values = {}
@@ -66,15 +85,18 @@ class Campaign:
                              "ratio": values["always"]["gpu0_ms"] / values["healthy"]["gpu0_ms"]})
                 write_json(self.output / "calibration.json", {"reference": "14/14 B4 P128 O128",
                            "target_ratio": 1.5, "trials": rows})
-        means = {s: statistics.mean(r["ratio"] for r in rows if r["size"] == s) for s in sizes}
-        chosen = min(sizes, key=lambda s: abs(means[s]-1.5))
+            means[size] = statistics.mean(r["ratio"] for r in rows if r["size"] == size)
+            if index >= initial_count - 1 and any(1.35 <= r <= 1.65 for r in means.values()):
+                break
+        chosen = min(means, key=lambda s: abs(means[s]-1.5))
         report = {"reference": "14/14 B4 P128 O128", "target_ratio": 1.5,
                   "accepted_ratio_range": [1.35, 1.65], "chosen_size": chosen,
                   "matrix_dtype": self.matrix_dtype, "mean_ratios": means, "trials": rows,
+                  "refinement": "At most three measured refinements after the initial grid; max size 8192",
                   "passed": 1.35 <= means[chosen] <= 1.65}
         write_json(self.output / "calibration.json", report)
         if not report["passed"]:
-            raise RuntimeError("Calibration missed 35-65% overhead; inspect calibration.json and adjust --matrix-sizes")
+            raise RuntimeError("Calibration missed 35-65% overhead after refinement; inspect calibration.json")
         self.manifest["calibration"] = report
         self.save()
         return chosen

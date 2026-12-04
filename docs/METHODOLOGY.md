@@ -94,8 +94,10 @@ matrix dimension in 256,512,768,1024,1536,2048,3072, run three healthy/always-
 injected pairs (alternating pair order). Every pair uses the same scratch
 buffers, dtype, prompt and output length. Select the dimension whose mean GPU0
 stage ratio is closest to 1.5, accepting only 1.35–1.65. If none qualifies,
-the campaign stops with all measurements saved; rerun with --matrix-sizes
-around the observed crossover. Severity comes from dimension/dtype, never from
+up to three additional dimensions are proposed using approximate cubic GEMM
+scaling, then actually measured with three paired trials each. Proposals are
+bounded at 8192. If refinement still misses, the campaign stops with all
+measurements saved; rerun with --matrix-sizes around the observed crossover. Severity comes from dimension/dtype, never from
 changing the timer duration. The chosen dimension and dtype are frozen.
 
 Warmup executes normal layers and dummy GEMMs even in healthy controls, then
