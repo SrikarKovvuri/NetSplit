@@ -37,6 +37,10 @@ two visible RTX A6000 devices.
 
 ## Insomnia: copy-paste workflow
 
+For an attended campaign, use the [WSL SSH socket workflow](docs/WSL_ACCESS.md)
+so uploads, Slurm submission and monitoring reuse one password/Duo login.
+[Current campaign status](results/STATUS.md) records actual job progress.
+
 These Slurm defaults come from the accessible TokenFlow scripts, not a new
 validation of current cluster policy: account edu, partition burst, QoS burst,
 gres gpu:A6000:2, Apptainer module apptainer/1.4.5. Override sbatch flags if the

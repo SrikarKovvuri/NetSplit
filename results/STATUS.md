@@ -1,4 +1,28 @@
-# Execution status — December 3, 2026
+# NetSplit execution status
+
+## Current cluster state — December 3, 2026, 10:00 p.m. Eastern
+
+Authenticated WSL access is working. The existing TokenFlow SIF was verified
+present. The checked caches contain 0.5B/14B models but no requested 1.5B snapshot.
+
+- Original combined preparation/smoke job 14246232 was cancelled while pending;
+  it performed no GPU work.
+- CPU-only asset preparation job 14246419 is running on Insomnia. It installs
+  the pinned Transformers adapter and stages an immutable 1.5B snapshot.
+- Two-A6000 campaign job 14246420 is queued after successful preparation.
+  It runs healthy14 smoke, real-checkpoint correctness, calibration, and the
+  paired trace gates before expanding to the complete three-trial sweep.
+- Every schedulable A6000 was allocated at inspection; the scheduler's initial
+  estimate for a GPU pair was December 5. Queue estimates are not guarantees.
+- Actual two-GPU benchmark runs completed: **0**.
+
+The frozen launch source is commit 9c5165ec3917617b5ebf245d99cc4c49c1c4ddda.
+The campaign directory is
+/insomnia001/depts/edu/users/srk2211/netsplit-20261204T025344Z.
+Preparation/campaign logs and source manifests remain there. No measurements,
+plots, split winners or speedups are claimed until the GPU validation succeeds.
+
+## Earlier local validation and access history
 
 No actual two-GPU run was performed. No GPU performance numbers, measured split
 winner, calibration severity, or placement savings are available yet. The
