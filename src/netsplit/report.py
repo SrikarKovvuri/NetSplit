@@ -32,7 +32,12 @@ def load_runs(root):
     return manifest, runs
 
 
-def trace_figure(runs, path):
+def hardware_label(manifest):
+    names = manifest.get("gpu_names", [])
+    return " + ".join(names) if names else "GPU model not recorded"
+
+
+def trace_figure(runs, path, hardware="GPU model not recorded"):
     chosen = {}
     for _, r, trace in runs:
         c = r["config"]
@@ -59,7 +64,7 @@ def trace_figure(runs, path):
         c = r["config"]
         axes[0, col].set_title(f"{condition}: 14/14, B{c['batch']}, P{c['prompt_tokens']}, trial 0")
         axes[1, col].set_xlabel("Seconds after decode starts")
-    fig.suptitle("Actual two-GPU traces; GPU 1 stage excludes upstream waiting")
+    fig.suptitle(f"{hardware}\nGPU 1 stage excludes upstream waiting")
     fig.tight_layout()
     fig.savefig(path, dpi=180)
     plt.close(fig)
@@ -103,6 +108,7 @@ def active_comparison(runs):
 def report(root):
     root = Path(root)
     manifest, runs = load_runs(root)
+    hardware = hardware_label(manifest)
     if not runs:
         raise ValueError("No accepted measured runs; no benchmark numbers or figures")
     grouped = defaultdict(list)
@@ -128,11 +134,11 @@ def report(root):
         ax.set_ylabel("Decode tokens/s")
         ax.grid(alpha=.2)
         ax.legend()
-    fig.suptitle("Whole-decode throughput, mean ± sample SD\nHealthy and sustained use matched output lengths")
+    fig.suptitle(f"{hardware}: whole-decode throughput, mean ± sample SD\nHealthy and sustained use matched output lengths")
     fig.tight_layout()
     fig.savefig(root / "throughput-by-split.png", dpi=180)
     plt.close(fig)
-    trace_figure(runs, root / "slowdown-recovery.png")
+    trace_figure(runs, root / "slowdown-recovery.png", hardware)
     active_report = active_comparison(runs)
     write_json(root / "active-placement-comparison.json", active_report)
     savings, effects = [], []
@@ -172,7 +178,7 @@ def report(root):
                 "completed_trials": len(grouped.get(k, []))}
                for k in sorted(expected) if len(grouped.get(k, [])) < 3]
     write_json(root / "gaps.json", missing)
-    lines = ["# NetSplit Step 1 measured results", "",
+    lines = ["# NetSplit Step 1 measured results", "", f"Hardware: {hardware}.", "",
         f"Campaign: {manifest['status']}. Accepted runs: {len(runs)}. Incomplete cells: {len(missing)}.",
         "All included timings are actual two-GPU Slurm runs. Variation is sample SD across trials.", "",
         "![Matched throughput](throughput-by-split.png)", "", "![Recovery](slowdown-recovery.png)", "",

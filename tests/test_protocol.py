@@ -164,3 +164,32 @@ def test_full_report_on_explicit_synthetic_fixture(tmp_path):
     active = json.loads((tmp_path / "active-placement-comparison.json").read_text(encoding="utf-8"))
     assert len(active["summary"]) == 3
     assert all(x["batch_step_ms"]["n"] == 3 for x in active["summary"])
+
+@pytest.mark.parametrize("expected,names,accepted", [
+    ("RTX A6000", ["NVIDIA RTX A6000"] * 2, True),
+    ("L40S", ["NVIDIA L40S"] * 2, True),
+    ("RTX A6000", ["NVIDIA L40S"] * 2, False),
+    ("L40S", ["NVIDIA L40"] * 2, False),
+    ("L40S", ["NVIDIA L40S", "NVIDIA RTX A6000"], False),
+])
+def test_allocation_requires_selected_hardware(monkeypatch, expected, names, accepted):
+    import torch
+    monkeypatch.setenv("SLURM_JOB_ID", "fixture")
+    monkeypatch.setenv("SLURM_JOB_NUM_NODES", "1")
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 2)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda i: names[i])
+    if accepted:
+        require_allocation(expected)
+        monkeypatch.setenv("SLURM_JOB_NUM_NODES", "2")
+        with pytest.raises(RuntimeError, match="one node"):
+            require_allocation(expected)
+    else:
+        with pytest.raises(RuntimeError, match="Expected two"):
+            require_allocation(expected)
+
+
+def test_report_hardware_label():
+    from netsplit.report import hardware_label
+    assert hardware_label({"gpu_names": ["NVIDIA L40S"] * 2}) == "NVIDIA L40S + NVIDIA L40S"
+    assert hardware_label({}) == "GPU model not recorded"

@@ -37,7 +37,8 @@ class Campaign:
         self.manifest = {"status": "running", "accepted_runs": self.accepted, "failed_attempts": [],
                          "planned_splits": [14, 16, 12], "planned_batches": [1, 2, 4, 8],
                          "planned_prompt_tokens": [128, 512], "trials": 3,
-                         "seed": seed, "matrix_dtype": matrix_dtype}
+                         "seed": seed, "matrix_dtype": matrix_dtype,
+                         "gpu_names": metadata["gpu_names"]}
         self.save()
 
     def save(self):
@@ -159,9 +160,9 @@ class Campaign:
             size = self.calibrate(sizes)
             # One full paired workload must pass before expansion.
             preview = self.paired(4, 128, size, [14], "preview")
-            from .report import trace_figure
+            from .report import hardware_label, trace_figure
             trace_figure([(self.output / n, r, t) for n, r, t in preview],
-                         self.output / "preview-traces.png")
+                         self.output / "preview-traces.png", hardware_label(self.manifest))
             if mode == "sweep":
                 for batch in (1, 2, 4, 8):
                     for prompt in (128, 512):

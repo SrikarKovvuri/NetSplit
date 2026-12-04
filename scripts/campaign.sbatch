@@ -13,9 +13,11 @@ set -euo pipefail
 : "${SLURM_JOB_ID:?Submit with sbatch}"
 campaign=${1:?Absolute campaign directory}
 mode=${2:-sweep}
+shift
+if (( $# )); then shift; fi
 export NETSPLIT_RUNTIME="$campaign/runtime"
 export NETSPLIT_RESULTS="$campaign/runs"
 export NETSPLIT_MODEL
 NETSPLIT_MODEL=$(cat "$campaign/manifests/model-path.txt")
 cd "${SLURM_SUBMIT_DIR:?}"
-bash scripts/step1.sbatch "$mode"
+bash scripts/step1.sbatch "$mode" "$@"

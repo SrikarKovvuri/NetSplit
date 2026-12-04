@@ -1,7 +1,7 @@
 # NetSplit — Step 1
 
 Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
-RTX A6000 GPUs on one Columbia Insomnia Slurm node. No migration, controller,
+matching RTX A6000 or L40S GPUs on one Columbia Insomnia Slurm node. No migration, controller,
 serving API, tensor parallelism, or crash recovery.
 
 **Validation status:** CPU-only tiny Qwen2 correctness checks pass. No actual
@@ -33,7 +33,7 @@ Options also include --dtype, --trial, --warmup, and --revision.
 Existing local checkpoint directories and locally cached hub snapshots are
 preferred. Downloads are disabled unless --allow-download and --revision are
 explicitly provided. GPU commands require SLURM_JOB_ID, one node, and exactly
-two visible RTX A6000 devices.
+two visible GPUs matching --gpu-model (default "RTX A6000"; also "L40S").
 
 ## Insomnia: copy-paste workflow
 
@@ -60,6 +60,16 @@ Run that command on the login node, then:
     mkdir -p "$campaign"
     prep=$(sbatch --parsable scripts/prepare.sbatch "$campaign")
     sbatch --dependency=afterok:$prep scripts/campaign.sbatch "$campaign" sweep
+
+For the L40S campaign, override the Slurm GPU resource and the runtime guard together:
+
+    sbatch --gres=gpu:l40s:2 --mem=24G scripts/campaign.sbatch "$campaign" sweep --gpu-model L40S
+
+This runs both full experiments: A (72 healthy trials) and B (216 matched
+healthy/brief/sustained trials), plus calibration and validation. The injector
+is calibrated afresh on the selected hardware; its measured matrix size stays
+fixed throughout that campaign. Actual GPU names label the manifest, report,
+and figures. L40S measurements are a separate hardware baseline, not A6000 results.
 
 Preparation uses a CPU-only allocation. Wait for NETSPLIT_ASSETS_READY in its log;
 the dependent two-GPU campaign then performs smoke/correctness before expansion. The model path is saved
