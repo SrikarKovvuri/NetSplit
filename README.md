@@ -1,0 +1,143 @@
+# NetSplit — Step 1
+
+Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
+RTX A6000 GPUs on one Columbia Insomnia Slurm node. No migration, controller,
+serving API, tensor parallelism, or crash recovery.
+
+**Validation status:** CPU-only tiny Qwen2 correctness checks pass. No actual
+two-GPU benchmark has run in this checkout. See [results/STATUS.md](results/STATUS.md).
+Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
+
+## Entry points
+
+Python 3.10+, CUDA-enabled PyTorch 2.5 or later, and **Transformers 4.46.3**.
+The explicit layer runner uses that pinned version's Qwen2/cache interface.
+The local CPU validation used PyTorch 2.5.1+cpu. Cluster PyTorch compatibility
+must pass the GPU smoke/correctness gates before a sweep is accepted.
+
+With dependencies available:
+
+    python -m pip install -e ".[test]"
+    python -m netsplit.cli cpu-check --output results/cpu-check
+    python -m pytest -q
+
+The packaged HPC path uses PYTHONPATH=src instead of installing the project.
+A single run, **inside the two-GPU Slurm allocation**, is:
+
+    python -m netsplit.cli run --model "$NETSPLIT_MODEL" --output results/single-14 \
+      --split 14 --batch 4 --prompt-tokens 128 --output-tokens 256 \
+      --condition healthy --matrix-size 1024 --matrix-dtype bfloat16 --seed 1234
+
+The 1024 matrix here is an uncalibrated smoke parameter, not a claimed severity.
+Options also include --dtype, --trial, --warmup, and --revision.
+Existing local checkpoint directories and locally cached hub snapshots are
+preferred. Downloads are disabled unless --allow-download and --revision are
+explicitly provided. GPU commands require SLURM_JOB_ID, one node, and exactly
+two visible RTX A6000 devices.
+
+## Insomnia: copy-paste workflow
+
+These Slurm defaults come from the accessible TokenFlow scripts, not a new
+validation of current cluster policy: account edu, partition burst, QoS burst,
+gres gpu:A6000:2, Apptainer module apptainer/1.4.5. Override sbatch flags if the
+account's current allocation requires it.
+
+From a local PowerShell terminal, complete password/Duo yourself when prompted:
+
+    .\scripts\package-hpc.ps1 -Login srk2211@insomnia.rcs.columbia.edu
+    ssh srk2211@insomnia.rcs.columbia.edu
+
+The packager prints the exact mkdir/tar/cd command for its source snapshot.
+Run that command on the login node, then:
+
+    bash scripts/probe-hpc.sh
+    bash scripts/setup-runtime.sh
+
+The setup reuses $HOME/vllm-runtime/containers/vllm.sif and creates an isolated
+venv over its existing PyTorch. It installs the pinned Transformers interface
+without modifying the SIF or TokenFlow's serving environment. Internet/wheel
+access is needed for this one-time dependency setup. NETSPLIT_SIF and
+NETSPLIT_RUNTIME can override those paths.
+
+Inspect the probe's config.json candidates. The old TokenFlow model is **14B**;
+it is not a substitute for this experiment. Set the verified 1.5B checkpoint:
+
+    export NETSPLIT_MODEL="$HOME/vllm-runtime/models/qwen2.5-1.5b-instruct"
+    test -r "$NETSPLIT_MODEL/config.json"
+
+That is a candidate path, not a remotely verified existing directory.
+If absent, obtain an immutable Qwen/Qwen2.5-1.5B-Instruct snapshot first
+(roughly 3 GB of bfloat16 weights plus tokenizer/config files). A native
+Hugging Face snapshots/COMMIT directory is supported, with its blobs directory
+mounted too. All weight and config hashes are logged, including local copies
+that lack revision metadata.
+
+Smoke run (healthy 14/14 first, then real-checkpoint correctness for all splits):
+
+    sbatch --time=00:30:00 scripts/step1.sbatch smoke
+
+Full ordered sweep (also repeats smoke and correctness before calibration):
+
+    sbatch --time=06:00:00 scripts/step1.sbatch sweep
+
+For only calibration plus the first three-trial healthy/brief/sustained group:
+
+    sbatch --time=02:00:00 scripts/step1.sbatch paired
+
+A full sweep contains 72 short healthy trials and 216 timed paired trials,
+plus correctness, calibration, pilots, and a nine-run preview. Runtime depends
+on measured speed, queue availability and reruns; six hours is a request, not
+a guaranteed completion time. Results persist under results/job-JOBID/campaign.
+A failed or timed-out job does not erase completed runs.
+
+Inspect:
+
+    squeue -u "$USER"
+    tail -f slurm-JOBID.out
+
+Generate the report again after copying results to a machine with dependencies:
+
+    python -m netsplit.cli report --output results/job-JOBID/campaign
+
+## What is measured
+
+- Python indices [:14]/[14:], [:16]/[16:], and [:12]/[12:] implement the report's
+  one-based 14/14, 16/12, and 12/16 splits.
+- Embeddings/rotary preparation stay on GPU 0; normalization/head stay on GPU 1.
+  A tied head is cloned into an equal frozen weight replica on GPU 1.
+- Every layer retains its K/V tensors on its owner. Runtime parameter/buffer
+  placement and all 28 cache devices/dtypes are verified and logged.
+- Distinct tokenized prompts are saved exactly and reused across paired runs.
+  EOS is ignored; every row generates exactly the configured number of tokens.
+  The first token comes from prefill; the remaining N-1 are cached decode steps.
+- Both GPUs execute sequential stages for each batch. A batch of B is B active
+  requests, not B independent benchmark runs or a pipeline of microbatches.
+- Healthy controls allocate the same injector scratch buffers. When active, one
+  preallocated torch.mm(out=...) executes after every GPU 0 layer on its stream.
+- Decode begins after warmup and prefill. Brief and sustained gates use a host
+  monotonic clock at each synchronized token step: [10,11) and [10,40) seconds.
+  CUDA events record the first and last actual injected operations. Whole-step
+  gating can cross a requested boundary by about one batch step; logs expose it.
+- GPU 1 timing starts after boundary/metadata copies finish. Its compute metric
+  excludes waiting for GPU 0. Layers 13–14 and 15–16 have group event boundaries;
+  injected work is included. There is no per-layer timing synchronization.
+- Host token delivery synchronizes once per batch step so queued GPU work cannot
+  drift away from the wall-clock injection schedule. Trace event times are
+  resolved after the timed run. Token delivery means token IDs ready in host
+  memory, not network serving or text detokenization.
+
+See [docs/METHODOLOGY.md](docs/METHODOLOGY.md) for metric intervals, calibration,
+matching, tolerances, output schema and interpretation.
+
+## Deliverables produced by a successful campaign
+
+Each run preserves config.json, workload.json, metadata.json, result.json and
+trace.jsonl. The campaign also preserves correctness.json, calibration.json,
+trace-check JSON, a manifest of accepted/abandoned runs, and gaps.json.
+
+The report writes throughput-by-split.png (mean ± sample SD across three trials)
+and slowdown-recovery.png (both brief and sustained traces). summary.json,
+slowdown-effects.json, active-placement-comparison.json and placement-savings.json support comparison by batch,
+prompt size, split, condition and trial. REPORT.md states which split had the
+highest observed mean and the matched milliseconds saved by already using
+12/16 instead of 14/14. No figures or winners are fabricated if GPU data is absent.

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netsplit"
+version = "0.1.0"
+description = "Fixed transformer layer placement experiments for two GPUs"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5,<3", "transformers==4.46.3", "safetensors>=0.4", "numpy>=1.24", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+netsplit = "netsplit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

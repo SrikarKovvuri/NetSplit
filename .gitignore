@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.cache/
+dist/
+results/*
+!results/local-validation/
+!results/STATUS.md
+.tmp/

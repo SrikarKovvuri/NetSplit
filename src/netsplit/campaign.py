@@ -1,0 +1,195 @@
+"""Ordered experiment campaign with calibration and completeness gates."""
+from dataclasses import replace
+import gc
+import math
+from pathlib import Path
+import random
+import statistics
+
+import torch
+
+from .benchmark import RunConfig, run, write_json
+from .correctness import check
+from .runner import FixedSplit, Injector
+from .workload import make_workload
+
+
+class Campaign:
+    def __init__(self, model, tokenizer, metadata, output, seed=1234, matrix_dtype="bfloat16"):
+        self.model, self.tokenizer, self.metadata = model.cpu(), tokenizer, metadata
+        self.output = Path(output)
+        self.output.mkdir(parents=True, exist_ok=False)
+        self.seed, self.matrix_dtype = seed, matrix_dtype
+        self.counter, self.accepted = 0, []
+        self.workloads = {}
+        self.manifest = {"status": "running", "accepted_runs": self.accepted, "failed_attempts": [],
+                         "planned_splits": [14, 16, 12], "planned_batches": [1, 2, 4, 8],
+                         "planned_prompt_tokens": [128, 512], "trials": 3,
+                         "seed": seed, "matrix_dtype": matrix_dtype}
+        self.save()
+
+    def save(self):
+        write_json(self.output / "manifest.json", self.manifest)
+
+    def execute(self, cfg):
+        import copy
+        key = cfg.batch, cfg.prompt_tokens
+        if key not in self.workloads:
+            self.workloads[key] = make_workload(self.tokenizer, [cfg.prompt_tokens]*cfg.batch, self.seed)
+        name = f"{self.counter:04d}-{cfg.purpose}-s{cfg.split}-b{cfg.batch}-p{cfg.prompt_tokens}-{cfg.condition}-t{cfg.trial}"
+        self.counter += 1
+        inj = Injector(cfg.matrix_size, getattr(torch, cfg.matrix_dtype), "cuda:0")
+        runner = FixedSplit(copy.deepcopy(self.model), cfg.split, injector=inj)
+        try:
+            result, trace = run(runner, cfg, self.workloads[key], self.metadata, self.output / name)
+            return name, result, trace
+        finally:
+            del runner, inj
+            gc.collect()
+            torch.cuda.empty_cache()
+
+    def config(self, **kwargs):
+        return RunConfig(seed=self.seed, matrix_dtype=self.matrix_dtype, **kwargs)
+
+    def calibrate(self, sizes):
+        # Reference is B=4, prompt=128, split=14, 128 output tokens, 3 paired trials.
+        rows = []
+        for size in sizes:
+            for trial in range(3):
+                order = ["healthy", "always"] if trial % 2 == 0 else ["always", "healthy"]
+                values = {}
+                for condition in order:
+                    name, result, _ = self.execute(self.config(matrix_size=size, trial=trial,
+                        output_tokens=128, condition=condition, purpose="calibration"))
+                    values[condition] = {"path": name, "gpu0_ms": result["mean_gpu0_stage_ms"]}
+                rows.append({"size": size, "trial": trial, **values,
+                             "ratio": values["always"]["gpu0_ms"] / values["healthy"]["gpu0_ms"]})
+                write_json(self.output / "calibration.json", {"reference": "14/14 B4 P128 O128",
+                           "target_ratio": 1.5, "trials": rows})
+        means = {s: statistics.mean(r["ratio"] for r in rows if r["size"] == s) for s in sizes}
+        chosen = min(sizes, key=lambda s: abs(means[s]-1.5))
+        report = {"reference": "14/14 B4 P128 O128", "target_ratio": 1.5,
+                  "accepted_ratio_range": [1.35, 1.65], "chosen_size": chosen,
+                  "matrix_dtype": self.matrix_dtype, "mean_ratios": means, "trials": rows,
+                  "passed": 1.35 <= means[chosen] <= 1.65}
+        write_json(self.output / "calibration.json", report)
+        if not report["passed"]:
+            raise RuntimeError("Calibration missed 35-65% overhead; inspect calibration.json and adjust --matrix-sizes")
+        self.manifest["calibration"] = report
+        self.save()
+        return chosen
+
+    def pilot_length(self, batch, prompt, size, splits):
+        seconds = []
+        for split in splits:
+            _, r, _ = self.execute(self.config(split=split, batch=batch, prompt_tokens=prompt,
+                                    output_tokens=256, matrix_size=size, purpose="pilot"))
+            seconds.append(r["decode_elapsed_s"] / 255)
+        # Fastest observed placement estimates minimum duration of matched runs.
+        return max(256, math.ceil(55 / min(seconds)) + 1)
+
+    def paired(self, batch, prompt, size, splits, purpose):
+        length = self.pilot_length(batch, prompt, size, splits)
+        for attempt in range(4):
+            if length + prompt > self.model.config.max_position_embeddings:
+                raise RuntimeError("Long workload exceeds context limit; cannot cover slowdown/recovery")
+            group = []
+            cells = [(s, c, t) for t in range(3) for s in splits
+                     for c in ("healthy", "brief", "sustained")]
+            random.Random(self.seed + batch + prompt + attempt).shuffle(cells)
+            for split, condition, trial in cells:
+                name, result, trace = self.execute(self.config(split=split, batch=batch,
+                    prompt_tokens=prompt, output_tokens=length, condition=condition,
+                    matrix_size=size, trial=trial, purpose=purpose))
+                group.append((name, result, trace))
+            complete = all(r["coverage"]["complete"] and r["decode_elapsed_s"] >= 45
+                           for _, r, _ in group)
+            if complete:
+                checks = inspect_pairs(group)
+                write_json(self.output / f"trace-check-{purpose}-b{batch}-p{prompt}.json", checks)
+                if not checks["passed"]:
+                    raise RuntimeError("Paired trace/output validation failed; inspect trace-check JSON before sweep")
+                self.accepted.extend(name for name, _, _ in group)
+                self.save()
+                return group
+            self.manifest["failed_attempts"].append({"batch": batch, "prompt": prompt,
+                "output_tokens": length, "runs": [name for name, _, _ in group],
+                "reason": "At least one incomplete duration/recovery. Entire matched group rerun."})
+            self.save()
+            length *= 2
+        raise RuntimeError("No complete paired workload after four length attempts")
+
+    def run(self, mode, sizes):
+        size = sizes[0]
+        try:
+            # Required first healthy 14/14 run, then all-placement correctness.
+            self.execute(self.config(matrix_size=size, output_tokens=32, purpose="smoke"))
+            correctness = check(self.model, {
+                "equal": make_workload(self.tokenizer, [32]*4, self.seed),
+                "left_padded": make_workload(self.tokenizer, [13, 24, 37, 49], self.seed)},
+                devices=("cuda:0", "cuda:1"), matrix_size=max(size, 2048),
+                matrix_dtype=getattr(torch, self.matrix_dtype), steps=8)
+            write_json(self.output / "correctness.json", correctness)
+            if mode == "smoke":
+                self.manifest["status"] = "smoke_complete"
+                self.save()
+                return
+            size = self.calibrate(sizes)
+            # One full paired workload must pass before expansion.
+            preview = self.paired(4, 128, size, [14], "preview")
+            from .report import trace_figure
+            trace_figure([(self.output / n, r, t) for n, r, t in preview],
+                         self.output / "preview-traces.png")
+            if mode == "sweep":
+                for batch in (1, 2, 4, 8):
+                    for prompt in (128, 512):
+                        cells = [(s, t) for s in (14, 16, 12) for t in range(3)]
+                        random.Random(self.seed + batch + prompt).shuffle(cells)
+                        for split, trial in cells:
+                            name, _, _ = self.execute(self.config(split=split, batch=batch,
+                                prompt_tokens=prompt, matrix_size=size, trial=trial, purpose="healthy_baseline"))
+                            self.accepted.append(name)
+                            self.save()
+                        self.paired(batch, prompt, size, [14, 16, 12], "timed_sweep")
+            self.manifest["status"] = mode + "_complete"
+            self.save()
+        except Exception as e:
+            self.manifest["status"], self.manifest["error"] = "failed", str(e)
+            self.save()
+            raise
+
+
+def inspect_pairs(group):
+    """Match equal decode indices (same context) to isolate injected compute."""
+    results = []
+    for name, r, trace in group:
+        if r["config"]["condition"] == "healthy":
+            continue
+        cfg = r["config"]
+        _, healthy, ht = next(x for x in group if x[1]["config"]["condition"] == "healthy"
+            and x[1]["config"]["split"] == cfg["split"] and x[1]["config"]["trial"] == cfg["trial"])
+        active = [i for i, row in enumerate(trace) if row["injection_active"]]
+        recovery = [i for i, row in enumerate(trace)
+                    if row["host_step_start_s"] >= r["coverage"]["actual_last_injection_s"] + 1]
+        normal_before = [i for i, row in enumerate(trace) if 1 <= row["host_step_start_s"] <= 9]
+        def ratio(indices, key):
+            return statistics.mean(trace[i][key] for i in indices) / statistics.mean(ht[i][key] for i in indices)
+        same_tokens = r["output_sha256"] == healthy["output_sha256"]
+        g0 = ratio(active, "gpu0_stage_ms")
+        recovery_ratio = ratio(recovery, "gpu0_stage_ms")
+        before_ratio = ratio(normal_before, "gpu0_stage_ms")
+        # Wall gate is quantized by one delivered-token step, plus host/event anchor bracket.
+        max_step_s = max(row["per_request_itl_ms"][0] for row in trace) / 1000
+        nominal_end = 10 + {"brief": 1, "sustained": 30}[cfg["condition"]]
+        start, end = r["coverage"]["actual_first_injection_s"], r["coverage"]["actual_last_injection_s"]
+        window_ok = 10 - .01 <= start <= 10 + 2*max_step_s + .05 and abs(end-nominal_end) <= 2*max_step_s + .05
+        item = {"run": name, "output_identical": same_tokens, "gpu0_active_vs_matched_healthy": g0,
+                "gpu1_active_vs_matched_healthy": ratio(active, "gpu1_stage_ms"),
+                "gpu0_before_vs_matched_healthy": before_ratio,
+                "gpu0_recovery_vs_matched_healthy": recovery_ratio,
+                "actual_window_ok": window_ok,
+                "passed": same_tokens and g0 > 1.05 and .8 < before_ratio < 1.2
+                          and .8 < recovery_ratio < 1.2 and window_ok}
+        results.append(item)
+    return {"passed": all(r["passed"] for r in results), "checks": results,
+            "gate_note": "Reject >20% before/recovery drift or <=5% injection effect; inspect raw traces."}

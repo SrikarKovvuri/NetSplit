@@ -1,0 +1,41 @@
+{
+  "timestamp_utc": "2026-12-03T23:20:08.339856+00:00",
+  "pytest": {
+    "passed": 17,
+    "warnings": 2,
+    "elapsed_s": 17.7,
+    "record": "results/local-validation/pytest.xml"
+  },
+  "cpu_cli": {
+    "passed": true,
+    "fixture": "tiny random 28-layer Qwen2",
+    "cases": 6,
+    "max_abs_float32_logit_error": 8.940696716308594e-08
+  },
+  "bash_syntax": {
+    "passed": true,
+    "files": [
+      "scripts/step1.sbatch",
+      "scripts/setup-runtime.sh",
+      "scripts/probe-hpc.sh"
+    ]
+  },
+  "report_pipeline": "Validated only with isolated synthetic pytest fixtures; no synthetic performance results published",
+  "actual_two_gpu_runs": 0,
+  "missing_prerequisites": [
+    "Interactive Insomnia password/Duo authentication",
+    "Verify Qwen2.5-1.5B local snapshot and existing SIF",
+    "Pinned Transformers environment and Slurm two-A6000 allocation"
+  ],
+  "source_location": "D:\\NetSplit",
+  "original_workspace_copy_complete": true,
+  "original_workspace_blocker": null,
+  "migration": {
+    "destination": "D:\\NetSplit",
+    "git_preserved": true,
+    "source_hashes_verified": true,
+    "old_path": "C:/Users/Srikars Den/Downloads/NetSplit",
+    "old_path_status": "Contents moved; empty directory remains locked by the running app",
+    "older_conflicting_files_backup": "D:/NetSplit-step1-staging/original-workspace-backup"
+  }
+}
