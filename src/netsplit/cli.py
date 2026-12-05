@@ -21,8 +21,8 @@ def parser():
     p.add_argument("--model", default=MODEL_ID)
     p.add_argument("--revision")
     p.add_argument("--allow-download", action="store_true")
-    p.add_argument("--gpu-model", choices=["RTX A6000", "L40S"], default="RTX A6000",
-                   help="Require this exact GPU model on both devices; recorded in run metadata")
+    p.add_argument("--gpu-model", choices=["RTX A6000", "L40S", "any"], default="RTX A6000",
+                   help="Require the selected GPU model, or any matching pair; recorded in run metadata")
     p.add_argument("--dtype", choices=["bfloat16", "float16", "float32"], default="bfloat16")
     p.add_argument("--split", type=int, choices=[12, 14, 16], default=14)
     p.add_argument("--batch", type=int, choices=[1, 2, 4, 8], default=4)

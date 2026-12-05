@@ -26,10 +26,12 @@ def require_allocation(gpu_model="RTX A6000"):
         raise RuntimeError("GPU execution requires a Slurm allocation (SLURM_JOB_ID missing)")
     if not torch.cuda.is_available() or torch.cuda.device_count() != 2:
         raise RuntimeError("Exactly two Slurm-visible CUDA GPUs are required")
-    if gpu_model not in ("RTX A6000", "L40S"):
+    if gpu_model not in ("RTX A6000", "L40S", "any"):
         raise ValueError(f"Unsupported GPU model: {gpu_model}")
     names = [torch.cuda.get_device_name(i) for i in (0, 1)]
-    if any(name.removeprefix("NVIDIA ") != gpu_model for name in names):
+    if gpu_model == "any" and len(set(names)) != 1:
+        raise RuntimeError(f"Two matching GPU models are required; found {names}")
+    if gpu_model != "any" and any(name.removeprefix("NVIDIA ") != gpu_model for name in names):
         raise RuntimeError(f"Expected two NVIDIA {gpu_model} GPUs; found {names}")
     if os.environ.get("SLURM_JOB_NUM_NODES", "1") != "1":
         raise RuntimeError("Both GPUs must be on one node")

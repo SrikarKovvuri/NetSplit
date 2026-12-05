@@ -38,7 +38,8 @@ class Campaign:
                          "planned_splits": [14, 16, 12], "planned_batches": [1, 2, 4, 8],
                          "planned_prompt_tokens": [128, 512], "trials": 3,
                          "seed": seed, "matrix_dtype": matrix_dtype,
-                         "gpu_names": metadata["gpu_names"]}
+                         "gpu_names": metadata["gpu_names"],
+                         "model_dtype": str(next(model.parameters()).dtype)}
         self.save()
 
     def save(self):

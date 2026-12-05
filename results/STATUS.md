@@ -26,3 +26,16 @@ validation failure is understood and resolved.
 Detailed cluster evidence remains local and on cluster storage; raw internal
 paths and job/account metadata are excluded from GitHub. Benchmark numbers
 will not be inferred from diagnostic or CPU fixture output.
+
+## Follow-up diagnostics and hardware policy
+
+The user authorized whichever suitable two GPUs become available first. The
+runner now accepts --gpu-model any while still requiring a matching same-node
+pair. The final results will identify their actual hardware and weight dtype.
+
+The independent A6000 reference diagnostic completed: BF16 produced greedy
+batch/single disagreements, while FP32 preserved all tested greedy outputs but
+had five logit elements outside the existing strict tolerance. A real-checkpoint
+CPU diagnostic also completed. A math-only attention diagnostic is the next
+check; no correctness tolerances have been changed and no full-sweep results
+have been accepted.

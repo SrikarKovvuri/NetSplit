@@ -1,7 +1,7 @@
 # NetSplit — Step 1
 
 Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
-matching RTX A6000 or L40S GPUs on one Columbia Insomnia Slurm node. No migration, controller,
+matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller,
 serving API, tensor parallelism, or crash recovery.
 
 **Validation status:** CPU-only tiny Qwen2 correctness checks pass. No actual
@@ -33,7 +33,7 @@ Options also include --dtype, --trial, --warmup, and --revision.
 Existing local checkpoint directories and locally cached hub snapshots are
 preferred. Downloads are disabled unless --allow-download and --revision are
 explicitly provided. GPU commands require SLURM_JOB_ID, one node, and exactly
-two visible GPUs matching --gpu-model (default "RTX A6000"; also "L40S").
+two visible GPUs matching --gpu-model (default "RTX A6000"; also "L40S" or "any").
 
 ## Insomnia: copy-paste workflow
 
@@ -64,6 +64,14 @@ Run that command on the login node, then:
 For the L40S campaign, override the Slurm GPU resource and the runtime guard together:
 
     sbatch --gres=gpu:l40s:2 --mem=24G scripts/campaign.sbatch "$campaign" sweep --gpu-model L40S
+
+To take the first available matching pair, use:
+
+    sbatch --gres=gpu:2 --mem=24G scripts/campaign.sbatch "$campaign" sweep --gpu-model any
+
+The runtime still requires two matching GPU models on one node. Actual GPU
+names and weight dtype are recorded in manifests and figure titles. Keep a
+complete campaign on one hardware/precision configuration.
 
 This runs both full experiments: A (72 healthy trials) and B (216 matched
 healthy/brief/sustained trials), plus calibration and validation. The injector

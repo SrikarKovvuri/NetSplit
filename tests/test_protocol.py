@@ -171,6 +171,10 @@ def test_full_report_on_explicit_synthetic_fixture(tmp_path):
     ("RTX A6000", ["NVIDIA L40S"] * 2, False),
     ("L40S", ["NVIDIA L40"] * 2, False),
     ("L40S", ["NVIDIA L40S", "NVIDIA RTX A6000"], False),
+    ("any", ["NVIDIA RTX A6000"] * 2, True),
+    ("any", ["NVIDIA L40S"] * 2, True),
+    ("any", ["NVIDIA H100 80GB HBM3"] * 2, True),
+    ("any", ["NVIDIA L40S", "NVIDIA RTX A6000"], False),
 ])
 def test_allocation_requires_selected_hardware(monkeypatch, expected, names, accepted):
     import torch
@@ -185,7 +189,7 @@ def test_allocation_requires_selected_hardware(monkeypatch, expected, names, acc
         with pytest.raises(RuntimeError, match="one node"):
             require_allocation(expected)
     else:
-        with pytest.raises(RuntimeError, match="Expected two"):
+        with pytest.raises(RuntimeError, match="Expected two|Two matching"):
             require_allocation(expected)
 
 
@@ -193,3 +197,9 @@ def test_report_hardware_label():
     from netsplit.report import hardware_label
     assert hardware_label({"gpu_names": ["NVIDIA L40S"] * 2}) == "NVIDIA L40S + NVIDIA L40S"
     assert hardware_label({}) == "GPU model not recorded"
+
+
+def test_report_hardware_label_includes_actual_weight_dtype():
+    from netsplit.report import hardware_label
+    label = hardware_label({"gpu_names": ["NVIDIA L40S"] * 2, "model_dtype": "torch.float32"})
+    assert label == "NVIDIA L40S + NVIDIA L40S; weights=torch.float32"

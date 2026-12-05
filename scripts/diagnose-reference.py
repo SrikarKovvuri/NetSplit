@@ -1,5 +1,7 @@
 """Measure reference batch sensitivity without relaxing any campaign gate."""
 import argparse
+from contextlib import nullcontext
+from torch.nn.attention import sdpa_kernel, SDPBackend
 import gc
 import json
 import os
@@ -14,6 +16,7 @@ p.add_argument("--model", required=True)
 p.add_argument("--output", type=Path, required=True)
 p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
 p.add_argument("--gpu-model", choices=["L40S", "any"], default="L40S")
+p.add_argument("--sdpa-backend", choices=["auto", "math"], default="auto")
 args = p.parse_args()
 if not os.environ.get("SLURM_JOB_ID"):
     raise RuntimeError("Diagnostic requires a Slurm allocation")
@@ -31,11 +34,16 @@ torch.backends.cudnn.allow_tf32 = False
 args.output.mkdir(parents=True, exist_ok=False)
 report = {"diagnostic_only": True, "device": args.device,
           "gpu": torch.cuda.get_device_name(0) if args.device == "cuda" else None,
-          "torch": torch.__version__, "cases": []}
+          "torch": torch.__version__, "sdpa_backend": args.sdpa_backend, "cases": []}
 
 def save():
     (args.output / "reference-diagnostic.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+def predict(model, ids, mask, steps):
+    context = sdpa_kernel(SDPBackend.MATH) if args.sdpa_backend == "math" else nullcontext()
+    with context:
+        return reference(model, ids, mask, steps)
 
 try:
     for dtype in ("float32", "bfloat16"):
@@ -46,10 +54,10 @@ try:
             workload = make_workload(tokenizer, lengths, 1234)
             ids = torch.tensor(workload["input_ids"])
             mask = torch.tensor(workload["attention_mask"])
-            batched, batch_tokens = reference(model, ids, mask, 8)
+            batched, batch_tokens = predict(model, ids, mask, 8)
             for row, length in enumerate(lengths):
                 single_ids = ids[row:row+1, -length:]
-                single, single_tokens = reference(model, single_ids, torch.ones_like(single_ids), 8)
+                single, single_tokens = predict(model, single_ids, torch.ones_like(single_ids), 8)
                 per_step = []
                 for step, (a, b) in enumerate(zip(batched, single)):
                     a = a[row:row+1]

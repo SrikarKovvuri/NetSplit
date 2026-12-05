@@ -40,6 +40,11 @@ padding removed. Several cached autoregressive steps are compared, not just
 prefill. The injector must leave logits bitwise unchanged relative to the same
 split without injection.
 
+The selected --dtype applies to the full model and its KV cache; the injector
+has its own independently recorded --matrix-dtype. There is no automatic
+precision fallback. Campaign manifests and figure titles record actual weight
+dtype so FP32 and BF16 results cannot be confused.
+
 Logit tolerances (atol, rtol): float32 (1e-4,1e-4), float16 (.02,.02), bfloat16
 (.1,.02). These are checks on every logit, plus exact greedy-token agreement.
 A greedy disagreement fails the correctness gate even if logits are within

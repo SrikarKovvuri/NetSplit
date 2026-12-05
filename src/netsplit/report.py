@@ -34,7 +34,10 @@ def load_runs(root):
 
 def hardware_label(manifest):
     names = manifest.get("gpu_names", [])
-    return " + ".join(names) if names else "GPU model not recorded"
+    label = " + ".join(names) if names else "GPU model not recorded"
+    if manifest.get("model_dtype"):
+        label += "; weights=" + manifest["model_dtype"]
+    return label
 
 
 def trace_figure(runs, path, hardware="GPU model not recorded"):
