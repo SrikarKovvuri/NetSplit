@@ -7,8 +7,9 @@ serving API, tensor parallelism, or crash recovery.
 **Validation status:** real FP32 two-GPU correctness now passes for all three
 splits, unequal prompts, greedy agreement and injector invariance. Calibration
 and all nine matched preview runs passed on two RTX A6000s. A new A6000 allocation also
-passed all prerequisites and is running the full A+B sweep. The first nine
-experiment A trials are accepted; no complete-grid results are claimed yet.
+passed all prerequisites and is running the full A+B sweep. Accepted so far:
+18/72 experiment A trials and 27/216 experiment B trials. The first B1/P128
+slowdown comparison favors 12/16; the remaining grid is incomplete.
 See the [measured preview](results/preview/README.md).
 See [results/STATUS.md](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.

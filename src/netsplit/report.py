@@ -34,9 +34,10 @@ def load_runs(root):
 
 def hardware_label(manifest):
     names = manifest.get("gpu_names", [])
-    label = " + ".join(names) if names else "GPU model not recorded"
+    label = (f"{len(names)} x {names[0]}" if names and len(set(names)) == 1
+             else " + ".join(names) if names else "GPU model not recorded")
     if manifest.get("model_dtype"):
-        label += "; weights=" + manifest["model_dtype"]
+        label += "; weights=" + manifest["model_dtype"].removeprefix("torch.")
     return label
 
 
@@ -137,9 +138,9 @@ def report(root):
         ax.set_ylabel("Decode tokens/s")
         ax.grid(alpha=.2)
         ax.legend()
-    fig.suptitle(f"{hardware}: whole-decode throughput, mean ± sample SD\nHealthy and sustained use matched output lengths")
+    fig.suptitle(f"{hardware}\nWhole-decode throughput: mean ± sample SD\nHealthy and sustained use matched output lengths", fontsize=11)
     fig.tight_layout()
-    fig.savefig(root / "throughput-by-split.png", dpi=180)
+    fig.savefig(root / "throughput-by-split.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
     trace_figure(runs, root / "slowdown-recovery.png", hardware)
     active_report = active_comparison(runs)

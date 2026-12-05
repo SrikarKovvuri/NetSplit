@@ -25,10 +25,16 @@ As checked December 4, 2026, evening Eastern:
   cluster container. All nine final-audit tests pass locally, including damaged
   traces and inconsistent saved outputs. The raw-evidence audit also passed
   all nine actual GPU trials in the saved prerequisite preview.
-- Accepted experiment A trials: **9 / 72**, covering all three splits and
-  three trials at B1/P128. Experiment B is running its first matched group;
-  **0 / 216** B trials are accepted until that whole group passes.
-  No full-grid split winners or placement savings are claimed yet.
+- Accepted experiment A trials: **18 / 72**, covering all three splits and
+  three trials at B1/P128 and B1/P512.
+- Accepted experiment B trials: **27 / 216**, covering all three splits, all
+  three conditions and three trials at B1/P128. All 18 slowdown/control checks
+  passed, including output equality, injection timing and recovery drift.
+- All 54 accepted runs (including nine preview trials) passed an independent
+  local audit of workload/output hashes, trace lengths, timings and identity.
+- The continuation is running on the same hardware profile. Correctness and
+  the fixed-size calibration recheck passed (measured ratio 1.44933).
+  The next continuation is queued. No complete-grid conclusion is claimed.
 
 ## Fixed configuration and scope
 
@@ -63,3 +69,15 @@ Validated GPU campaign source: 5abc384e7c28.
 Raw traces, diagnostics, checkpoint identity and internal accounting evidence
 remain local and on cluster storage. They are excluded from GitHub; published
 status contains only sanitized validation summaries.
+
+## First accepted workload comparison (partial results)
+
+For B1/P128, 12/16 saved **1.116 +/- 0.018 ms per batch step** versus 14/14
+during sustained slowdown (mean and sample SD across three trials). Comparisons
+use the same active decode indices and identical outputs. Whole-decode sustained
+throughput was 43.70 tokens/s at 12/16 versus about 43.00 at 14/14.
+
+Healthy 12/16 and 14/14 results were close relative to trial variation. This
+one workload does not establish how the result changes with batch or prompt
+size. The other seven timed workload cells remain unfinished. No migration
+cost is included; this measures the benefit of already using the placement.
