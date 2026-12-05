@@ -1,6 +1,7 @@
 # NetSplit Step 1 status
 
-Measured snapshot captured December 5, 2026, 00:28 Eastern; a complete timed-cell retry is queued:
+Measured snapshot captured December 5, 2026, 00:28 Eastern. Allocation status
+checked at 01:13 Eastern: the next job is pending; no GPUs are currently assigned.
 
 - Real two-GPU correctness passed on two matching NVIDIA RTX A6000 GPUs.
 - All three splits passed equal-length and unequal-length four-request cases.
@@ -16,10 +17,10 @@ Measured snapshot captured December 5, 2026, 00:28 Eastern; a complete timed-cel
 - The first sweep continuation rejected an interconnect mismatch before adding
   measurements. Its dependent jobs were canceled. The long reservation was
   superseded by a flexible-duration allocation on another A6000 pair.
-- That new allocation is running a separate campaign. Its correctness and
+- That new allocation started a separate campaign. Its correctness and
   calibration passed (1664 x 1664 FP32, measured ratio 1.56258). All nine matched
   preview trials passed, and their raw evidence and figure were independently
-  checked locally. The full sweep is running, with a continuation queued.
+  checked locally. This campaign has partial accepted sweep results.
   Results from different campaign hardware are kept separate.
 - The 47 tests in the frozen benchmark source passed locally and in the
   cluster container. All 20 final-audit tests pass locally, including damaged
@@ -42,8 +43,10 @@ Measured snapshot captured December 5, 2026, 00:28 Eastern; a complete timed-cel
   were about 0.706, outside the required 0.8-1.2 range. Outputs and recovery passed.
 - The entire timed attempt is excluded: 21 finished runs and one interrupted run
   are retained with the diagnostic evidence. All 27 timed trials will be repeated
-  under unchanged settings and gates. The retry and dependent continuation are
-  queued for two matching A6000s. No complete-grid conclusion is claimed.
+  under unchanged settings and gates when this campaign resumes. The pinned
+  requests were superseded by one flexible request for two matching GPUs.
+  It will resume a compatible saved campaign, or begin an independent campaign
+  with all prerequisites repeated. No complete-grid conclusion is claimed.
 
 ## Fixed configuration and scope
 
@@ -74,7 +77,8 @@ The independent-row FP32 self-check therefore has a separate documented
 retains its original stricter threshold; greedy equality and exact injector
 invariance remain mandatory. See docs/METHODOLOGY.md for the protocol.
 
-Validated GPU campaign source: 5abc384e7c28.
+Earlier prerequisite-preview source: 5abc384e7c28. Current resumable sweep
+source: 2db7a1153a12; dispatch helpers are versioned separately.
 Raw traces, diagnostics, checkpoint identity and internal accounting evidence
 remain local and on cluster storage. They are excluded from GitHub; published
 status contains only sanitized validation summaries.
