@@ -102,6 +102,57 @@
     }
   },
   {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 112.82888138305472,
+      "stdev": 0.2798885630244956,
+      "n": 3,
+      "values": [
+        113.11921181609546,
+        112.56075768797471,
+        112.806674645094
+      ]
+    }
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 112.9624552807134,
+      "stdev": 0.2642773629059161,
+      "n": 3,
+      "values": [
+        113.1961105252988,
+        113.01561720090143,
+        112.67563811593998
+      ]
+    }
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 112.7999635281329,
+      "stdev": 0.11037901308131289,
+      "n": 3,
+      "values": [
+        112.84634324087507,
+        112.67396210522736,
+        112.87958523829629
+      ]
+    }
+  },
+  {
     "purpose": "preview",
     "batch": 4,
     "prompt_tokens": 128,
@@ -455,6 +506,159 @@
         41.374857352727005,
         41.41027242362503,
         41.384025511544316
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "brief",
+    "decode_tokens_per_second": {
+      "mean": 85.87082794761878,
+      "stdev": 0.10299377830191586,
+      "n": 3,
+      "values": [
+        85.90865049327113,
+        85.94956302469463,
+        85.7542703248906
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 85.93201407096942,
+      "stdev": 0.17635562365093146,
+      "n": 3,
+      "values": [
+        86.11943532555368,
+        85.76933779287303,
+        85.90726909448153
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "sustained",
+    "decode_tokens_per_second": {
+      "mean": 81.19118131868811,
+      "stdev": 0.14244899683985304,
+      "n": 3,
+      "values": [
+        81.34708685947427,
+        81.15863574447374,
+        81.06782135211633
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "brief",
+    "decode_tokens_per_second": {
+      "mean": 85.88781906504256,
+      "stdev": 0.08781570285890639,
+      "n": 3,
+      "values": [
+        85.88550337401736,
+        85.9767697112276,
+        85.80118410988273
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 86.07059137955925,
+      "stdev": 0.1366236002921049,
+      "n": 3,
+      "values": [
+        86.11313216307998,
+        86.18088359441587,
+        85.91775838118188
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "sustained",
+    "decode_tokens_per_second": {
+      "mean": 80.3847748691154,
+      "stdev": 0.10769683877350714,
+      "n": 3,
+      "values": [
+        80.46173099371639,
+        80.43089541937213,
+        80.2616981942577
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "brief",
+    "decode_tokens_per_second": {
+      "mean": 85.85363445321029,
+      "stdev": 0.2047077261118011,
+      "n": 3,
+      "values": [
+        85.99594878726299,
+        85.94592521633975,
+        85.61902935602814
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 85.90606303032256,
+      "stdev": 0.05999051484029215,
+      "n": 3,
+      "values": [
+        85.93421437774428,
+        85.8371741456169,
+        85.94680056760647
+      ]
+    }
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "sustained",
+    "decode_tokens_per_second": {
+      "mean": 79.44830966114434,
+      "stdev": 0.07275985597413208,
+      "n": 3,
+      "values": [
+        79.52567791298227,
+        79.43799121602156,
+        79.38125985442916
       ]
     }
   }

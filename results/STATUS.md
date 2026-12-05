@@ -1,20 +1,20 @@
 # NetSplit Step 1 status
 
-Latest check: December 5, 2026, 16:38 Eastern. Two A6000/NODE workload
+Latest check: December 5, 2026, 17:10 Eastern. Three A6000/NODE workload
 cells completed successfully, and the automatic continuation is running on the
-same hardware profile for B2/P128. The independently audited snapshot is
-**A 18/72, B 54/216, preview 9/9**: two of eight complete workload cells.
-All 81 accepted runs passed raw-trace, identity and instrumentation checks; all
-42 matched preview/timed comparisons passed. All three contributing sessions'
+same hardware profile for B2/P512. The independently audited snapshot is
+**A 27/72, B 81/216, preview 9/9**: three of eight complete workload cells.
+All 117 accepted runs passed raw-trace, identity and instrumentation checks; all
+60 matched preview/timed comparisons passed. All four contributing sessions'
 six correctness cases and raw calibration evidence passed. The fixed 1536-square
-FP32 injector calibrated at ratio 1.35725 and rechecked at 1.35308 and 1.36411.
-The current allocation also passed correctness and rechecked calibration at
-1.37784 before continuing. See the [A6000/NODE snapshot and figures](a6000-node/README.md).
+FP32 injector calibrated at ratio 1.35725 and rechecked at 1.35308, 1.36411 and
+1.37784. The current allocation has also passed its frozen calibration recheck,
+at 1.36567. See the [A6000/NODE snapshot and figures](a6000-node/README.md).
 
-Measured 14/14-to-12/16 active-window savings are 0.612 +/- 0.016 ms for B1/P128
-and 0.568 +/- 0.083 ms for B1/P512, per batch step (three trials each). Six cells
-remain incomplete in this snapshot. These measurements are not combined with
-other hardware campaigns.
+Measured 14/14-to-12/16 active-window savings are 0.612 +/- 0.016 ms for B1/P128,
+0.568 +/- 0.083 ms for B1/P512, and 0.661 +/- 0.043 ms for B2/P128, per batch
+step (three trials each). Five cells remain incomplete in this snapshot. These
+measurements are not combined with other hardware campaigns.
 
 The preceding one-hour allocation spent more than 27 minutes unpacking its SIF.
 A direct-mount helper opened the same image in a one-second launch probe, and the
@@ -46,8 +46,8 @@ cells and the final full-grid audit are still required.
 
 The prerequisite audit now independently reconciles accepted runs with their
 contributing sessions, all six correctness cases, and the raw three-pair calibration
-evidence. All eight contributing sessions across the three saved campaign snapshots
-passed, including 48 raw calibration runs. Forty-three audit tests pass, including
+evidence. All nine contributing sessions across the three saved campaign snapshots
+passed, including 54 raw calibration runs. Forty-three audit tests pass, including
 missing sessions, foreign calibration records, incorrect injector activity, changed
 outputs and inconsistent reported ratios. This is additional partial-evidence
 validation; it does not establish full-grid completion.
