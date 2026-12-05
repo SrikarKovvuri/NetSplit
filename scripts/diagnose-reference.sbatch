@@ -12,6 +12,10 @@
 set -euo pipefail
 : "${SLURM_JOB_ID:?Submit with sbatch}"
 campaign=${1:?Absolute campaign directory}
+device=${2:-cuda}
+case "$device" in cuda|cpu) ;; *) echo "Invalid diagnostic device" >&2; exit 2;; esac
+shift
+if (( $# )); then shift; fi
 root=${SLURM_SUBMIT_DIR:?}
 runtime="$campaign/runtime"
 model=$(realpath "$(cat "$campaign/manifests/model-path.txt")")
@@ -22,15 +26,19 @@ mkdir -p "$out"
 module load apptainer/1.4.5
 export APPTAINER_TMPDIR=${TMPDIR:-/tmp}
 export APPTAINERENV_SLURM_JOB_ID=$SLURM_JOB_ID
-export APPTAINERENV_CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:?}
+gpu_flags=()
+if [[ "$device" == cuda ]]; then
+    export APPTAINERENV_CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:?}
+    gpu_flags=(--nv)
+fi
 export APPTAINERENV_PYTHONPATH=/netsplit/src
 export APPTAINERENV_PYTHONDONTWRITEBYTECODE=1
 export APPTAINERENV_HF_HUB_OFFLINE=1
 export APPTAINERENV_TRANSFORMERS_OFFLINE=1
 export APPTAINERENV_OMP_NUM_THREADS=4
 export APPTAINERENV_MKL_NUM_THREADS=4
-exec apptainer exec --cleanenv --nv \
+exec apptainer exec --cleanenv "${gpu_flags[@]}" \
     --bind "$root:/netsplit:ro,$runtime:/runtime,$model_root:/checkpoint:ro,$out:/output" \
     --pwd /netsplit "$HOME/vllm-runtime/containers/vllm.sif" \
     /runtime/venv/bin/python scripts/diagnose-reference.py \
-    --model "/checkpoint/snapshots/$(basename "$model")" --output /output/diagnostic
+    --model "/checkpoint/snapshots/$(basename "$model")" --output /output/diagnostic --device "$device" "$@"

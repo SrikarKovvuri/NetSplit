@@ -12,17 +12,25 @@ from netsplit.workload import make_workload
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--model", required=True)
 p.add_argument("--output", type=Path, required=True)
+p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
+p.add_argument("--gpu-model", choices=["L40S", "any"], default="L40S")
 args = p.parse_args()
-if not os.environ.get("SLURM_JOB_ID") or torch.cuda.device_count() != 1:
-    raise RuntimeError("Diagnostic requires exactly one Slurm-visible GPU")
-if torch.cuda.get_device_name(0).removeprefix("NVIDIA ") != "L40S":
-    raise RuntimeError("Diagnostic requires an L40S")
+if not os.environ.get("SLURM_JOB_ID"):
+    raise RuntimeError("Diagnostic requires a Slurm allocation")
+if args.device == "cuda":
+    if torch.cuda.device_count() != 1:
+        raise RuntimeError("GPU diagnostic requires exactly one Slurm-visible GPU")
+    if args.gpu_model != "any" and torch.cuda.get_device_name(0).removeprefix("NVIDIA ") != args.gpu_model:
+        raise RuntimeError(f"Diagnostic requires {args.gpu_model}")
+torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
 torch.manual_seed(1234)
-torch.cuda.manual_seed_all(1234)
+if args.device == "cuda":
+    torch.cuda.manual_seed_all(1234)
 torch.backends.cuda.matmul.allow_tf32 = False
 torch.backends.cudnn.allow_tf32 = False
 args.output.mkdir(parents=True, exist_ok=False)
-report = {"diagnostic_only": True, "gpu": torch.cuda.get_device_name(0),
+report = {"diagnostic_only": True, "device": args.device,
+          "gpu": torch.cuda.get_device_name(0) if args.device == "cuda" else None,
           "torch": torch.__version__, "cases": []}
 
 def save():
@@ -30,9 +38,9 @@ def save():
         json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
 try:
-    for dtype in ("bfloat16", "float32"):
+    for dtype in ("float32", "bfloat16"):
         model, tokenizer, _ = load_model(args.model, dtype=dtype)
-        model.to("cuda:0")
+        model.to(args.device)
         atol, rtol = tolerance(next(model.parameters()).dtype)
         for case, lengths in (("equal", [32]*4), ("left_padded", [13, 24, 37, 49])):
             workload = make_workload(tokenizer, lengths, 1234)
@@ -58,7 +66,8 @@ try:
                 print(json.dumps(report["cases"][-1]), flush=True)
         del model
         gc.collect()
-        torch.cuda.empty_cache()
+        if args.device == "cuda":
+            torch.cuda.empty_cache()
     report["status"] = "completed"
 except Exception as exc:
     report["status"] = "failed"
