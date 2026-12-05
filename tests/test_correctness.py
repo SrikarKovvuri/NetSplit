@@ -45,3 +45,34 @@ def test_tied_weights_replicated_without_parameter_alias():
 def test_invalid_split_rejected():
     with pytest.raises(ValueError):
         FixedSplit(tiny_model(), 13, ("cpu", "cpu"))
+
+
+@pytest.mark.parametrize("row_offset,passes", [(5e-4, True), (1e-2, False)])
+def test_cross_batch_roundoff_allowance_is_bounded(monkeypatch, row_offset, passes):
+    import netsplit.correctness as correctness
+    original = correctness.reference
+    def reference_with_roundoff(model, ids, mask, steps):
+        logits, tokens = original(model, ids, mask, steps)
+        if len(ids) == 1:
+            logits = [x + row_offset for x in logits]
+        return logits, tokens
+    monkeypatch.setattr(correctness, "reference", reference_with_roundoff)
+    workloads = {"equal": tiny_workloads()["equal"]}
+    if passes:
+        report = check(tiny_model(), workloads, matrix_size=8, steps=2)
+        assert report["logit_tolerance"] == {"atol": 1e-4, "rtol": 1e-4}
+        assert all(c["reference_row_greedy_agreement"] for c in report["cases"])
+    else:
+        with pytest.raises(AssertionError):
+            check(tiny_model(), workloads, matrix_size=8, steps=2)
+
+
+def test_split_comparison_keeps_stricter_tolerance(monkeypatch):
+    import netsplit.correctness as correctness
+    original = correctness.split_decode
+    def biased_split(*args, **kwargs):
+        logits, tokens, placement, timing = original(*args, **kwargs)
+        return [x + 5e-4 for x in logits], tokens, placement, timing
+    monkeypatch.setattr(correctness, "split_decode", biased_split)
+    with pytest.raises(AssertionError):
+        check(tiny_model(), {"equal": tiny_workloads()["equal"]}, matrix_size=8, steps=2)

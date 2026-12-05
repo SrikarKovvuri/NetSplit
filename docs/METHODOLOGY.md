@@ -45,8 +45,23 @@ has its own independently recorded --matrix-dtype. There is no automatic
 precision fallback. Campaign manifests and figure titles record actual weight
 dtype so FP32 and BF16 results cannot be confused.
 
-Logit tolerances (atol, rtol): float32 (1e-4,1e-4), float16 (.02,.02), bfloat16
-(.1,.02). These are checks on every logit, plus exact greedy-token agreement.
+Split-versus-unsplit logit tolerances (atol, rtol): float32 (1e-4,1e-4),
+float16 (.02,.02), bfloat16 (.1,.02). These are checks on every logit, plus exact
+greedy-token agreement.
+
+The separate unsplit batched-versus-single-row check uses (1e-3,1e-4) for FP32;
+other dtypes keep their original tolerances. Real-checkpoint A6000 diagnostics
+found maximum FP32 reference-only cross-shape differences of 1.62e-4 with auto
+SDPA, 2.25e-4 with math-only SDPA, and 1.43e-4 against a CPU single-row oracle,
+with exact greedy agreement throughout. The 1e-3 absolute allowance covers this
+reference kernel variation; it does not relax split-versus-unsplit comparisons,
+exact greedy checks, or bitwise injector invariance. Measured row errors are
+saved in correctness.json. BF16 changed greedy tokens across batch shapes in
+these diagnostics, so the next complete baseline uses explicit FP32 model/KV
+and FP32 injector matrices throughout. No precision switching occurs mid-run.
+
+See [PyTorch numerical accuracy](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html#batched-computations-or-slice-computations)
+for why mathematically identical batched and sliced operations may differ.
 A greedy disagreement fails the correctness gate even if logits are within
 tolerance. Tiny CPU fixtures exercise the same 28-layer code path but cannot
 establish real-checkpoint correctness, device transfers, or CUDA timing.

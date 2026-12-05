@@ -65,6 +65,11 @@ def check(model, workloads, devices=("cpu", "cpu"), matrix_size=256, matrix_dtyp
     """Model is moved between runs only. Every measured run has a fixed split."""
     dtype = next(model.parameters()).dtype
     atol, rtol = tolerance(dtype)
+    # Different batch shapes can choose different reduction kernels even in
+    # the unsplit reference. Real-checkpoint FP32 diagnostics measured up to
+    # 2.25e-4 cross-shape error with identical greedy tokens. Keep the split
+    # comparison stricter; this allowance applies ONLY to independent rows.
+    row_atol, row_rtol = (1e-3, 1e-4) if dtype == torch.float32 else (atol, rtol)
     reports = []
     # Retain CPU model; only reference OR split copy resides on GPUs.
     model = model.cpu()
@@ -73,12 +78,14 @@ def check(model, workloads, devices=("cpu", "cpu"), matrix_size=256, matrix_dtyp
         mask = torch.tensor(workload["attention_mask"])
         ref = copy.deepcopy(model).to(devices[0])
         expected, expected_tokens = reference(ref, ids, mask, steps)
+        max_row_error = 0.0
         # Independent unpadded request references expose padding/row-order bugs.
         for row, length in enumerate(workload["lengths"]):
             single = ids[row:row+1, -length:]
             single_logits, single_tokens = reference(ref, single, torch.ones_like(single), steps)
             for a, b in zip(expected, single_logits):
-                torch.testing.assert_close(a[row:row+1], b, atol=atol, rtol=rtol)
+                torch.testing.assert_close(a[row:row+1], b, atol=row_atol, rtol=row_rtol)
+                max_row_error = max(max_row_error, (a[row:row+1]-b).abs().max().item())
             assert torch.equal(expected_tokens[row:row+1], single_tokens), "Batched/single greedy mismatch"
         del ref
         gc.collect()
@@ -109,6 +116,8 @@ def check(model, workloads, devices=("cpu", "cpu"), matrix_size=256, matrix_dtyp
             reports.append({"case": case, "split": split, "batch": len(ids),
                             "prompt_lengths": workload["lengths"], "max_abs_logit_error": max_error,
                             "greedy_agreement": True, "injector_output_exact": True,
+                            "max_abs_reference_row_error": max_row_error,
+                            "reference_row_greedy_agreement": True,
                             "token_ids": actual_tokens.tolist(), "placement": placement,
                             "injector_timing": timing})
             del runner, inj
@@ -117,7 +126,9 @@ def check(model, workloads, devices=("cpu", "cpu"), matrix_size=256, matrix_dtyp
                 torch.cuda.empty_cache()
     return {"passed": True, "actual_two_gpu_run": devices[0] != "cpu",
             "model_kind": "tiny random Qwen2 fixture" if model.config.hidden_size == 32 else "Qwen2.5-1.5B checkpoint",
-            "logit_tolerance": {"atol": atol, "rtol": rtol}, "decode_outputs_per_row": steps,
+            "logit_tolerance": {"atol": atol, "rtol": rtol},
+            "reference_row_logit_tolerance": {"atol": row_atol, "rtol": row_rtol},
+            "decode_outputs_per_row": steps,
             "cases": reports}
 
 

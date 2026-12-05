@@ -4,8 +4,9 @@ Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
 matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller,
 serving API, tensor parallelism, or crash recovery.
 
-**Validation status:** CPU-only tiny Qwen2 correctness checks pass. No actual
-two-GPU benchmark has run in this checkout. See [results/STATUS.md](results/STATUS.md).
+**Validation status:** a real two-GPU smoke run completed, then the original
+BF16 cross-batch correctness check failed. FP32 validation and the full sweep
+are being rerun with independently checked numerical tolerances. See [results/STATUS.md](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
 
 ## Entry points
@@ -26,7 +27,7 @@ A single run, **inside the two-GPU Slurm allocation**, is:
 
     python -m netsplit.cli run --model "$NETSPLIT_MODEL" --output results/single-14 \
       --split 14 --batch 4 --prompt-tokens 128 --output-tokens 256 \
-      --condition healthy --matrix-size 1024 --matrix-dtype bfloat16 --seed 1234
+      --condition healthy --matrix-size 1024 --matrix-dtype float32 --dtype float32 --seed 1234
 
 The 1024 matrix here is an uncalibrated smoke parameter, not a claimed severity.
 Options also include --dtype, --trial, --warmup, and --revision.
@@ -59,15 +60,15 @@ Run that command on the login node, then:
     campaign="/insomnia001/depts/edu/users/$USER/netsplit-$(date -u +%Y%m%dT%H%M%SZ)"
     mkdir -p "$campaign"
     prep=$(sbatch --parsable scripts/prepare.sbatch "$campaign")
-    sbatch --dependency=afterok:$prep scripts/campaign.sbatch "$campaign" sweep
+    sbatch --dependency=afterok:$prep scripts/campaign.sbatch "$campaign" sweep --dtype float32 --matrix-dtype float32
 
 For the L40S campaign, override the Slurm GPU resource and the runtime guard together:
 
-    sbatch --gres=gpu:l40s:2 --mem=24G scripts/campaign.sbatch "$campaign" sweep --gpu-model L40S
+    sbatch --gres=gpu:l40s:2 --mem=24G scripts/campaign.sbatch "$campaign" sweep --gpu-model L40S --dtype float32 --matrix-dtype float32
 
 To take the first available matching pair, use:
 
-    sbatch --gres=gpu:2 --mem=24G scripts/campaign.sbatch "$campaign" sweep --gpu-model any
+    sbatch --gres=gpu:2 --mem=24G scripts/campaign.sbatch "$campaign" sweep --gpu-model any --dtype float32 --matrix-dtype float32
 
 The runtime still requires two matching GPU models on one node. Actual GPU
 names and weight dtype are recorded in manifests and figure titles. Keep a
@@ -105,15 +106,15 @@ that lack revision metadata.
 
 Smoke run (healthy 14/14 first, then real-checkpoint correctness for all splits):
 
-    sbatch --time=00:30:00 scripts/step1.sbatch smoke
+    sbatch --time=00:30:00 scripts/step1.sbatch smoke --dtype float32 --matrix-dtype float32
 
 Full ordered sweep (also repeats smoke and correctness before calibration):
 
-    sbatch --time=06:00:00 scripts/step1.sbatch sweep
+    sbatch --time=06:00:00 scripts/step1.sbatch sweep --dtype float32 --matrix-dtype float32
 
 For only calibration plus the first three-trial healthy/brief/sustained group:
 
-    sbatch --time=02:00:00 scripts/step1.sbatch paired
+    sbatch --time=02:00:00 scripts/step1.sbatch paired --dtype float32 --matrix-dtype float32
 
 A full sweep contains 72 short healthy trials and 216 timed paired trials,
 plus correctness, calibration, pilots, and a nine-run preview. Runtime depends
