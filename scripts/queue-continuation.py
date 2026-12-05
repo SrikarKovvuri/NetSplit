@@ -66,6 +66,11 @@ def queue(root, assets, launcher, selector, job, node, before):
         f"--error={assets}/logs/gpu-%j.err",
         "--export=ALL," + ",".join(f"{k}={v}" for k, v in exports.items()),
         exports["NETSPLIT_CHAIN_LAUNCHER"], str(assets), str(root)]
+    # Preserve the queue actually used by the successful parent allocation.
+    # A multi-partition default may otherwise silently select a lower-priority QoS.
+    for env, option in (("SLURM_JOB_PARTITION", "--partition"), ("SLURM_JOB_QOS", "--qos")):
+        if os.environ.get(env):
+            command.insert(2, f"{option}={os.environ[env]}")
     # An exclusive record prevents duplicate submission even after an ambiguous
     # scheduler response. Such a record requires manual inspection, never retry.
     fd = os.open(record, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)

@@ -41,6 +41,8 @@ def submit(root, before=0):
 def test_partial_queues_one_strict_dependent_job(tmp_path, monkeypatch):
     root = saved(tmp_path / "run")
     commands = []
+    monkeypatch.setenv("SLURM_JOB_PARTITION", "burst")
+    monkeypatch.setenv("SLURM_JOB_QOS", "burst")
     def call(command, **kwargs):
         commands.append(command)
         return SimpleNamespace(stdout="456;cluster\n")
@@ -49,6 +51,8 @@ def test_partial_queues_one_strict_dependent_job(tmp_path, monkeypatch):
     command = commands[0]
     assert "--dependency=afterok:123" in command
     assert "--nodelist=node-a" in command
+    assert "--partition=burst" in command
+    assert "--qos=burst" in command
     exports = next(arg for arg in command if arg.startswith("--export="))
     assert "NETSPLIT_STRICT_RESUME=" + str(root.resolve()) in exports
     assert command[-1] == str(root.resolve())

@@ -103,7 +103,8 @@ To keep a partial campaign moving across laptop disconnections, also export
 path) when submitting the flexible launcher. Its default request is eight hours,
 with a one-hour minimum for backfill. After a successful partial sweep that
 finishes at least one whole workload cell, it submits one dependent continuation
-on the same node. The continuation requires the same saved hardware profile and
+on the same node, preserving the successful allocation's partition and QoS.
+The continuation requires the same saved hardware profile and
 repeats all frozen runtime, correctness and calibration checks. A failed gate,
 no progress, an ambiguous scheduler response, or a complete grid stops the chain.
 Submission records live in the private campaign directory. Each successor waits
