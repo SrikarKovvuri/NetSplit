@@ -3,10 +3,12 @@
 set -euo pipefail
 umask 077
 login=${1:-srk2211@insomnia.rcs.columbia.edu}
+# Keep an attended connection available across long allocation/monitoring gaps.
+persist=${NETSPLIT_SSH_PERSIST:-12h}
 session=$(mktemp -d /tmp/netsplit-ssh.XXXXXXXX)
 sock="$session/ctl"
 ssh -M -S "$sock" \
-    -o ControlPersist=4h \
+    -o "ControlPersist=$persist" \
     -o ServerAliveInterval=60 \
     -o ServerAliveCountMax=3 \
     -fN "$login"

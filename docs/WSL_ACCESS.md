@@ -12,7 +12,12 @@ Enter your password and Duo response there. Send only the final line:
 
     Control socket: /tmp/netsplit-ssh.XXXXXXXX/ctl
 
-Keep Ubuntu WSL running. The connection persists for up to four idle hours.
+Keep Ubuntu WSL running. The connection persists for up to twelve idle hours;
+this is an idle timeout, not a guarantee against network loss or laptop sleep.
+Set `NETSPLIT_SSH_PERSIST` when invoking the helper to override it (for example,
+`NETSPLIT_SSH_PERSIST=4h bash /mnt/d/NetSplit/scripts/auth-wsl.sh` inside Ubuntu).
+If the connection expires, authenticate again and inspect existing Slurm jobs
+before submitting a replacement. The jobs continue independently of SSH.
 The agent first checks the socket with ssh -O check, inspects existing jobs,
 container and checkpoint locations, then uploads a frozen source snapshot.
 GPU computations occur only inside Slurm allocations.
