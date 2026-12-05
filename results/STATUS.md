@@ -1,6 +1,6 @@
 # NetSplit Step 1 status
 
-Measured snapshot captured December 4, 2026, 22:27 Eastern; continuations remain active:
+Measured snapshot captured December 4, 2026, 23:06 Eastern; the next continuation is queued:
 
 - Real two-GPU correctness passed on two matching NVIDIA RTX A6000 GPUs.
 - All three splits passed equal-length and unequal-length four-request cases.
@@ -25,17 +25,18 @@ Measured snapshot captured December 4, 2026, 22:27 Eastern; continuations remain
   cluster container. All nine final-audit tests pass locally, including damaged
   traces and inconsistent saved outputs. The raw-evidence audit also passed
   all nine actual GPU trials in the saved prerequisite preview.
-- Audited experiment A trials in this snapshot: **18 / 72**, covering all three splits and
-  three trials at B1/P128 and B1/P512.
-- Audited experiment B trials: **54 / 216**, covering all three splits, all
-  three conditions and three trials at B1/P128 and B1/P512. All 36
+- Audited experiment A trials in this snapshot: **27 / 72**, covering all three splits and
+  three trials at B1/P128, B1/P512 and B2/P128.
+- Audited experiment B trials: **81 / 216**, covering all three splits, all
+  three conditions and three trials at B1/P128, B1/P512 and B2/P128. All 54
   slowdown/control checks passed, including output equality, injection timing
   and recovery drift.
-- All 81 captured accepted runs (including nine preview trials) passed an independent
+- All 117 captured accepted runs (including nine preview trials) passed an independent
   local audit of workload/output hashes, trace lengths, timings and identity.
-- The continuation is running on the same hardware profile. Correctness and
-  the fixed-size calibration recheck passed (latest measured ratio 1.56227).
-  The next continuation is queued. No complete-grid conclusion is claimed.
+- The third allocation completed successfully on the same hardware profile.
+  Correctness and the fixed-size calibration recheck passed (latest measured
+  ratio 1.56227). The next continuation is queued for two matching A6000s.
+  No complete-grid conclusion is claimed.
 
 ## Fixed configuration and scope
 
@@ -82,9 +83,13 @@ At B1/P512, the corresponding active-window saving was **1.043 +/- 0.063 ms
 per batch step**, also across three trials. 12/16 had the lowest mean active
 step latency among the three placements at both prompt lengths.
 
+At B2/P128, 12/16 saved **1.040 +/- 0.055 ms per batch step** versus 14/14
+during sustained slowdown, across three trials. It also had the lowest mean
+active step latency among the three placements in this cell.
+
 Healthy placements were close relative to trial variation. P512 whole-decode
 throughput had more variation, including higher post-injection latency in one
 12/16 sustained trial; all trials are retained. Highest whole-run means should
-not be treated as reliable winners when variation overlaps. The other six
+not be treated as reliable winners when variation overlaps. The other five
 timed workload cells remain unfinished. No migration cost is included; this
 measures the benefit of already using the placement.

@@ -8,8 +8,8 @@ serving API, tensor parallelism, or crash recovery.
 splits, unequal prompts, greedy agreement and injector invariance. Calibration
 and all nine matched preview runs passed on two RTX A6000s. A new A6000 allocation also
 passed all prerequisites and is running the full A+B sweep. The latest audited snapshot contains
-18/72 experiment A trials and 54/216 experiment B trials. At B1, both prompt
-lengths favor 12/16 during active slowdown; the remaining grid is incomplete.
+27/72 experiment A trials and 81/216 experiment B trials. The first three
+workload cells favor 12/16 during active slowdown; the remaining grid is incomplete.
 See the [measured preview](results/preview/README.md).
 See [results/STATUS.md](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.

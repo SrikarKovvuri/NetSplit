@@ -134,6 +134,7 @@ def report(root):
             ax.errorbar([r["split"] for r in rows], [r["decode_tokens_per_second"]["mean"] for r in rows],
                         yerr=[r["decode_tokens_per_second"]["stdev"] or 0 for r in rows], marker="o", capsize=4, label=condition)
         ax.set_xticks([12, 14, 16], ["12/16", "14/14", "16/12"])
+        ax.set_xlabel("Layer split (GPU 0 / GPU 1)")
         ax.set_title(f"B={b}, prompt={p} tokens")
         ax.set_ylabel("Decode tokens/s")
         ax.grid(alpha=.2)
