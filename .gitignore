@@ -26,3 +26,14 @@ results/sweep/*
 !results/sweep/throughput-by-split.png
 !results/sweep/slowdown-recovery.png
 !results/sweep/slowdown-effects-summary.json
+
+!results/h100/
+results/h100/*
+!results/h100/README.md
+!results/h100/summary.json
+!results/h100/active-placement-comparison.json
+!results/h100/placement-savings.json
+!results/h100/gaps.json
+!results/h100/slowdown-effects-summary.json
+!results/h100/throughput-by-split.png
+!results/h100/slowdown-recovery.png

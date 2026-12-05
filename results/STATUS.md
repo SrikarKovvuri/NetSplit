@@ -1,7 +1,21 @@
 # NetSplit Step 1 status
 
-Measured snapshot captured December 5, 2026, 00:28 Eastern. Allocation status
-checked at 01:13 Eastern: the next job is pending; no GPUs are currently assigned.
+Latest check: December 5, 2026, 13:13 Eastern. The H100 allocation completed
+successfully in 54m29s within a one-hour grant. Its independent campaign has
+45 accepted runs (A 9/72, B 27/216, preview 9/9), all independently audited.
+[H100 results and figures](h100/README.md) are separate from the A6000 results.
+Its reference calibration ratio was 1.45884, with all correctness, preview,
+timing, output-invariance and instrumentation checks passing.
+
+The next flexible two-GPU request is pending; no GPUs are currently assigned.
+The cluster-side launcher now queues one strict, same-node dependent successor
+after successful partial progress. Failed validation, no progress and ambiguous
+submission responses stop the chain. It never merges hardware campaigns.
+Eighteen selector/continuation tests and seven WSL launcher scenarios passed.
+All remaining experiment cells and the final full-grid audit are still required.
+
+The following A6000 snapshot was captured December 5, 2026, 00:28 Eastern:
+
 
 - Real two-GPU correctness passed on two matching NVIDIA RTX A6000 GPUs.
 - All three splits passed equal-length and unequal-length four-request cases.

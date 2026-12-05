@@ -4,19 +4,19 @@ Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
 matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller,
 serving API, tensor parallelism, or crash recovery.
 
-**Validation status:** real FP32 two-GPU correctness now passes for all three
-splits, unequal prompts, greedy agreement and injector invariance. Calibration
-and all nine matched preview runs passed on two RTX A6000s. A separate A6000
-campaign also passed all prerequisites. Its latest audited snapshot contains
-36/72 experiment A trials and 81/216 experiment B trials. The three completed
-timed cells favor 12/16 during active slowdown. A B2/P512 timed attempt failed
-the drift gate and must be repeated; the remaining grid is incomplete. As of
-December 5, 2026, 01:13 Eastern, the next two-GPU allocation is pending. It can
-use any suitable matching pair, resuming only a compatible campaign or starting
-a separate validated hardware baseline.
-See the [current partial results and figures](results/sweep/README.md) and the
-[earlier prerequisite preview](results/preview/README.md).
-See [results/STATUS.md](results/STATUS.md).
+**Validation status:** real FP32 two-GPU correctness passes for all three
+splits, unequal prompts, greedy agreement and injector invariance. Two separate
+partial campaigns have been independently audited: A6000 has A 36/72 and B 81/216;
+H100 NVL has A 9/72 and B 27/216. Each also has nine accepted preview trials.
+The H100 allocation completed successfully; the next flexible two-GPU request
+is pending as of December 5, 2026, 13:13 Eastern. Successful partial runs can
+now queue strict dependent continuations from the cluster.
+
+Both full experiments remain incomplete. The A6000 B2/P512 timed attempt failed
+the drift gate and must be repeated when that campaign resumes. Measurements
+from separate hardware profiles are not merged. See the [A6000 partial results](results/sweep/README.md),
+[H100 partial results](results/h100/README.md), [earlier prerequisite preview](results/preview/README.md),
+and [current status](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
 
 ## Entry points
