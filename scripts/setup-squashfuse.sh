@@ -32,6 +32,22 @@ mkdir -p extracted bin
 )
 test -x extracted/usr/libexec/apptainer/bin/squashfuse_ll
 test -r extracted/usr/lib64/libfuse3.so.3
+# cpio preserves newer existing files. Verify the executable bytes too, so
+# rerunning in a stale directory cannot silently select an unpinned helper.
+verify_member() {
+    local package=$1 member=$2 expected actual
+    expected=$(rpm2cpio "$package" | cpio -i --quiet --to-stdout "$member" | sha256sum)
+    actual=$(sha256sum "extracted/${member#./}")
+    [[ "${expected%% *}" = "${actual%% *}" ]] || {
+        echo "Extracted member differs from pinned package: $member; use a fresh directory." >&2
+        return 1
+    }
+}
+verify_member apptainer-1.4.5-1.x86_64.rpm ./usr/libexec/apptainer/bin/squashfuse_ll
+verify_member fuse3-libs-3.3.0-19.el8.x86_64.rpm ./usr/lib64/libfuse3.so.3.3.0
+[[ $(readlink extracted/usr/lib64/libfuse3.so.3) = libfuse3.so.3.3.0 ]]
+sha256sum extracted/usr/libexec/apptainer/bin/squashfuse_ll \
+    extracted/usr/lib64/libfuse3.so.3.3.0 > helper-sha256.txt
 cat > bin/squashfuse_ll <<'WRAPPER'
 #!/bin/bash
 set -euo pipefail
