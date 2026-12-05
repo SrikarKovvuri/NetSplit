@@ -19,6 +19,8 @@ def parser():
     p.add_argument("command", choices=["run", "correctness", "cpu-check", "smoke", "paired", "sweep", "report"])
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--model", default=MODEL_ID)
+    p.add_argument("--resume", action="store_true", help="Continue a validated saved sweep")
+    p.add_argument("--max-cells", type=int, help="Stop successfully after this many complete batch/prompt cells")
     p.add_argument("--revision")
     p.add_argument("--allow-download", action="store_true")
     p.add_argument("--gpu-model", choices=["RTX A6000", "L40S", "any"], default="RTX A6000",
@@ -39,7 +41,12 @@ def parser():
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
+    cli = parser()
+    args = cli.parse_args(argv)
+    if (args.resume or args.max_cells is not None) and args.command != "sweep":
+        cli.error("--resume and --max-cells require sweep")
+    if args.max_cells is not None and args.max_cells < 1:
+        cli.error("--max-cells must be positive")
     if args.command == "report":
         from .report import report
         report(args.output)
@@ -59,8 +66,8 @@ def main(argv=None):
     model, tokenizer, identity = load_model(args.model, args.revision, args.dtype, args.allow_download)
     provenance = metadata(identity)
     if args.command in ("smoke", "paired", "sweep"):
-        campaign = Campaign(model, tokenizer, provenance, args.output, args.seed, args.matrix_dtype)
-        campaign.run(args.command, args.matrix_sizes)
+        campaign = Campaign(model, tokenizer, provenance, args.output, args.seed, args.matrix_dtype, resume=args.resume)
+        campaign.run(args.command, args.matrix_sizes, max_cells=args.max_cells)
         if args.command != "smoke":
             from .report import report
             report(args.output)

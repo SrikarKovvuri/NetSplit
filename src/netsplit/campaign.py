@@ -10,6 +10,7 @@ import torch
 
 from .benchmark import RunConfig, run, write_json
 from .correctness import check
+from .checkpoint import cell_keys, load_checkpoint, run_key
 from .runner import FixedSplit, Injector
 from .workload import make_workload
 
@@ -27,23 +28,37 @@ def next_matrix_size(means):
 
 
 class Campaign:
-    def __init__(self, model, tokenizer, metadata, output, seed=1234, matrix_dtype="bfloat16"):
+    def __init__(self, model, tokenizer, metadata, output, seed=1234, matrix_dtype="bfloat16", resume=False):
         self.model, self.tokenizer, self.metadata = model.cpu(), tokenizer, metadata
         self.output = Path(output)
-        self.output.mkdir(parents=True, exist_ok=False)
-        self.seed, self.matrix_dtype = seed, matrix_dtype
-        self.counter, self.accepted = 0, []
+        self.seed, self.matrix_dtype, self.resuming = seed, matrix_dtype, resume
         self.workloads = {}
-        self.manifest = {"status": "running", "accepted_runs": self.accepted, "failed_attempts": [],
-                         "planned_splits": [14, 16, 12], "planned_batches": [1, 2, 4, 8],
-                         "planned_prompt_tokens": [128, 512], "trials": 3,
-                         "seed": seed, "matrix_dtype": matrix_dtype,
-                         "gpu_names": metadata["gpu_names"],
-                         "model_dtype": str(next(model.parameters()).dtype)}
+        if resume:
+            self.manifest, self.accepted_keys, self.counter = load_checkpoint(
+                self.output, metadata, seed, matrix_dtype, str(next(model.parameters()).dtype))
+            self.accepted = self.manifest["accepted_runs"]
+        else:
+            self.output.mkdir(parents=True, exist_ok=False)
+            self.counter, self.accepted, self.accepted_keys = 0, [], set()
+            self.manifest = {"status": "running", "accepted_runs": self.accepted, "failed_attempts": [],
+                             "planned_splits": [14, 16, 12], "planned_batches": [1, 2, 4, 8],
+                             "planned_prompt_tokens": [128, 512], "trials": 3,
+                             "seed": seed, "matrix_dtype": matrix_dtype,
+                             "gpu_names": metadata["gpu_names"],
+                             "model_dtype": str(next(model.parameters()).dtype)}
+        sessions = self.manifest.setdefault("sessions", [])
+        self.session_index = len(sessions)
+        sessions.append({"index": self.session_index, "resumed": resume,
+                         "allocation": metadata.get("allocation", {})})
+        write_json(self.output / f"session-{self.session_index:03d}-metadata.json", metadata)
+        self.manifest["status"] = "running"
+        self.manifest.pop("error", None)
         self.save()
 
     def save(self):
-        write_json(self.output / "manifest.json", self.manifest)
+        pending = self.output / ".manifest.next.json"
+        write_json(pending, self.manifest)
+        pending.replace(self.output / "manifest.json")
 
     def execute(self, cfg):
         import copy
@@ -103,6 +118,25 @@ class Campaign:
         self.save()
         return chosen
 
+    def recheck_calibration(self, size):
+        rows = []
+        for trial in range(3):
+            values = {}
+            order = ["healthy", "always"] if trial % 2 == 0 else ["always", "healthy"]
+            for condition in order:
+                name, result, _ = self.execute(self.config(matrix_size=size, trial=trial,
+                    output_tokens=128, condition=condition, purpose="calibration_recheck"))
+                values[condition] = {"path": name, "gpu0_ms": result["mean_gpu0_stage_ms"]}
+            rows.append({"trial": trial, **values,
+                         "ratio": values["always"]["gpu0_ms"] / values["healthy"]["gpu0_ms"]})
+        ratio = statistics.mean(r["ratio"] for r in rows)
+        result = {"frozen_size": size, "matrix_dtype": self.matrix_dtype,
+                  "mean_ratio": ratio, "trials": rows, "passed": 1.35 <= ratio <= 1.65}
+        write_json(self.output / f"session-{self.session_index:03d}-calibration.json", result)
+        if not result["passed"]:
+            raise RuntimeError("Frozen calibration does not transfer to this allocation; existing runs retained")
+        return size
+
     def pilot_length(self, batch, prompt, size, splits):
         seconds = []
         for split in splits:
@@ -134,6 +168,7 @@ class Campaign:
                 if not checks["passed"]:
                     raise RuntimeError("Paired trace/output validation failed; inspect trace-check JSON before sweep")
                 self.accepted.extend(name for name, _, _ in group)
+                self.accepted_keys.update(run_key(r["config"]) for _, r, _ in group)
                 self.save()
                 return group
             self.manifest["failed_attempts"].append({"batch": batch, "prompt": prompt,
@@ -143,8 +178,12 @@ class Campaign:
             length *= 2
         raise RuntimeError("No complete paired workload after four length attempts")
 
-    def run(self, mode, sizes):
-        size = sizes[0]
+    def run(self, mode, sizes, max_cells=None):
+        if (self.resuming or max_cells is not None) and mode != "sweep":
+            raise ValueError("Resume and cell limits require sweep mode")
+        if max_cells is not None and max_cells < 1:
+            raise ValueError("max_cells must be positive")
+        size = self.manifest["calibration"]["chosen_size"] if self.resuming else sizes[0]
         try:
             # Required first healthy 14/14 run, then all-placement correctness.
             self.execute(self.config(matrix_size=size, output_tokens=32, purpose="smoke"))
@@ -153,28 +192,49 @@ class Campaign:
                 "left_padded": make_workload(self.tokenizer, [13, 24, 37, 49], self.seed)},
                 devices=("cuda:0", "cuda:1"), matrix_size=max(size, 2048),
                 matrix_dtype=getattr(torch, self.matrix_dtype), steps=8)
-            write_json(self.output / "correctness.json", correctness)
+            write_json(self.output / f"session-{self.session_index:03d}-correctness.json", correctness)
+            if not self.resuming:
+                write_json(self.output / "correctness.json", correctness)
             if mode == "smoke":
                 self.manifest["status"] = "smoke_complete"
                 self.save()
                 return
-            size = self.calibrate(sizes)
-            # One full paired workload must pass before expansion.
-            preview = self.paired(4, 128, size, [14], "preview")
-            from .report import hardware_label, trace_figure
-            trace_figure([(self.output / n, r, t) for n, r, t in preview],
-                         self.output / "preview-traces.png", hardware_label(self.manifest))
+            if self.resuming:
+                size = self.recheck_calibration(size)
+            else:
+                size = self.calibrate(sizes)
+                # One full paired workload must pass before expansion.
+                preview = self.paired(4, 128, size, [14], "preview")
+                from .report import hardware_label, trace_figure
+                trace_figure([(self.output / n, r, t) for n, r, t in preview],
+                             self.output / "preview-traces.png", hardware_label(self.manifest))
             if mode == "sweep":
+                completed_here = 0
                 for batch in (1, 2, 4, 8):
                     for prompt in (128, 512):
+                        healthy_keys = cell_keys(batch, prompt, "healthy_baseline")
+                        timed_keys = cell_keys(batch, prompt, "timed_sweep")
+                        if (healthy_keys | timed_keys) <= self.accepted_keys:
+                            continue
+                        if max_cells is not None and completed_here >= max_cells:
+                            self.manifest["status"] = "sweep_partial"
+                            self.save()
+                            return
                         cells = [(s, t) for s in (14, 16, 12) for t in range(3)]
                         random.Random(self.seed + batch + prompt).shuffle(cells)
                         for split, trial in cells:
-                            name, _, _ = self.execute(self.config(split=split, batch=batch,
-                                prompt_tokens=prompt, matrix_size=size, trial=trial, purpose="healthy_baseline"))
+                            cfg = self.config(split=split, batch=batch, prompt_tokens=prompt,
+                                matrix_size=size, trial=trial, purpose="healthy_baseline")
+                            key = ("healthy_baseline", batch, prompt, split, "healthy", trial)
+                            if key in self.accepted_keys:
+                                continue
+                            name, _, _ = self.execute(cfg)
                             self.accepted.append(name)
+                            self.accepted_keys.add(key)
                             self.save()
-                        self.paired(batch, prompt, size, [14, 16, 12], "timed_sweep")
+                        if not timed_keys <= self.accepted_keys:
+                            self.paired(batch, prompt, size, [14, 16, 12], "timed_sweep")
+                        completed_here += 1
             self.manifest["status"] = mode + "_complete"
             self.save()
         except Exception as e:

@@ -180,3 +180,23 @@ universal split winner until all batch/prompt cells are measured.
 - [Qwen model configuration](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/config.json)
 - [Pinned Qwen2 implementation](https://github.com/huggingface/transformers/blob/v4.46.3/src/transformers/models/qwen2/modeling_qwen2.py)
 - [PyTorch CUDA event API](https://pytorch.org/docs/stable/generated/torch.cuda.Event.html)
+
+## Interrupted or short allocations
+
+A validated paired campaign can be extended by sweep --resume --max-cells 1.
+Accepted runs remain immutable. Each continuation checks the same node, GPU
+model pair, interconnect class, peer access, driver/runtime, model file hashes,
+weight/matrix precision, seed and core benchmark source hashes. The same
+physical GPU UUIDs are recorded per run but are not required; each complete
+comparison group stays inside one allocation on the original node.
+
+The stored calibration is not implicitly assumed on a new allocation: the selected dimension stored in the manifest is remeasured in
+three healthy/injected pairs, and must still satisfy the 1.35–1.65 ratio
+range. No new dimension is selected on continuation. All-placement
+correctness is also rerun and retained per allocation.
+
+Only complete cells are skipped. A partially saved healthy group is retained
+as abandoned evidence and all nine trials restart. Paired groups are accepted
+atomically only after all 27 runs pass; interrupted groups restart wholly with
+a new pilot. Allocation metadata, correctness, calibration rechecks and raw
+runs are preserved. The final report still requires all 72 A and 216 B trials.

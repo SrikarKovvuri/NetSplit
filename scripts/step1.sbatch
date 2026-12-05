@@ -49,7 +49,17 @@ export APPTAINERENV_TRANSFORMERS_OFFLINE=1
 export APPTAINERENV_PYTHONDONTWRITEBYTECODE=1
 export APPTAINERENV_OMP_NUM_THREADS=4
 export APPTAINERENV_MKL_NUM_THREADS=4
-exec apptainer exec --cleanenv --nv \
+campaign_output=/output/campaign
+extra_binds=()
+lock_command=()
+if [[ -n "${NETSPLIT_RESUME_ROOT:-}" ]]; then
+    test -f "$NETSPLIT_RESUME_ROOT/manifest.json"
+    extra_binds=(--bind "$NETSPLIT_RESUME_ROOT:/resume")
+    campaign_output=/resume
+    # flock holds the lock outside the container and releases it on job exit.
+    lock_command=(flock -n "$NETSPLIT_RESUME_ROOT/.resume.lock")
+fi
+exec "${lock_command[@]}" apptainer exec --cleanenv --nv "${extra_binds[@]}" \
     --bind "$root:/netsplit:ro,$runtime:/runtime,$model_root:/checkpoint:ro,$out:/output" \
     --pwd /netsplit "$image" /runtime/venv/bin/python -m netsplit.cli "$mode" \
-    --model "$model_inside" --output /output/campaign "$@"
+    --model "$model_inside" --output "$campaign_output" "$@"

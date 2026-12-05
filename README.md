@@ -174,3 +174,28 @@ slowdown-effects.json, active-placement-comparison.json and placement-savings.js
 prompt size, split, condition and trial. REPORT.md states which split had the
 highest observed mean and the matched milliseconds saved by already using
 12/16 instead of 14/14. No figures or winners are fabricated if GPU data is absent.
+
+## Continue in shorter allocations
+
+After a complete paired preview has passed, continue the same campaign with
+one complete batch/prompt cell per allocation. Both experiments still cover
+the full original grid; a cell contains nine healthy A trials and 27 matched
+B trials. Keep allocations on the original node and GPU model.
+
+    export NETSPLIT_RESUME_ROOT="/absolute/path/to/validated/campaign"
+    sbatch --partition=short --qos=free --nodelist=ORIGINAL_NODE \
+      --gres=gpu:A6000:2 --mem=24G --time=01:00:00 scripts/campaign.sbatch \
+      "$campaign" sweep --resume --max-cells 1 --dtype float32 --matrix-dtype float32
+
+Submit later cells with --dependency=afterok:PREVIOUS_JOB and
+--kill-on-invalid-dep=yes. There are eight batch/prompt cells. The last
+successful continuation reports sweep_complete; earlier ones report
+sweep_partial and retain explicit gaps.
+
+Resume checks model file hashes, precision, node, GPU models, interconnect,
+driver/runtime, seed and unchanged benchmark/runner/correctness code.
+Orchestration/report code may evolve without silently changing measured kernels.
+Every allocation reruns real correctness and rechecks the frozen matrix size
+with three calibration pairs. The injector is never resized on resume.
+Incomplete paired groups restart wholly; partial healthy groups also restart.
+The Slurm wrapper takes an exclusive lock and manifest replacement is atomic.
