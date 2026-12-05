@@ -1,0 +1,674 @@
+[
+  {
+    "purpose": "healthy_baseline",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 1,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 4,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 12,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 14,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 128,
+    "split": 16,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "sustained",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "brief",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "completed_trials": 0
+  },
+  {
+    "purpose": "timed_sweep",
+    "batch": 8,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "sustained",
+    "completed_trials": 0
+  }
+]

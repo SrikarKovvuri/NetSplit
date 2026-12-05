@@ -37,3 +37,14 @@ results/h100/*
 !results/h100/slowdown-effects-summary.json
 !results/h100/throughput-by-split.png
 !results/h100/slowdown-recovery.png
+
+!results/a6000-node/
+results/a6000-node/*
+!results/a6000-node/README.md
+!results/a6000-node/summary.json
+!results/a6000-node/active-placement-comparison.json
+!results/a6000-node/placement-savings.json
+!results/a6000-node/gaps.json
+!results/a6000-node/slowdown-effects-summary.json
+!results/a6000-node/throughput-by-split.png
+!results/a6000-node/slowdown-recovery.png

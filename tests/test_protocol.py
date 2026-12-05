@@ -153,7 +153,10 @@ def test_full_report_on_explicit_synthetic_fixture(tmp_path):
                 (folder / "result.json").write_text(json.dumps(result))
                 (folder / "trace.jsonl").write_text("\n".join(json.dumps(r) for r in trace))
     (tmp_path / "manifest.json").write_text(json.dumps({"accepted_runs": accepted, "status": "SYNTHETIC TEST"}))
+    (tmp_path / accepted[0] / "metadata.json").write_text(json.dumps({
+        "gpu_topology": {"stdout": "GPU0 GPU1\nGPU0 X NODE\nGPU1 NODE X\n"}}))
     report(tmp_path)
+    assert "pair link=NODE" in (tmp_path / "REPORT.md").read_text(encoding="utf-8")
     for name in ("summary.json", "placement-savings.json", "active-placement-comparison.json",
                  "slowdown-effects.json", "gaps.json", "REPORT.md",
                  "throughput-by-split.png", "slowdown-recovery.png"):
@@ -195,11 +198,11 @@ def test_allocation_requires_selected_hardware(monkeypatch, expected, names, acc
 
 def test_report_hardware_label():
     from netsplit.report import hardware_label
-    assert hardware_label({"gpu_names": ["NVIDIA L40S"] * 2}) == "NVIDIA L40S + NVIDIA L40S"
+    assert hardware_label({"gpu_names": ["NVIDIA L40S"] * 2}) == "2 x NVIDIA L40S"
     assert hardware_label({}) == "GPU model not recorded"
 
 
 def test_report_hardware_label_includes_actual_weight_dtype():
     from netsplit.report import hardware_label
     label = hardware_label({"gpu_names": ["NVIDIA L40S"] * 2, "model_dtype": "torch.float32"})
-    assert label == "NVIDIA L40S + NVIDIA L40S; weights=torch.float32"
+    assert label == "2 x NVIDIA L40S; weights=float32"

@@ -115,6 +115,10 @@ def report(root):
     hardware = hardware_label(manifest)
     if not runs:
         raise ValueError("No accepted measured runs; no benchmark numbers or figures")
+    metadata_path = runs[0][0] / "metadata.json"
+    if metadata_path.exists():
+        from .checkpoint import pair_link
+        hardware += "; pair link=" + pair_link(json.loads(metadata_path.read_text(encoding="utf-8")))
     grouped = defaultdict(list)
     for _, r, _ in runs:
         c = r["config"]

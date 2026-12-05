@@ -8,16 +8,17 @@ serving API, tensor parallelism, or crash recovery.
 splits, unequal prompts, greedy agreement and injector invariance. Three separate
 partial campaigns have independently audited evidence: A6000/NV4 has A 36/72
 and B 81/216; H100 NVL/SYS has A 9/72 and B 27/216; A6000/NODE has A 9/72
-and B 0/216. Each also has nine accepted preview trials.
-As of December 5, 2026, 15:21 Eastern, a continuation is running on the
-A6000/NODE profile. Correctness and frozen calibration rechecks passed; the
-unfinished B group restarts in full after the preceding allocation's time limit.
+and B 27/216. Each also has nine accepted preview trials.
+As of December 5, 2026, 15:58 Eastern, the A6000/NODE campaign completed its
+first full workload cell and automatically started a continuation for B1/P512.
+The independent 45-run snapshot includes both allocations' prerequisite audits.
 The large-container unpacking bottleneck was resolved with a pinned direct-mount
-helper. Successful partial runs can queue strict dependent continuations.
+helper. Successful partial runs queue strict dependent continuations.
 
-Both full experiments remain incomplete. The A6000 B2/P512 timed attempt failed
+Both full experiments remain incomplete. The earlier A6000/NV4 B2/P512 timed attempt failed
 the drift gate and must be repeated when that campaign resumes. Measurements
-from separate hardware profiles are not merged. See the [A6000 partial results](results/sweep/README.md),
+from separate hardware profiles are not merged. See the [active A6000/NODE results](results/a6000-node/README.md),
+[earlier A6000/NV4 results](results/sweep/README.md),
 [H100 partial results](results/h100/README.md), [earlier prerequisite preview](results/preview/README.md),
 and [current status](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.

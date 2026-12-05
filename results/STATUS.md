@@ -1,19 +1,26 @@
 # NetSplit Step 1 status
 
-Latest check: December 5, 2026, 15:21 Eastern. A continuation is running on
-two RTX A6000 GPUs with a NODE interconnect. This is a separate hardware profile:
-its accepted, independently audited evidence is **A 9/72, B 0/216, preview 9/9**.
-All 18 accepted runs passed raw-trace, identity and instrumentation checks; all
-six preview slowdown/control comparisons passed. The fixed 1536-square FP32
-injector calibrated at ratio 1.35725 and rechecked at 1.35308 in the continuation.
-All six correctness cases passed again before new timed measurements began.
+Latest check: December 5, 2026, 15:58 Eastern. The first A6000/NODE workload
+cell completed successfully in 32m55s, and its automatic continuation is running
+on the same hardware profile for B1/P512. The independently audited snapshot is
+**A 9/72, B 27/216, preview 9/9**: one of eight complete workload cells.
+All 45 accepted runs passed raw-trace, identity and instrumentation checks; all
+24 matched preview/timed comparisons passed. Both contributing sessions' six
+correctness cases and raw calibration evidence passed. The fixed 1536-square
+FP32 injector calibrated at ratio 1.35725 and rechecked at 1.35308. The new
+allocation also passed correctness and rechecked calibration at 1.36411 before
+continuing. See the [A6000/NODE snapshot and figures](a6000-node/README.md).
+
+B1/P128's measured 14/14-to-12/16 active-window saving is 0.612 +/- 0.016 ms
+per batch step (three trials). The other seven cells remain incomplete in this
+snapshot, and these measurements are not combined with other hardware campaigns.
 
 The preceding one-hour allocation spent more than 27 minutes unpacking its SIF.
 A direct-mount helper opened the same image in a one-second launch probe, and the
 allocation then completed the preview and first A cell. Slurm stopped it at the
 wall-time limit with 14 finished and one interrupted B run; none of that incomplete
 27-run group was accepted. Raw evidence is preserved locally and on the cluster.
-The normal resume path recorded the abandoned group and is repeating it in full.
+The normal resume path recorded the abandoned group, then repeated all 27 runs successfully.
 
 The first continuation attempt exited before model execution because its original
 submission directory differed from its execution source directory. The corrected
@@ -38,8 +45,8 @@ cells and the final full-grid audit are still required.
 
 The prerequisite audit now independently reconciles accepted runs with their
 contributing sessions, all six correctness cases, and the raw three-pair calibration
-evidence. All six contributing sessions across the three saved campaign snapshots
-passed, including 36 raw calibration runs. Forty-three audit tests pass, including
+evidence. All seven contributing sessions across the three saved campaign snapshots
+passed, including 42 raw calibration runs. Forty-three audit tests pass, including
 missing sessions, foreign calibration records, incorrect injector activity, changed
 outputs and inconsistent reported ratios. This is additional partial-evidence
 validation; it does not establish full-grid completion.
