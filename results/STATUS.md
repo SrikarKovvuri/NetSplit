@@ -74,6 +74,9 @@ status contains only sanitized validation summaries.
 
 ## First accepted workload comparisons (partial results)
 
+The [audited partial figures and machine-readable summaries](sweep/README.md)
+cover the same captured snapshot below.
+
 For B1/P128, 12/16 saved **1.116 +/- 0.018 ms per batch step** versus 14/14
 during sustained slowdown (mean and sample SD across three trials). Comparisons
 use the same active decode indices and identical outputs. Whole-decode sustained

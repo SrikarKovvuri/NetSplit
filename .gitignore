@@ -15,3 +15,13 @@ results/preview/*
 !results/preview/README.md
 !results/preview/summary.json
 !results/preview/slowdown-recovery.png
+
+!results/sweep/
+results/sweep/*
+!results/sweep/README.md
+!results/sweep/summary.json
+!results/sweep/active-placement-comparison.json
+!results/sweep/placement-savings.json
+!results/sweep/gaps.json
+!results/sweep/throughput-by-split.png
+!results/sweep/slowdown-recovery.png
