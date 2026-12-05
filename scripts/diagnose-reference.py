@@ -1,5 +1,6 @@
 """Measure reference batch sensitivity without relaxing any campaign gate."""
 import argparse
+import copy
 from contextlib import nullcontext
 from torch.nn.attention import sdpa_kernel, SDPBackend
 import gc
@@ -17,6 +18,8 @@ p.add_argument("--output", type=Path, required=True)
 p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
 p.add_argument("--gpu-model", choices=["L40S", "any"], default="L40S")
 p.add_argument("--sdpa-backend", choices=["auto", "math"], default="auto")
+p.add_argument("--single-device", choices=["same", "cpu"], default="same")
+p.add_argument("--dtypes", nargs="+", choices=["float32", "bfloat16"], default=["float32", "bfloat16"])
 args = p.parse_args()
 if not os.environ.get("SLURM_JOB_ID"):
     raise RuntimeError("Diagnostic requires a Slurm allocation")
@@ -34,7 +37,7 @@ torch.backends.cudnn.allow_tf32 = False
 args.output.mkdir(parents=True, exist_ok=False)
 report = {"diagnostic_only": True, "device": args.device,
           "gpu": torch.cuda.get_device_name(0) if args.device == "cuda" else None,
-          "torch": torch.__version__, "sdpa_backend": args.sdpa_backend, "cases": []}
+          "torch": torch.__version__, "sdpa_backend": args.sdpa_backend, "single_device": args.single_device, "cases": []}
 
 def save():
     (args.output / "reference-diagnostic.json").write_text(
@@ -46,8 +49,9 @@ def predict(model, ids, mask, steps):
         return reference(model, ids, mask, steps)
 
 try:
-    for dtype in ("float32", "bfloat16"):
+    for dtype in args.dtypes:
         model, tokenizer, _ = load_model(args.model, dtype=dtype)
+        single_model = copy.deepcopy(model) if args.single_device == "cpu" else model
         model.to(args.device)
         atol, rtol = tolerance(next(model.parameters()).dtype)
         for case, lengths in (("equal", [32]*4), ("left_padded", [13, 24, 37, 49])):
@@ -57,7 +61,7 @@ try:
             batched, batch_tokens = predict(model, ids, mask, 8)
             for row, length in enumerate(lengths):
                 single_ids = ids[row:row+1, -length:]
-                single, single_tokens = predict(model, single_ids, torch.ones_like(single_ids), 8)
+                single, single_tokens = predict(single_model, single_ids, torch.ones_like(single_ids), 8)
                 per_step = []
                 for step, (a, b) in enumerate(zip(batched, single)):
                     a = a[row:row+1]
@@ -72,7 +76,7 @@ try:
                     "single_tokens": single_tokens[0].tolist()})
                 save()
                 print(json.dumps(report["cases"][-1]), flush=True)
-        del model
+        del model, single_model
         gc.collect()
         if args.device == "cuda":
             torch.cuda.empty_cache()
