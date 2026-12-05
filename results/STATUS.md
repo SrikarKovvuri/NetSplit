@@ -20,9 +20,10 @@ As checked December 4, 2026, evening Eastern:
   calibration passed (1664 x 1664 FP32, measured ratio 1.56258); the matched
   preview is running. A continuation is queued for remaining full-grid work.
   Results from different campaign hardware are kept separate.
-- All 51 local tests pass. The 47 tests in the frozen benchmark source also
-  passed in the cluster container. The additional final-grid audit tests reject
-  missing, duplicated, unexpected and incorrectly sized trials.
+- The 47 tests in the frozen benchmark source passed locally and in the
+  cluster container. All nine final-audit tests pass locally, including damaged
+  traces and inconsistent saved outputs. The raw-evidence audit also passed
+  all nine actual GPU trials in the saved prerequisite preview.
 - Completed experiment A/B configurations: **0**. No split winners or placement
   savings are claimed yet.
 

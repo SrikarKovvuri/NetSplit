@@ -35,6 +35,37 @@ def require_full_grid(manifest, configs):
         raise ValueError("Experiment A must use 256 generated tokens")
 
 
+def verify_run(folder, result, trace):
+    """Reconcile one result with the workload and per-step evidence on disk."""
+    folder = Path(folder)
+    cfg = result["config"]
+    def require(ok, message):
+        if not ok:
+            raise ValueError(f"{folder.name}: {message}")
+    tokens = result["generated_tokens_by_step"]
+    require(len(tokens) == cfg["output_tokens"] and
+            all(len(row) == cfg["batch"] for row in tokens), "generated token shape")
+    require(digest(tokens) == result["output_sha256"], "output digest")
+    workload = json.loads((folder / "workload.json").read_text(encoding="utf-8"))
+    saved_hash = workload.pop("sha256")
+    require(digest(workload) == saved_hash == result["workload_sha256"], "workload digest")
+    require(workload["lengths"] == [cfg["prompt_tokens"]] * cfg["batch"], "prompt lengths")
+    require(len({tuple(row) for row in workload["input_ids"]}) == cfg["batch"], "distinct requests")
+    require(len(trace) == cfg["output_tokens"] - 1, "truncated trace")
+    for step, row in enumerate(trace, 1):
+        require(row["decode_step"] == step and row["batch_size"] == cfg["batch"], "trace step/batch")
+        require(row["token_ids"] == tokens[step], "trace token mismatch")
+        require(row["cached_tokens_before"] == [cfg["prompt_tokens"] + step - 1] * cfg["batch"], "cache positions")
+        require(row["split"] == f"{cfg['split']}/{28-cfg['split']}", "trace split")
+        require(all(math.isfinite(row[k]) and row[k] > 0 for k in
+                    ("batch_step_ms", "gpu0_stage_ms", "gpu1_stage_ms")), "invalid timing")
+    require(coverage(cfg["condition"], trace, result["decode_elapsed_s"]) == result["coverage"], "coverage mismatch")
+    require(math.isclose(trace[-1]["host_delivery_s"], result["decode_elapsed_s"]), "decode interval")
+    numerator = cfg["batch"] * (cfg["output_tokens"] - 1)
+    require(result["decode_tokens"] == numerator and math.isclose(
+        result["decode_tokens_per_second"], numerator/result["decode_elapsed_s"]), "throughput definition")
+
+
 def audit(root):
     root = Path(root)
     manifest, runs = load_runs(root)
@@ -43,32 +74,8 @@ def audit(root):
     load_checkpoint(root, reference, manifest["seed"], manifest["matrix_dtype"], manifest["model_dtype"])
     groups = defaultdict(list)
     for folder, result, trace in runs:
+        verify_run(folder, result, trace)
         cfg = result["config"]
-        def require(ok, message):
-            if not ok:
-                raise ValueError(f"{folder.name}: {message}")
-        tokens = result["generated_tokens_by_step"]
-        require(len(tokens) == cfg["output_tokens"] and
-                all(len(row) == cfg["batch"] for row in tokens), "generated token shape")
-        require(digest(tokens) == result["output_sha256"], "output digest")
-        workload = json.loads((folder / "workload.json").read_text(encoding="utf-8"))
-        saved_hash = workload.pop("sha256")
-        require(digest(workload) == saved_hash == result["workload_sha256"], "workload digest")
-        require(workload["lengths"] == [cfg["prompt_tokens"]] * cfg["batch"], "prompt lengths")
-        require(len({tuple(row) for row in workload["input_ids"]}) == cfg["batch"], "distinct requests")
-        require(len(trace) == cfg["output_tokens"] - 1, "truncated trace")
-        for step, row in enumerate(trace, 1):
-            require(row["decode_step"] == step and row["batch_size"] == cfg["batch"], "trace step/batch")
-            require(row["token_ids"] == tokens[step], "trace token mismatch")
-            require(row["cached_tokens_before"] == [cfg["prompt_tokens"] + step - 1] * cfg["batch"], "cache positions")
-            require(row["split"] == f"{cfg['split']}/{28-cfg['split']}", "trace split")
-            require(all(math.isfinite(row[k]) and row[k] > 0 for k in
-                        ("batch_step_ms", "gpu0_stage_ms", "gpu1_stage_ms")), "invalid timing")
-        require(coverage(cfg["condition"], trace, result["decode_elapsed_s"]) == result["coverage"], "coverage mismatch")
-        require(math.isclose(trace[-1]["host_delivery_s"], result["decode_elapsed_s"]), "decode interval")
-        numerator = cfg["batch"] * (cfg["output_tokens"] - 1)
-        require(result["decode_tokens"] == numerator and math.isclose(
-            result["decode_tokens_per_second"], numerator/result["decode_elapsed_s"]), "throughput definition")
         groups[(cfg["purpose"], cfg["batch"], cfg["prompt_tokens"])].append((folder.name, result, trace))
     for (purpose, _, _), group in groups.items():
         if len({r["output_sha256"] for _, r, _ in group}) != 1 or len({r["workload_sha256"] for _, r, _ in group}) != 1:
