@@ -81,6 +81,19 @@ The runtime still requires two matching GPU models on one node. Actual GPU
 names and weight dtype are recorded in manifests and figure titles. Keep a
 complete campaign on one hardware/precision configuration.
 
+When existing validated campaigns are available, the flexible launcher can use
+the first matching GPU pair offered by Slurm while preserving compatible work:
+
+    sbatch scripts/opportunistic-resume.sbatch "$campaign" /absolute/prior/campaign /absolute/other/campaign
+
+It prefers the saved campaign with the most accepted runs on the allocated
+hostname, GPU models and interconnect. Full source, model and runtime identity
+checks still run inside the container. If none matches, it creates an independent
+campaign and repeats all prerequisites; results from different hardware are not
+merged. The FP32 launcher uses the granted wall time to cap work, and interrupted
+comparison groups remain unaccepted and restart as a whole. For an immutable
+older source snapshot, set NETSPLIT_SELECTOR to the uploaded select-resume.py path.
+
 This runs both full experiments: A (72 healthy trials) and B (216 matched
 healthy/brief/sustained trials), plus calibration and validation. The injector
 is calibrated afresh on the selected hardware; its measured matrix size stays
