@@ -10,7 +10,9 @@ B4/P128 preview; it does not imply that the full B4 sweep has finished.
 Both figures come from actual two-GPU runs on a single campaign hardware profile.
 
 All 117 captured accepted runs passed independent workload/output/trace and
-runtime-identity checks. All 54 timed slowdown/control checks passed. Each of
+runtime-identity checks. Request timings, layer-group timers, memory peaks,
+injector counts and cache placement also passed the expanded instrumentation
+audit. All 54 timed slowdown/control checks passed. Each of
 the three allocations passed six correctness cases and a three-pair calibration
 check. The fixed 1664-square FP32 injector produced reference stage-time ratios
 of 1.56258, 1.44933 and 1.56227 in those allocations. Raw traces and provenance

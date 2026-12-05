@@ -7,6 +7,7 @@ import argparse
 from collections import defaultdict
 import json
 import math
+import statistics
 from pathlib import Path
 
 from .benchmark import coverage
@@ -66,6 +67,63 @@ def verify_run(folder, result, trace):
         result["decode_tokens_per_second"], numerator/result["decode_elapsed_s"]), "throughput definition")
 
 
+
+def verify_instrumentation(result, trace, model_dtype):
+    """Reconcile required latency, device, memory and injector evidence."""
+    cfg = result["config"]
+    def require(ok, message):
+        if not ok:
+            raise ValueError("Instrumentation: " + message)
+    def close(a, b):
+        return math.isclose(a, b, rel_tol=1e-7, abs_tol=1e-6)
+    require(cfg["warmup"] >= 2, "warmup missing")
+    ttft, gap = result["prefill_to_first_token_ms"], result["timing_setup_gap_ms"]
+    require(math.isfinite(ttft) and ttft > 0 and math.isfinite(gap) and gap >= 0, "prefill/setup timing")
+    latency = ttft + gap + result["decode_elapsed_s"] * 1000
+    for key, expected in (("per_request_ttft_ms", ttft), ("per_request_latency_ms", latency)):
+        require(len(result[key]) == cfg["batch"] and all(close(x, expected) for x in result[key]), key)
+    previous = -gap / 1000
+    for step, row in enumerate(trace, 1):
+        require(row["context_tokens_after"] == [cfg["prompt_tokens"] + step] * cfg["batch"], "context after step")
+        start, delivery = row["host_step_start_s"], row["host_delivery_s"]
+        require(math.isfinite(start) and start >= previous and delivery > start, "host timing order")
+        require(close(row["batch_step_ms"], (delivery-start)*1000), "batch step interval")
+        require(len(row["per_request_itl_ms"]) == cfg["batch"] and
+                all(close(x, (delivery-previous)*1000) for x in row["per_request_itl_ms"]), "token delivery interval")
+        for key in ("layers_13_14_ms", "layers_15_16_ms", "boundary_copy_ms"):
+            require(math.isfinite(row[key]) and row[key] > 0, "missing/invalid " + key)
+        require(row["injected_matmuls"] == (cfg["split"] if row["injection_active"] else 0), "per-layer injector count")
+        previous = delivery
+    for gpu in (0, 1):
+        require(close(result[f"mean_gpu{gpu}_stage_ms"], statistics.mean(
+            row[f"gpu{gpu}_stage_ms"] for row in trace)), "mean GPU stage time")
+    for value in result["prefill_stage_timings"].values():
+        require(math.isfinite(value) and value > 0, "prefill GPU timing")
+    required_prefill = {"gpu0_stage_ms", "gpu1_stage_ms", "layers_13_14_ms", "layers_15_16_ms", "boundary_copy_ms"}
+    require(required_prefill <= result["prefill_stage_timings"].keys(), "prefill instrumentation missing")
+    injector = result["injector"]
+    require(injector["size"] == cfg["matrix_size"] and injector["dtype"] == "torch." + cfg["matrix_dtype"], "injector configuration")
+    itemsize = {"float32": 4, "float16": 2, "bfloat16": 2}[cfg["matrix_dtype"]]
+    require(injector["reserved_scratch_bytes"] == 3 * cfg["matrix_size"]**2 * itemsize, "preallocated scratch bytes")
+    require(injector["matmul_count"] == sum(row["injected_matmuls"] for row in trace), "total injector count")
+    memory = result["memory"]
+    require(len(memory) == 2 and {x["device"] for x in memory} == {"cuda:0", "cuda:1"}, "memory devices")
+    for record in memory:
+        require(0 < record["baseline"]["allocated"] <= record["peak_allocated_bytes"] <= record["peak_reserved_bytes"], "peak allocated memory")
+        require(record["baseline"]["allocated"] <= record["baseline"]["reserved"] <= record["peak_reserved_bytes"], "peak reserved memory")
+    placement = result["placement"]
+    modules = placement["modules"]
+    for name, device in (("embeddings", "cuda:0"), ("rotary", "cuda:0"), ("final_norm", "cuda:1"), ("head", "cuda:1")):
+        require(modules[name] == device, "module placement: " + name)
+    cache = placement["kv_cache"]
+    require(len(cache) == 28, "cache layer count")
+    for layer, entry in enumerate(cache, 1):
+        device = "cuda:0" if layer <= cfg["split"] else "cuda:1"
+        require(modules[f"layer_{layer}"] == entry["device"] == device and entry["layer"] == layer, "layer/cache placement")
+        require(entry["dtype"] == entry["value_dtype"] == "torch." + model_dtype.removeprefix("torch."), "KV dtype")
+        require(entry["shape"] == [cfg["batch"], 2, cfg["prompt_tokens"] + cfg["output_tokens"] - 1, 128], "final cache shape")
+
+
 def audit(root):
     root = Path(root)
     manifest, runs = load_runs(root)
@@ -75,6 +133,7 @@ def audit(root):
     groups = defaultdict(list)
     for folder, result, trace in runs:
         verify_run(folder, result, trace)
+        verify_instrumentation(result, trace, manifest["model_dtype"])
         cfg = result["config"]
         groups[(cfg["purpose"], cfg["batch"], cfg["prompt_tokens"])].append((folder.name, result, trace))
     for (purpose, _, _), group in groups.items():

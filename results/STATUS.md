@@ -22,8 +22,8 @@ Measured snapshot captured December 4, 2026, 23:06 Eastern; the next continuatio
   checked locally. The full sweep is running, with a continuation queued.
   Results from different campaign hardware are kept separate.
 - The 47 tests in the frozen benchmark source passed locally and in the
-  cluster container. All nine final-audit tests pass locally, including damaged
-  traces and inconsistent saved outputs. The raw-evidence audit also passed
+  cluster container. All 20 final-audit tests pass locally, including damaged
+  traces, inconsistent outputs, request timings, injector counts, memory and KV placement. The raw-evidence audit also passed
   all nine actual GPU trials in the saved prerequisite preview.
 - Audited experiment A trials in this snapshot: **27 / 72**, covering all three splits and
   three trials at B1/P128, B1/P512 and B2/P128.
@@ -33,6 +33,8 @@ Measured snapshot captured December 4, 2026, 23:06 Eastern; the next continuatio
   and recovery drift.
 - All 117 captured accepted runs (including nine preview trials) passed an independent
   local audit of workload/output hashes, trace lengths, timings and identity.
+  The expanded instrumentation audit also passed all 117 runs: per-request
+  latency, layer-group timers, memory peaks, injector counts and cache placement.
 - The third allocation completed successfully on the same hardware profile.
   Correctness and the fixed-size calibration recheck passed (latest measured
   ratio 1.56227). The next continuation is queued for two matching A6000s.
