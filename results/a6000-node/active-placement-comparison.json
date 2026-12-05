@@ -215,6 +215,78 @@
       "split": 14,
       "matched_steps": 1165,
       "mean_batch_step_ms": 24.852687231157088
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 0,
+      "split": 12,
+      "matched_steps": 1088,
+      "mean_batch_step_ms": 26.00020896309562
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 0,
+      "split": 16,
+      "matched_steps": 1088,
+      "mean_batch_step_ms": 27.57480425070218
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 0,
+      "split": 14,
+      "matched_steps": 1088,
+      "mean_batch_step_ms": 26.647186425072825
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 1,
+      "split": 14,
+      "matched_steps": 1086,
+      "mean_batch_step_ms": 26.643543869075167
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 1,
+      "split": 16,
+      "matched_steps": 1086,
+      "mean_batch_step_ms": 27.57378461175559
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 1,
+      "split": 12,
+      "matched_steps": 1086,
+      "mean_batch_step_ms": 26.03153058440934
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 2,
+      "split": 14,
+      "matched_steps": 1085,
+      "mean_batch_step_ms": 26.64261426313132
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 2,
+      "split": 12,
+      "matched_steps": 1085,
+      "mean_batch_step_ms": 26.0256576540661
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "trial": 2,
+      "split": 16,
+      "matched_steps": 1085,
+      "mean_batch_step_ms": 27.577592461683235
     }
   ],
   "summary": [
@@ -350,6 +422,51 @@
           25.72006325946994,
           25.689631561057805,
           25.733358105604612
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "split": 12,
+      "batch_step_ms": {
+        "mean": 26.019132400523688,
+        "stdev": 0.016649179882943167,
+        "n": 3,
+        "values": [
+          26.00020896309562,
+          26.03153058440934,
+          26.0256576540661
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "split": 14,
+      "batch_step_ms": {
+        "mean": 26.64444818575977,
+        "stdev": 0.0024165073358822903,
+        "n": 3,
+        "values": [
+          26.647186425072825,
+          26.643543869075167,
+          26.64261426313132
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "prompt_tokens": 512,
+      "split": 16,
+      "batch_step_ms": {
+        "mean": 27.575393774713667,
+        "stdev": 0.00197118852166919,
+        "n": 3,
+        "values": [
+          27.57480425070218,
+          27.57378461175559,
+          27.577592461683235
         ]
       }
     }

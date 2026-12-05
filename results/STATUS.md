@@ -1,20 +1,26 @@
 # NetSplit Step 1 status
 
-Latest check: December 5, 2026, 17:10 Eastern. Three A6000/NODE workload
-cells completed successfully, and the automatic continuation is running on the
-same hardware profile for B2/P512. The independently audited snapshot is
-**A 27/72, B 81/216, preview 9/9**: three of eight complete workload cells.
-All 117 accepted runs passed raw-trace, identity and instrumentation checks; all
-60 matched preview/timed comparisons passed. All four contributing sessions'
+Latest check: December 5, 2026, 18:29 Eastern. Four A6000/NODE workload
+cells completed successfully. The independently audited snapshot is
+**A 36/72, B 108/216, preview 9/9**: four of eight complete workload cells.
+All 153 accepted runs passed raw-trace, identity and instrumentation checks;
+all 78 matched preview/timed comparisons passed. All five contributing sessions'
 six correctness cases and raw calibration evidence passed. The fixed 1536-square
-FP32 injector calibrated at ratio 1.35725 and rechecked at 1.35308, 1.36411 and
-1.37784. The current allocation has also passed its frozen calibration recheck,
-at 1.36567. See the [A6000/NODE snapshot and figures](a6000-node/README.md).
+FP32 injector calibrated at ratio 1.35725 and rechecked at 1.35308, 1.36411,
+1.37784 and 1.36567. See the [A6000/NODE snapshot and figures](a6000-node/README.md).
+
+The next allocation stopped at its calibration prerequisite: ratio 1.34194
+missed the unchanged 1.35 minimum. No new experiment runs were accepted from
+that allocation. Its raw calibration and correctness evidence are preserved.
+A fresh strict continuation is queued on the matching hardware; no reliable
+start time is established. Other allowed GPU options were checked, with no
+usable free pair available at that check. Completed campaigns remain separate.
 
 Measured 14/14-to-12/16 active-window savings are 0.612 +/- 0.016 ms for B1/P128,
-0.568 +/- 0.083 ms for B1/P512, and 0.661 +/- 0.043 ms for B2/P128, per batch
-step (three trials each). Five cells remain incomplete in this snapshot. These
-measurements are not combined with other hardware campaigns.
+0.568 +/- 0.083 ms for B1/P512, 0.661 +/- 0.043 ms for B2/P128, and
+0.626 +/- 0.019 ms for B2/P512, per batch step (three trials each). Both prompt
+lengths for batches 4 and 8 remain incomplete. The actual four-cell throughput
+figure was regenerated and visually checked in its two-column layout.
 
 The preceding one-hour allocation spent more than 27 minutes unpacking its SIF.
 A direct-mount helper opened the same image in a one-second launch probe, and the
@@ -46,8 +52,9 @@ cells and the final full-grid audit are still required.
 
 The prerequisite audit now independently reconciles accepted runs with their
 contributing sessions, all six correctness cases, and the raw three-pair calibration
-evidence. All nine contributing sessions across the three saved campaign snapshots
-passed, including 54 raw calibration runs. Forty-three audit tests pass, including
+evidence. All ten contributing sessions across the three saved campaign snapshots
+passed, including 60 raw calibration runs. The failed new allocation is not a
+contributing session and is retained separately. Forty-three audit tests pass, including
 missing sessions, foreign calibration records, incorrect injector activity, changed
 outputs and inconsistent reported ratios. This is additional partial-evidence
 validation; it does not establish full-grid completion.
