@@ -15,7 +15,15 @@ set -euo pipefail
 : "${SLURM_JOB_END_TIME:?Slurm allocation end time is required}"
 campaign=${1:?Absolute campaign asset directory}
 shift
-cd "${SLURM_SUBMIT_DIR:?}"
+# Slurm --chdir changes the execution directory, not SLURM_SUBMIT_DIR.
+# Downstream frozen launch scripts use SLURM_SUBMIT_DIR as their source root.
+source_root=${NETSPLIT_SOURCE_ROOT:-$(pwd -P)}
+cd "$source_root"
+if [[ ! -f scripts/campaign.sbatch || ! -d src/netsplit ]]; then
+    echo 'Launch from the source tree, use sbatch --chdir, or set NETSPLIT_SOURCE_ROOT.' >&2
+    exit 2
+fi
+export SLURM_SUBMIT_DIR=$(pwd -P)
 selector=${NETSPLIT_SELECTOR:-"$SLURM_SUBMIT_DIR/scripts/select-resume.py"}
 selected=$(python3 "$selector" "$@")
 if [[ -n "${NETSPLIT_STRICT_RESUME:-}" && "$selected" != "$NETSPLIT_STRICT_RESUME" ]]; then

@@ -1,18 +1,40 @@
 # NetSplit Step 1 status
 
-Latest check: December 5, 2026, 13:13 Eastern. The H100 allocation completed
-successfully in 54m29s within a one-hour grant. Its independent campaign has
-45 accepted runs (A 9/72, B 27/216, preview 9/9), all independently audited.
-[H100 results and figures](h100/README.md) are separate from the A6000 results.
+Latest check: December 5, 2026, 15:21 Eastern. A continuation is running on
+two RTX A6000 GPUs with a NODE interconnect. This is a separate hardware profile:
+its accepted, independently audited evidence is **A 9/72, B 0/216, preview 9/9**.
+All 18 accepted runs passed raw-trace, identity and instrumentation checks; all
+six preview slowdown/control comparisons passed. The fixed 1536-square FP32
+injector calibrated at ratio 1.35725 and rechecked at 1.35308 in the continuation.
+All six correctness cases passed again before new timed measurements began.
+
+The preceding one-hour allocation spent more than 27 minutes unpacking its SIF.
+A direct-mount helper opened the same image in a one-second launch probe, and the
+allocation then completed the preview and first A cell. Slurm stopped it at the
+wall-time limit with 14 finished and one interrupted B run; none of that incomplete
+27-run group was accepted. Raw evidence is preserved locally and on the cluster.
+The normal resume path recorded the abandoned group and is repeating it in full.
+
+The first continuation attempt exited before model execution because its original
+submission directory differed from its execution source directory. The corrected
+submission started immediately on the same hardware profile with a 45-minute grant.
+The launcher now honors the execution directory or an explicit NETSPLIT_SOURCE_ROOT
+and validates it before starting. Three directory regression cases and the seven
+existing WSL launcher scenarios passed. The pinned mount-helper installer also
+passed fresh-install, cached-byte verification and modified-helper rejection checks.
+These launch changes do not alter the checkpoint, benchmark core or result gates.
+
+The H100 allocation completed successfully in 54m29s within a one-hour grant.
+Its separate campaign has 45 accepted runs (A 9/72, B 27/216, preview 9/9), all
+independently audited. [H100 results and figures](h100/README.md) remain separate.
 Its reference calibration ratio was 1.45884, with all correctness, preview,
 timing, output-invariance and instrumentation checks passing.
 
-The next flexible two-GPU request is pending; no GPUs are currently assigned.
-The cluster-side launcher now queues one strict, same-node dependent successor
-after successful partial progress. Failed validation, no progress and ambiguous
+The cluster-side launcher queues one strict, same-node dependent successor after
+successful partial progress. Failed validation, no progress and ambiguous
 submission responses stop the chain. It never merges hardware campaigns.
-Eighteen selector/continuation tests and seven WSL launcher scenarios passed.
-All remaining experiment cells and the final full-grid audit are still required.
+Eighteen selector/continuation tests passed previously. All remaining experiment
+cells and the final full-grid audit are still required.
 
 The following A6000 snapshot was captured December 5, 2026, 00:28 Eastern:
 
@@ -69,8 +91,9 @@ Every run still requires two matching GPUs on one node. Actual GPU names and
 precision are recorded in the manifest, per-run evidence and figures.
 
 This baseline explicitly uses FP32 model weights, FP32 KV caches and FP32
-injector matrices. The injector dimension is frozen at 1664 for this campaign.
-The validated pair has an NV4 interconnect; continuation jobs must match it.
+injector matrices. The earlier A6000/NV4 campaign freezes the injector dimension at 1664.
+The H100/SYS campaign also uses 1664; the newer A6000/NODE campaign uses 1536.
+Each continuation must match its own saved hardware and frozen configuration.
 Slurm allocation estimates are provisional, and no completion time is promised.
 
 The full scope remains A: 72 short healthy trials, and B: 216 matched

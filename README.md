@@ -5,12 +5,15 @@ matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller
 serving API, tensor parallelism, or crash recovery.
 
 **Validation status:** real FP32 two-GPU correctness passes for all three
-splits, unequal prompts, greedy agreement and injector invariance. Two separate
-partial campaigns have been independently audited: A6000 has A 36/72 and B 81/216;
-H100 NVL has A 9/72 and B 27/216. Each also has nine accepted preview trials.
-The H100 allocation completed successfully; the next flexible two-GPU request
-is pending as of December 5, 2026, 13:13 Eastern. Successful partial runs can
-now queue strict dependent continuations from the cluster.
+splits, unequal prompts, greedy agreement and injector invariance. Three separate
+partial campaigns have independently audited evidence: A6000/NV4 has A 36/72
+and B 81/216; H100 NVL/SYS has A 9/72 and B 27/216; A6000/NODE has A 9/72
+and B 0/216. Each also has nine accepted preview trials.
+As of December 5, 2026, 15:21 Eastern, a continuation is running on the
+A6000/NODE profile. Correctness and frozen calibration rechecks passed; the
+unfinished B group restarts in full after the preceding allocation's time limit.
+The large-container unpacking bottleneck was resolved with a pinned direct-mount
+helper. Successful partial runs can queue strict dependent continuations.
 
 Both full experiments remain incomplete. The A6000 B2/P512 timed attempt failed
 the drift gate and must be repeated when that campaign resumes. Measurements
@@ -88,6 +91,12 @@ When existing validated campaigns are available, the flexible launcher can use
 the first matching GPU pair offered by Slurm while preserving compatible work:
 
     sbatch scripts/opportunistic-resume.sbatch "$campaign" /absolute/prior/campaign /absolute/other/campaign
+
+Submit from the source tree, use `sbatch --chdir=/absolute/source`, or export
+`NETSPLIT_SOURCE_ROOT=/absolute/source`. The launcher validates the execution
+source directory and passes it to downstream scripts; Slurm's original submission
+directory may differ when `--chdir` is used. Run `bash tests/check-launch-directory.sh`
+for the synthetic directory-handling regression checks.
 
 It prefers the saved campaign with the most accepted runs on the allocated
 hostname, GPU models and interconnect. Full source, model and runtime identity
