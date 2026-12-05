@@ -8,7 +8,7 @@
 #SBATCH --gres=gpu:2
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=24G
-#SBATCH --time=06:00:00
+#SBATCH --time=08:00:00
 #SBATCH --time-min=01:00:00
 set -euo pipefail
 : "${SLURM_JOB_ID:?Submit with sbatch}"
@@ -18,6 +18,10 @@ shift
 cd "${SLURM_SUBMIT_DIR:?}"
 selector=${NETSPLIT_SELECTOR:-"$SLURM_SUBMIT_DIR/scripts/select-resume.py"}
 selected=$(python3 "$selector" "$@")
+if [[ -n "${NETSPLIT_STRICT_RESUME:-}" && "$selected" != "$NETSPLIT_STRICT_RESUME" ]]; then
+    echo 'Continuation hardware does not match its saved campaign; stopping.' >&2
+    exit 1
+fi
 unset NETSPLIT_RESUME_ROOT
 extra=()
 if [[ -n "$selected" ]]; then
@@ -34,9 +38,20 @@ else
     allowance=1200
     printf 'Starting an independent campaign; all prerequisites will run.\n'
 fi
+output_root=${selected:-"$campaign/runs/job-$SLURM_JOB_ID/campaign"}
+if [[ -n "${NETSPLIT_CHAIN_HELPER:-}" ]]; then
+    : "${NETSPLIT_CHAIN_LAUNCHER:?Set the immutable uploaded launcher path}"
+    before=$(python3 "$NETSPLIT_CHAIN_HELPER" --count-only "$output_root")
+fi
 remaining=$((SLURM_JOB_END_TIME - $(date +%s) - allowance))
 cells=$((remaining / 3000))
 if (( cells < 1 )); then cells=1; fi
 printf 'Remaining seconds after setup allowance: %s; cell limit: %s\n' "$remaining" "$cells"
-exec bash scripts/campaign.sbatch "$campaign" sweep --gpu-model any \
+bash scripts/campaign.sbatch "$campaign" sweep --gpu-model any \
     --dtype float32 --matrix-dtype float32 --max-cells "$cells" "${extra[@]}"
+# set -e prevents submission after any failed benchmark or validation gate.
+if [[ -n "${NETSPLIT_CHAIN_HELPER:-}" ]]; then
+    python3 "$NETSPLIT_CHAIN_HELPER" --root "$output_root" --assets "$campaign" \
+        --launcher "$NETSPLIT_CHAIN_LAUNCHER" --selector "$selector" \
+        --job "$SLURM_JOB_ID" --node "$SLURM_JOB_NODELIST" --before "$before"
+fi

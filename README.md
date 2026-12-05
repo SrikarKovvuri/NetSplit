@@ -97,6 +97,20 @@ merged. The FP32 launcher uses the granted wall time to cap work, and interrupte
 comparison groups remain unaccepted and restart as a whole. For an immutable
 older source snapshot, set NETSPLIT_SELECTOR to the uploaded select-resume.py path.
 
+To keep a partial campaign moving across laptop disconnections, also export
+`NETSPLIT_CHAIN_HELPER` (the absolute uploaded `queue-continuation.py` path) and
+`NETSPLIT_CHAIN_LAUNCHER` (the immutable uploaded `opportunistic-resume.sbatch`
+path) when submitting the flexible launcher. Its default request is eight hours,
+with a one-hour minimum for backfill. After a successful partial sweep that
+finishes at least one whole workload cell, it submits one dependent continuation
+on the same node. The continuation requires the same saved hardware profile and
+repeats all frozen runtime, correctness and calibration checks. A failed gate,
+no progress, an ambiguous scheduler response, or a complete grid stops the chain.
+Submission records live in the private campaign directory. Each successor waits
+for its predecessor to finish successfully, so the chain uses at most two GPUs.
+Inspect these records and Slurm before manually submitting a duplicate. A complete
+grid still requires the independent final audit and report before claiming success.
+
 This runs both full experiments: A (72 healthy trials) and B (216 matched
 healthy/brief/sustained trials), plus calibration and validation. The injector
 is calibrated afresh on the selected hardware; its measured matrix size stays
