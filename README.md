@@ -4,9 +4,10 @@ Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
 matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller,
 serving API, tensor parallelism, or crash recovery.
 
-**Validation status:** a real two-GPU smoke run completed, then the original
-BF16 cross-batch correctness check failed. FP32 validation and the full sweep
-are being rerun with independently checked numerical tolerances. See [results/STATUS.md](results/STATUS.md).
+**Validation status:** real FP32 two-GPU correctness now passes for all three
+splits, unequal prompts, greedy agreement and injector invariance. Calibration
+and preview validation are running; the full A+B sweep is dependent on success.
+See [results/STATUS.md](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
 
 ## Entry points
