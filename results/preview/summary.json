@@ -1,0 +1,150 @@
+{
+  "scope": "Prerequisite preview only; full experiments A and B not complete",
+  "source_commit": "5abc384e7c2863b60d7306a07e8d7bd7103c664b",
+  "model": "Qwen2.5-1.5B-Instruct",
+  "gpu_names": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+  ],
+  "model_dtype": "torch.float32",
+  "split": "14/14",
+  "batch": 4,
+  "prompt_tokens": 128,
+  "output_tokens": 2847,
+  "matrix_size": 1664,
+  "matrix_dtype": "float32",
+  "calibration_stage_ratio": 1.5117108233574483,
+  "max_split_logit_error": 5.7220458984375e-06,
+  "correctness_cases_passed": 6,
+  "outputs_identical": true,
+  "conditions": {
+    "healthy": {
+      "decode_tokens_per_second": {
+        "mean": 157.2998547616752,
+        "sample_stdev": 0.3670580493329984,
+        "n": 3,
+        "values": [
+          157.25687532827334,
+          156.9561785054152,
+          157.68651045133703
+        ]
+      },
+      "decode_seconds": {
+        "mean": 72.37159453270336,
+        "sample_stdev": 0.16881076154604507,
+        "n": 3,
+        "values": [
+          72.39111152524129,
+          72.52979849791154,
+          72.19387357495725
+        ]
+      }
+    },
+    "brief": {
+      "decode_tokens_per_second": {
+        "mean": 156.64264813447443,
+        "sample_stdev": 0.2596362111712737,
+        "n": 3,
+        "values": [
+          156.94130758974092,
+          156.51596480801913,
+          156.4706720056632
+        ]
+      },
+      "decode_seconds": {
+        "mean": 72.67510455645,
+        "sample_stdev": 0.12034823272392432,
+        "n": 3,
+        "values": [
+          72.53667103219777,
+          72.73379437020048,
+          72.75484826695174
+        ]
+      },
+      "gpu0_active_vs_matched_healthy": {
+        "mean": 1.7253243377631826,
+        "sample_stdev": 0.025792854954262194,
+        "n": 3,
+        "values": [
+          1.72540418856299,
+          1.7510771746150993,
+          1.6994916501114583
+        ]
+      },
+      "gpu1_active_vs_matched_healthy": {
+        "mean": 0.9666677580783852,
+        "sample_stdev": 0.012209203678108882,
+        "n": 3,
+        "values": [
+          0.9690949272598286,
+          0.9774810721642566,
+          0.9534272748110705
+        ]
+      },
+      "recovery_seconds": {
+        "mean": 61.6679131502,
+        "sample_stdev": 0.11868267150878631,
+        "n": 3,
+        "values": [
+          61.531498180635275,
+          61.724771909262984,
+          61.74746936070174
+        ]
+      },
+      "all_windows_valid": true
+    },
+    "sustained": {
+      "decode_tokens_per_second": {
+        "mean": 143.63279297623313,
+        "sample_stdev": 0.07274942350778112,
+        "n": 3,
+        "values": [
+          143.56351050418584,
+          143.70857340185717,
+          143.62629502265636
+        ]
+      },
+      "decode_seconds": {
+        "mean": 79.25768002510692,
+        "sample_stdev": 0.04014099413707437,
+        "n": 3,
+        "values": [
+          79.29591551516205,
+          79.21587230684236,
+          79.26125225331634
+        ]
+      },
+      "gpu0_active_vs_matched_healthy": {
+        "mean": 1.6413786484205282,
+        "sample_stdev": 0.006805782585386179,
+        "n": 3,
+        "values": [
+          1.635353181795038,
+          1.6400222867974341,
+          1.6487604766691122
+        ]
+      },
+      "gpu1_active_vs_matched_healthy": {
+        "mean": 0.9979939179452064,
+        "sample_stdev": 0.0019208484135127542,
+        "n": 3,
+        "values": [
+          0.9963873091020211,
+          0.9974729245730822,
+          1.000121520160516
+        ]
+      },
+      "recovery_seconds": {
+        "mean": 39.250461275106915,
+        "sample_stdev": 0.04479736432858812,
+        "n": 3,
+        "values": [
+          39.28762645266205,
+          39.200719963092354,
+          39.263037409566344
+        ]
+      },
+      "all_windows_valid": true
+    }
+  }
+}

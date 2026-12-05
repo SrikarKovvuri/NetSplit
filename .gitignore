@@ -9,3 +9,9 @@ results/*
 !results/local-validation/
 !results/STATUS.md
 .tmp/
+
+!results/preview/
+results/preview/*
+!results/preview/README.md
+!results/preview/summary.json
+!results/preview/slowdown-recovery.png
