@@ -273,8 +273,13 @@ After a completed full sweep, run `python -m netsplit.audit /path/to/campaign`.
 The read-only audit requires all 72 experiment A trials, all 216 experiment B
 trials, and the nine prerequisite preview trials. It rechecks saved identity,
 workload/output hashes, trace lengths and timing coverage, matched outputs,
-and the three-placement active-window comparison. A partial campaign cannot
-pass this command. Review the figures and interpretation alongside the audit.
+and the three-placement active-window comparison. Each accepted run must also
+map to a saved allocation session whose six correctness cases pass. The audit
+recomputes that session's three calibration-pair ratios from the raw measurements,
+checks injection activity and frozen configuration, and rejects missing or
+mismatched prerequisite evidence. It inspects the actual correctness run's saved
+report; it does not reconstruct unsaved logits or replace the GPU check.
+A partial campaign cannot pass this command. Review the figures and interpretation alongside the audit.
 
 For flexible Slurm reservations, `scripts/resume-cells.sbatch` takes the campaign
 directory and existing output directory, followed by normal benchmark options.

@@ -36,6 +36,14 @@ submission responses stop the chain. It never merges hardware campaigns.
 Eighteen selector/continuation tests passed previously. All remaining experiment
 cells and the final full-grid audit are still required.
 
+The prerequisite audit now independently reconciles accepted runs with their
+contributing sessions, all six correctness cases, and the raw three-pair calibration
+evidence. All six contributing sessions across the three saved campaign snapshots
+passed, including 36 raw calibration runs. Forty-three audit tests pass, including
+missing sessions, foreign calibration records, incorrect injector activity, changed
+outputs and inconsistent reported ratios. This is additional partial-evidence
+validation; it does not establish full-grid completion.
+
 The following A6000 snapshot was captured December 5, 2026, 00:28 Eastern:
 
 
@@ -59,7 +67,7 @@ The following A6000 snapshot was captured December 5, 2026, 00:28 Eastern:
   checked locally. This campaign has partial accepted sweep results.
   Results from different campaign hardware are kept separate.
 - The 47 tests in the frozen benchmark source passed locally and in the
-  cluster container. All 20 final-audit tests pass locally, including damaged
+  cluster container. All 43 final-audit tests pass locally, including damaged
   traces, inconsistent outputs, request timings, injector counts, memory and KV placement. The raw-evidence audit also passed
   all nine actual GPU trials in the saved prerequisite preview.
 - Audited experiment A trials in this snapshot: **36 / 72**, covering all three splits and

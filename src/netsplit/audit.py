@@ -130,6 +130,8 @@ def audit(root):
     require_full_grid(manifest, [r["config"] for _, r, _ in runs])
     reference = json.loads((runs[0][0] / "metadata.json").read_text(encoding="utf-8"))
     load_checkpoint(root, reference, manifest["seed"], manifest["matrix_dtype"], manifest["model_dtype"])
+    from .audit_gates import verify_session_gates
+    sessions = verify_session_gates(root, manifest, runs)
     groups = defaultdict(list)
     for folder, result, trace in runs:
         verify_run(folder, result, trace)
@@ -147,7 +149,7 @@ def audit(root):
     if len(active["trials"]) != 72 or len(active["summary"]) != 24:
         raise ValueError("Incomplete matched active-window placement analysis")
     return {"passed": True, "accepted_runs": len(runs), "experiment_a_runs": 72,
-            "experiment_b_runs": 216, "preview_runs": 9,
+            "experiment_b_runs": 216, "preview_runs": 9, "prerequisite_sessions": sessions,
             "note": "Saved identity, grid, token/workload hashes, traces and paired checks revalidated."}
 
 
