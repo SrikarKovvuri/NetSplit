@@ -123,6 +123,27 @@ the dependent two-GPU campaign then performs smoke/correctness before expansion.
 in $campaign/manifests/model-path.txt. Then set NETSPLIT_RUNTIME=$campaign/runtime,
 NETSPLIT_RESULTS=$campaign/runs, and NETSPLIT_MODEL to the saved model path.
 
+If Apptainer reports `squashfuse not found` and converts the SIF to a temporary
+sandbox, large images can consume much of a short allocation before Python starts.
+`scripts/setup-squashfuse.sh` stages the official Apptainer 1.4.5 helper and Rocky
+Linux 8 libfuse3 in a user-owned directory, verifying pinned package SHA-256 hashes.
+It extracts only the helper and its library; the SIF and benchmark stay unchanged.
+The private library path applies only to the helper process.
+
+```bash
+bash scripts/setup-squashfuse.sh "$NETSPLIT_RUNTIME/squashfuse-1.4.5"
+export PATH="$NETSPLIT_RUNTIME/squashfuse-1.4.5/bin:$PATH"
+# Inside a Slurm allocation, with apptainer/1.4.5 loaded:
+apptainer exec --cleanenv "$NETSPLIT_SIF" /bin/true
+```
+
+The probe must succeed without `Converting SIF file to temporary sandbox`.
+Ensure the helper remains on PATH in batch jobs and their continuations. On the
+Insomnia A6000 allocation, a direct-mount probe opened the existing image in one
+second; unpacking had already consumed over 27 minutes. This is a launch-time
+check, not an inference performance result. The compute node must permit FUSE
+and supply the helper's remaining libraries (`ldd` can verify them).
+
 The setup reuses $HOME/vllm-runtime/containers/vllm.sif and creates an isolated
 venv over its existing PyTorch. It installs the pinned Transformers interface
 without modifying the SIF or TokenFlow's serving environment. Internet/wheel
