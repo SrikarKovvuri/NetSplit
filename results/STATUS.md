@@ -14,10 +14,15 @@ As checked December 4, 2026, evening Eastern:
 - All nine matched healthy/brief/sustained preview runs passed output equality,
   timing coverage and recovery checks. See [the measured preview](preview/README.md).
 - The first sweep continuation rejected an interconnect mismatch before adding
-  measurements. Its dependent jobs were canceled. A replacement full sweep is
-  queued with the same hardware and interconnect identity checks.
-- All 47 tests pass locally and in the cluster container, including resumable
-  complete-cell bookkeeping and hardware/runtime identity checks.
+  measurements. Its dependent jobs were canceled. The long reservation was
+  superseded by a flexible-duration allocation on another A6000 pair.
+- That new allocation is running a separate campaign. Its correctness and
+  calibration passed (1664 x 1664 FP32, measured ratio 1.56258); the matched
+  preview is running. A continuation is queued for remaining full-grid work.
+  Results from different campaign hardware are kept separate.
+- All 51 local tests pass. The 47 tests in the frozen benchmark source also
+  passed in the cluster container. The additional final-grid audit tests reject
+  missing, duplicated, unexpected and incorrectly sized trials.
 - Completed experiment A/B configurations: **0**. No split winners or placement
   savings are claimed yet.
 

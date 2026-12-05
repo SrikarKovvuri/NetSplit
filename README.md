@@ -6,8 +6,9 @@ serving API, tensor parallelism, or crash recovery.
 
 **Validation status:** real FP32 two-GPU correctness now passes for all three
 splits, unequal prompts, greedy agreement and injector invariance. Calibration
-and all nine matched preview runs passed on two RTX A6000s. The full A+B
-sweep is queued; no full-grid results are claimed yet.
+and all nine matched preview runs passed on two RTX A6000s. A flexible allocation is now
+repeating the prerequisites on a new A6000 pair before continuing A+B;
+no full-grid results are claimed yet.
 See the [measured preview](results/preview/README.md).
 See [results/STATUS.md](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
@@ -201,3 +202,12 @@ Every allocation reruns real correctness and rechecks the frozen matrix size
 with three calibration pairs. The injector is never resized on resume.
 Incomplete paired groups restart wholly; partial healthy groups also restart.
 The Slurm wrapper takes an exclusive lock and manifest replacement is atomic.
+
+## Final evidence audit
+
+After a completed full sweep, run `python -m netsplit.audit /path/to/campaign`.
+The read-only audit requires all 72 experiment A trials, all 216 experiment B
+trials, and the nine prerequisite preview trials. It rechecks saved identity,
+workload/output hashes, trace lengths and timing coverage, matched outputs,
+and the three-placement active-window comparison. A partial campaign cannot
+pass this command. Review the figures and interpretation alongside the audit.
