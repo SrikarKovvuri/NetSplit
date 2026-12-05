@@ -9,11 +9,15 @@ As checked December 4, 2026, evening Eastern:
 - Greedy tokens matched exactly, and the injector preserved logits bitwise.
 - Correctness-case injection measurably increased GPU0 stage time in all six
   cases. Those uncalibrated timings are validation evidence, not sweep results.
-- The validation campaign is calibrating its injector before the matched
-  healthy/brief/sustained preview.
-- The full A+B sweep is submitted with a successful-validation dependency.
-- All 33 local tests pass, including regressions that preserve strict split
-  comparisons and reject excessive independent-row errors.
+- Calibration passed: fixed 1664 x 1664 FP32 injector, measured reference
+  GPU0 stage-time ratio 1.51171.
+- All nine matched healthy/brief/sustained preview runs passed output equality,
+  timing coverage and recovery checks. See [the measured preview](preview/README.md).
+- The first sweep continuation rejected an interconnect mismatch before adding
+  measurements. Its dependent jobs were canceled. A replacement full sweep is
+  queued with the same hardware and interconnect identity checks.
+- All 47 tests pass locally and in the cluster container, including resumable
+  complete-cell bookkeeping and hardware/runtime identity checks.
 - Completed experiment A/B configurations: **0**. No split winners or placement
   savings are claimed yet.
 
@@ -24,8 +28,9 @@ Every run still requires two matching GPUs on one node. Actual GPU names and
 precision are recorded in the manifest, per-run evidence and figures.
 
 This baseline explicitly uses FP32 model weights, FP32 KV caches and FP32
-injector matrices. The injector dimension will be calibrated on the allocated
-hardware and frozen throughout each campaign.
+injector matrices. The injector dimension is frozen at 1664 for this campaign.
+The validated pair has an NV4 interconnect; continuation jobs must match it.
+Slurm allocation estimates are provisional, and no completion time is promised.
 
 The full scope remains A: 72 short healthy trials, and B: 216 matched
 healthy/brief/sustained trials over splits 14/14, 16/12, 12/16; batches 1,2,4,8;

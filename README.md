@@ -6,7 +6,9 @@ serving API, tensor parallelism, or crash recovery.
 
 **Validation status:** real FP32 two-GPU correctness now passes for all three
 splits, unequal prompts, greedy agreement and injector invariance. Calibration
-and preview validation are running; the full A+B sweep is dependent on success.
+and all nine matched preview runs passed on two RTX A6000s. The full A+B
+sweep is queued; no full-grid results are claimed yet.
+See the [measured preview](results/preview/README.md).
 See [results/STATUS.md](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
 
