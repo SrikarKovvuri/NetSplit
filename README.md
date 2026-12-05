@@ -1,4 +1,4 @@
-# NetSplit — Step 1
+# NetSplit â€” Step 1
 
 Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
 matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller,
@@ -155,7 +155,7 @@ Generate the report again after copying results to a machine with dependencies:
   CUDA events record the first and last actual injected operations. Whole-step
   gating can cross a requested boundary by about one batch step; logs expose it.
 - GPU 1 timing starts after boundary/metadata copies finish. Its compute metric
-  excludes waiting for GPU 0. Layers 13–14 and 15–16 have group event boundaries;
+  excludes waiting for GPU 0. Layers 13â€“14 and 15â€“16 have group event boundaries;
   injected work is included. There is no per-layer timing synchronization.
 - Host token delivery synchronizes once per batch step so queued GPU work cannot
   drift away from the wall-clock injection schedule. Trace event times are
@@ -171,7 +171,7 @@ Each run preserves config.json, workload.json, metadata.json, result.json and
 trace.jsonl. The campaign also preserves correctness.json, calibration.json,
 trace-check JSON, a manifest of accepted/abandoned runs, and gaps.json.
 
-The report writes throughput-by-split.png (mean ± sample SD across three trials)
+The report writes throughput-by-split.png (mean Â± sample SD across three trials)
 and slowdown-recovery.png (both brief and sustained traces). summary.json,
 slowdown-effects.json, active-placement-comparison.json and placement-savings.json support comparison by batch,
 prompt size, split, condition and trial. REPORT.md states which split had the
@@ -211,3 +211,11 @@ trials, and the nine prerequisite preview trials. It rechecks saved identity,
 workload/output hashes, trace lengths and timing coverage, matched outputs,
 and the three-placement active-window comparison. A partial campaign cannot
 pass this command. Review the figures and interpretation alongside the audit.
+
+For flexible Slurm reservations, `scripts/resume-cells.sbatch` takes the campaign
+directory and existing output directory, followed by normal benchmark options.
+It reads the granted allocation end time and caps the number of complete cells
+at one per 50 minutes, with a three-minute setup allowance. The estimate is
+provisional; measured coverage and identity checks still determine acceptance.
+It requests up to six hours with a one-hour minimum, so short backfill slots can
+make progress without routinely beginning another whole group near the deadline.
