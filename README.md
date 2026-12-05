@@ -220,3 +220,13 @@ at one per 50 minutes, with a three-minute setup allowance. The estimate is
 provisional; measured coverage and identity checks still determine acceptance.
 It requests up to six hours with a one-hour minimum, so short backfill slots can
 make progress without routinely beginning another whole group near the deadline.
+
+To back up a live campaign without racing manifest updates, run:
+
+    python3 scripts/snapshot-results.py "$NETSPLIT_RESUME_ROOT" \
+      "$campaign/manifests/results-snapshot.tar.gz" --logs "$campaign/logs"
+
+The archive captures the committed manifest, finished run files, known abandoned
+attempts, allocation metadata, and available log prefixes. Accepted runs without
+a complete result or trace cause an error. Archives contain private cluster and
+workload metadata: retain them locally or on cluster storage, outside Git.
