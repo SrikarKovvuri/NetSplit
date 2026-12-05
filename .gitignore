@@ -25,3 +25,4 @@ results/sweep/*
 !results/sweep/gaps.json
 !results/sweep/throughput-by-split.png
 !results/sweep/slowdown-recovery.png
+!results/sweep/slowdown-effects-summary.json

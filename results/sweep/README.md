@@ -29,6 +29,14 @@ contain sanitized accepted measurements. Preview trials are separately identifie
 by purpose. Raw traces, all rejected attempts and full provenance remain backed
 up locally and on cluster storage.
 
+[Observed slowdown ratios](slowdown-effects-summary.json) report mean and
+sample SD across three trials for each completed configuration. Each ratio
+compares a GPU's own active-stage time to its healthy control at the same cached
+token positions; 1.5 means 50% longer. GPU1 ratios exclude upstream waiting.
+Preview and full-sweep groups remain separate. These measured ratios need not
+equal the short calibration reference ratio, because the fixed matrix workload
+has different relative overhead across workloads and placements.
+
 See [the measurement contract](../../docs/METHODOLOGY.md) for timing,
 output matching, warmup, calibration and interpretation limits.
 

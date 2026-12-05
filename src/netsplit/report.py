@@ -127,8 +127,13 @@ def report(root):
     if not cells:
         raise ValueError("No accepted paired workloads yet")
     plt = pyplot()
-    fig, axes = plt.subplots(len(cells), 1, figsize=(8, max(4, len(cells)*2.6)), squeeze=False)
-    for ax, (b, p) in zip(axes[:, 0], cells):
+    columns = 2 if len(cells) >= 4 else 1
+    rows = (len(cells) + columns - 1) // columns
+    size = (13, rows * 2.8 + 1) if columns == 2 else (8, max(4, rows * 2.6))
+    fig, axes = plt.subplots(rows, columns, figsize=size, squeeze=False)
+    for unused in axes.ravel()[len(cells):]:
+        unused.set_visible(False)
+    for ax, (b, p) in zip(axes.flat, cells):
         for condition in ("healthy", "sustained"):
             rows = sorted((x for x in display if (x["batch"], x["prompt_tokens"], x["condition"]) == (b, p, condition)), key=lambda x: x["split"])
             ax.errorbar([r["split"] for r in rows], [r["decode_tokens_per_second"]["mean"] for r in rows],
@@ -154,7 +159,7 @@ def report(root):
         healthy = counterpart(runs, c, "healthy", c["split"])
         if healthy:
             active = [i for i, row in enumerate(trace) if row["injection_active"]]
-            effects.append({"run": folder.name, **{k: c[k] for k in ("batch", "prompt_tokens", "split", "condition", "trial")},
+            effects.append({"run": folder.name, **{k: c[k] for k in ("purpose", "batch", "prompt_tokens", "split", "condition", "trial")},
                 **{f"gpu{gpu}_ratio_to_matched_healthy": statistics.mean(trace[i][f"gpu{gpu}_stage_ms"] for i in active) /
                     statistics.mean(healthy[2][i][f"gpu{gpu}_stage_ms"] for i in active) for gpu in (0, 1)}})
         if (c["purpose"], c["split"], c["condition"]) != ("timed_sweep", 14, "sustained"):
@@ -175,6 +180,16 @@ def report(root):
                     "layers13_14_gpu1_ms": statistics.mean(tb[i]["layers_13_14_ms"] for i in common)})
     write_json(root / "placement-savings.json", savings)
     write_json(root / "slowdown-effects.json", effects)
+    # Preview and sweep can share B/P/split/trial while using different output
+    # lengths. Keep their ratios separate in the publication-safe aggregate.
+    effect_groups = defaultdict(list)
+    fields = ("purpose", "batch", "prompt_tokens", "split", "condition")
+    for effect in effects:
+        effect_groups[tuple(effect[k] for k in fields)].append(effect)
+    effect_summary = [{**dict(zip(fields, key)), **{
+        f"gpu{gpu}_active_stage_ratio": stats([r[f"gpu{gpu}_ratio_to_matched_healthy"] for r in group])
+        for gpu in (0, 1)}} for key, group in sorted(effect_groups.items())]
+    write_json(root / "slowdown-effects-summary.json", effect_summary)
     expected = {(purpose, b, p, s, condition) for b in (1, 2, 4, 8) for p in (128, 512)
         for s in (12, 14, 16) for purpose, conditions in
         (("healthy_baseline", ["healthy"]), ("timed_sweep", ["healthy", "brief", "sustained"]))
