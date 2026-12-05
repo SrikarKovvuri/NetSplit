@@ -1,4 +1,4 @@
-# NetSplit â€” Step 1
+# NetSplit — Step 1
 
 Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
 matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller,
@@ -6,9 +6,9 @@ serving API, tensor parallelism, or crash recovery.
 
 **Validation status:** real FP32 two-GPU correctness now passes for all three
 splits, unequal prompts, greedy agreement and injector invariance. Calibration
-and all nine matched preview runs passed on two RTX A6000s. A flexible allocation is now
-repeating the prerequisites on a new A6000 pair before continuing A+B;
-no full-grid results are claimed yet.
+and all nine matched preview runs passed on two RTX A6000s. A new A6000 allocation also
+passed all prerequisites and is running the full A+B sweep. The first nine
+experiment A trials are accepted; no complete-grid results are claimed yet.
 See the [measured preview](results/preview/README.md).
 See [results/STATUS.md](results/STATUS.md).
 Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
@@ -155,7 +155,7 @@ Generate the report again after copying results to a machine with dependencies:
   CUDA events record the first and last actual injected operations. Whole-step
   gating can cross a requested boundary by about one batch step; logs expose it.
 - GPU 1 timing starts after boundary/metadata copies finish. Its compute metric
-  excludes waiting for GPU 0. Layers 13â€“14 and 15â€“16 have group event boundaries;
+  excludes waiting for GPU 0. Layers 13–14 and 15–16 have group event boundaries;
   injected work is included. There is no per-layer timing synchronization.
 - Host token delivery synchronizes once per batch step so queued GPU work cannot
   drift away from the wall-clock injection schedule. Trace event times are
@@ -171,7 +171,7 @@ Each run preserves config.json, workload.json, metadata.json, result.json and
 trace.jsonl. The campaign also preserves correctness.json, calibration.json,
 trace-check JSON, a manifest of accepted/abandoned runs, and gaps.json.
 
-The report writes throughput-by-split.png (mean Â± sample SD across three trials)
+The report writes throughput-by-split.png (mean ± sample SD across three trials)
 and slowdown-recovery.png (both brief and sustained traces). summary.json,
 slowdown-effects.json, active-placement-comparison.json and placement-savings.json support comparison by batch,
 prompt size, split, condition and trial. REPORT.md states which split had the

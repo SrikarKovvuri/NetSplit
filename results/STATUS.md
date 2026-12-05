@@ -17,15 +17,18 @@ As checked December 4, 2026, evening Eastern:
   measurements. Its dependent jobs were canceled. The long reservation was
   superseded by a flexible-duration allocation on another A6000 pair.
 - That new allocation is running a separate campaign. Its correctness and
-  calibration passed (1664 x 1664 FP32, measured ratio 1.56258); the matched
-  preview is running. A continuation is queued for remaining full-grid work.
+  calibration passed (1664 x 1664 FP32, measured ratio 1.56258). All nine matched
+  preview trials passed, and their raw evidence and figure were independently
+  checked locally. The full sweep is running, with a continuation queued.
   Results from different campaign hardware are kept separate.
 - The 47 tests in the frozen benchmark source passed locally and in the
   cluster container. All nine final-audit tests pass locally, including damaged
   traces and inconsistent saved outputs. The raw-evidence audit also passed
   all nine actual GPU trials in the saved prerequisite preview.
-- Completed experiment A/B configurations: **0**. No split winners or placement
-  savings are claimed yet.
+- Accepted experiment A trials: **9 / 72**, covering all three splits and
+  three trials at B1/P128. Experiment B is running its first matched group;
+  **0 / 216** B trials are accepted until that whole group passes.
+  No full-grid split winners or placement savings are claimed yet.
 
 ## Fixed configuration and scope
 
