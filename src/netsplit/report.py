@@ -182,8 +182,11 @@ def report(root):
                 "completed_trials": len(grouped.get(k, []))}
                for k in sorted(expected) if len(grouped.get(k, [])) < 3]
     write_json(root / "gaps.json", missing)
+    counts = {purpose: sum(r["config"]["purpose"] == purpose for _, r, _ in runs)
+              for purpose in ("healthy_baseline", "timed_sweep", "preview")}
     lines = ["# NetSplit Step 1 measured results", "", f"Hardware: {hardware}.", "",
-        f"Campaign: {manifest['status']}. Accepted runs: {len(runs)}. Incomplete cells: {len(missing)}.",
+        f"Campaign: {manifest['status']}. Accepted runs: {len(runs)}. Incomplete configurations: {len(missing)}.",
+        f"Accepted trials: A {counts['healthy_baseline']}/72; B {counts['timed_sweep']}/216; preview {counts['preview']}/9.",
         "All included timings are actual two-GPU Slurm runs. Variation is sample SD across trials.", "",
         "![Matched throughput](throughput-by-split.png)", "", "![Recovery](slowdown-recovery.png)", "",
         "Winners use whole-decode throughput, including pre-slowdown and recovery. Active-window effects are separate.", ""]

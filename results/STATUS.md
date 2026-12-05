@@ -1,6 +1,6 @@
 # NetSplit Step 1 status
 
-As checked December 4, 2026, evening Eastern:
+Measured snapshot captured December 4, 2026, 22:27 Eastern; continuations remain active:
 
 - Real two-GPU correctness passed on two matching NVIDIA RTX A6000 GPUs.
 - All three splits passed equal-length and unequal-length four-request cases.
@@ -25,15 +25,16 @@ As checked December 4, 2026, evening Eastern:
   cluster container. All nine final-audit tests pass locally, including damaged
   traces and inconsistent saved outputs. The raw-evidence audit also passed
   all nine actual GPU trials in the saved prerequisite preview.
-- Accepted experiment A trials: **18 / 72**, covering all three splits and
+- Audited experiment A trials in this snapshot: **18 / 72**, covering all three splits and
   three trials at B1/P128 and B1/P512.
-- Accepted experiment B trials: **27 / 216**, covering all three splits, all
-  three conditions and three trials at B1/P128. All 18 slowdown/control checks
-  passed, including output equality, injection timing and recovery drift.
-- All 54 accepted runs (including nine preview trials) passed an independent
+- Audited experiment B trials: **54 / 216**, covering all three splits, all
+  three conditions and three trials at B1/P128 and B1/P512. All 36
+  slowdown/control checks passed, including output equality, injection timing
+  and recovery drift.
+- All 81 captured accepted runs (including nine preview trials) passed an independent
   local audit of workload/output hashes, trace lengths, timings and identity.
 - The continuation is running on the same hardware profile. Correctness and
-  the fixed-size calibration recheck passed (measured ratio 1.44933).
+  the fixed-size calibration recheck passed (latest measured ratio 1.56227).
   The next continuation is queued. No complete-grid conclusion is claimed.
 
 ## Fixed configuration and scope
@@ -70,14 +71,20 @@ Raw traces, diagnostics, checkpoint identity and internal accounting evidence
 remain local and on cluster storage. They are excluded from GitHub; published
 status contains only sanitized validation summaries.
 
-## First accepted workload comparison (partial results)
+## First accepted workload comparisons (partial results)
 
 For B1/P128, 12/16 saved **1.116 +/- 0.018 ms per batch step** versus 14/14
 during sustained slowdown (mean and sample SD across three trials). Comparisons
 use the same active decode indices and identical outputs. Whole-decode sustained
 throughput was 43.70 tokens/s at 12/16 versus about 43.00 at 14/14.
 
-Healthy 12/16 and 14/14 results were close relative to trial variation. This
-one workload does not establish how the result changes with batch or prompt
-size. The other seven timed workload cells remain unfinished. No migration
-cost is included; this measures the benefit of already using the placement.
+At B1/P512, the corresponding active-window saving was **1.043 +/- 0.063 ms
+per batch step**, also across three trials. 12/16 had the lowest mean active
+step latency among the three placements at both prompt lengths.
+
+Healthy placements were close relative to trial variation. P512 whole-decode
+throughput had more variation, including higher post-injection latency in one
+12/16 sustained trial; all trials are retained. Highest whole-run means should
+not be treated as reliable winners when variation overlaps. The other six
+timed workload cells remain unfinished. No migration cost is included; this
+measures the benefit of already using the placement.
