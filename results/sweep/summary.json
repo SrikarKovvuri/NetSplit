@@ -153,6 +153,57 @@
     }
   },
   {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 12,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 98.10888319070884,
+      "stdev": 0.9581586287422369,
+      "n": 3,
+      "values": [
+        97.85300023909782,
+        97.30464394683638,
+        99.16900538619231
+      ]
+    }
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 14,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 100.00683102292922,
+      "stdev": 0.4275253598991128,
+      "n": 3,
+      "values": [
+        99.59255945886119,
+        99.98145393056627,
+        100.4464796793602
+      ]
+    }
+  },
+  {
+    "purpose": "healthy_baseline",
+    "batch": 2,
+    "prompt_tokens": 512,
+    "split": 16,
+    "condition": "healthy",
+    "decode_tokens_per_second": {
+      "mean": 99.76874573199795,
+      "stdev": 0.7406351223820193,
+      "n": 3,
+      "values": [
+        98.95280464018494,
+        100.39857318116435,
+        99.95485937464456
+      ]
+    }
+  },
+  {
     "purpose": "preview",
     "batch": 4,
     "prompt_tokens": 128,

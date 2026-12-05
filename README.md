@@ -8,8 +8,9 @@ serving API, tensor parallelism, or crash recovery.
 splits, unequal prompts, greedy agreement and injector invariance. Calibration
 and all nine matched preview runs passed on two RTX A6000s. A new A6000 allocation also
 passed all prerequisites and is running the full A+B sweep. The latest audited snapshot contains
-27/72 experiment A trials and 81/216 experiment B trials. The first three
-workload cells favor 12/16 during active slowdown; the remaining grid is incomplete.
+36/72 experiment A trials and 81/216 experiment B trials. The three completed
+timed cells favor 12/16 during active slowdown. A B2/P512 timed attempt failed
+the drift gate and is being repeated; the remaining grid is incomplete.
 See the [current partial results and figures](results/sweep/README.md) and the
 [earlier prerequisite preview](results/preview/README.md).
 See [results/STATUS.md](results/STATUS.md).

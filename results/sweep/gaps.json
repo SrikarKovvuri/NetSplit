@@ -1,30 +1,6 @@
 [
   {
     "purpose": "healthy_baseline",
-    "batch": 2,
-    "prompt_tokens": 512,
-    "split": 12,
-    "condition": "healthy",
-    "completed_trials": 0
-  },
-  {
-    "purpose": "healthy_baseline",
-    "batch": 2,
-    "prompt_tokens": 512,
-    "split": 14,
-    "condition": "healthy",
-    "completed_trials": 0
-  },
-  {
-    "purpose": "healthy_baseline",
-    "batch": 2,
-    "prompt_tokens": 512,
-    "split": 16,
-    "condition": "healthy",
-    "completed_trials": 0
-  },
-  {
-    "purpose": "healthy_baseline",
     "batch": 4,
     "prompt_tokens": 128,
     "split": 12,

@@ -1,6 +1,6 @@
 # NetSplit Step 1 status
 
-Measured snapshot captured December 4, 2026, 23:06 Eastern; the next continuation is queued:
+Measured snapshot captured December 5, 2026, 00:28 Eastern; a complete timed-cell retry is queued:
 
 - Real two-GPU correctness passed on two matching NVIDIA RTX A6000 GPUs.
 - All three splits passed equal-length and unequal-length four-request cases.
@@ -25,20 +25,25 @@ Measured snapshot captured December 4, 2026, 23:06 Eastern; the next continuatio
   cluster container. All 20 final-audit tests pass locally, including damaged
   traces, inconsistent outputs, request timings, injector counts, memory and KV placement. The raw-evidence audit also passed
   all nine actual GPU trials in the saved prerequisite preview.
-- Audited experiment A trials in this snapshot: **27 / 72**, covering all three splits and
-  three trials at B1/P128, B1/P512 and B2/P128.
+- Audited experiment A trials in this snapshot: **36 / 72**, covering all three splits and
+  three trials at B1/P128, B1/P512, B2/P128 and B2/P512.
 - Audited experiment B trials: **81 / 216**, covering all three splits, all
   three conditions and three trials at B1/P128, B1/P512 and B2/P128. All 54
   slowdown/control checks passed, including output equality, injection timing
   and recovery drift.
-- All 117 captured accepted runs (including nine preview trials) passed an independent
+- All 126 captured accepted runs (including nine preview trials) passed an independent
   local audit of workload/output hashes, trace lengths, timings and identity.
-  The expanded instrumentation audit also passed all 117 runs: per-request
+  The expanded instrumentation audit also passed all 126 runs: per-request
   latency, layer-group timers, memory peaks, injector counts and cache placement.
-- The third allocation completed successfully on the same hardware profile.
-  Correctness and the fixed-size calibration recheck passed (latest measured
-  ratio 1.56227). The next continuation is queued for two matching A6000s.
-  No complete-grid conclusion is claimed.
+- The fourth allocation passed all prerequisites (latest frozen-size calibration
+  ratio 1.43773) and completed the B2/P512 healthy baseline. Its timed comparison
+  was stopped early after two matched checks failed the pre-injection drift gate.
+  Both failures used the same unusually slow healthy control; their before ratios
+  were about 0.706, outside the required 0.8-1.2 range. Outputs and recovery passed.
+- The entire timed attempt is excluded: 21 finished runs and one interrupted run
+  are retained with the diagnostic evidence. All 27 timed trials will be repeated
+  under unchanged settings and gates. The retry and dependent continuation are
+  queued for two matching A6000s. No complete-grid conclusion is claimed.
 
 ## Fixed configuration and scope
 

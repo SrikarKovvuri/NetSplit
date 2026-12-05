@@ -1,35 +1,41 @@
 # NetSplit Step 1 partial measured results
 
-**Incomplete snapshot: three of eight workload cells have finished.** Captured
-December 4, 2026, 23:06 Eastern. The remaining B2/P512, B4/P128, B4/P512,
-B8/P128 and B8/P512 cells are required before drawing full-grid conclusions.
+**Incomplete snapshot: four of eight healthy cells and three of eight timed
+cells have finished.** Captured December 5, 2026, 00:28 Eastern. The remaining
+timed cells are B2/P512, B4/P128, B4/P512, B8/P128 and B8/P512.
 
 The throughput figure uses the accepted long workloads at B1/P128, B1/P512 and
 B2/P128. The recovery figure uses trial 0 of this campaign's prerequisite
 B4/P128 preview; it does not imply that the full B4 sweep has finished.
-Both figures come from actual two-GPU runs on a single campaign hardware profile.
+Both figures come from actual two-GPU runs on one campaign hardware profile.
 
-All 117 captured accepted runs passed independent workload/output/trace and
-runtime-identity checks. Request timings, layer-group timers, memory peaks,
-injector counts and cache placement also passed the expanded instrumentation
-audit. All 54 timed slowdown/control checks passed. Each of
-the three allocations passed six correctness cases and a three-pair calibration
-check. The fixed 1664-square FP32 injector produced reference stage-time ratios
-of 1.56258, 1.44933 and 1.56227 in those allocations. Raw traces and provenance
-remain backed up locally and on cluster storage.
+All 126 captured accepted runs passed independent workload/output/trace,
+runtime-identity and instrumentation audits. All 54 accepted timed slowdown/control
+checks passed. Each of the four allocations passed six correctness cases and
+three calibration pairs. The fixed 1664-square FP32 injector produced reference
+stage-time ratios of 1.56258, 1.44933, 1.56227 and 1.43773 in those allocations.
+
+**Rejected timed attempt:** B2/P512's split14/trial1 healthy control had unusually
+slow early GPU stages. Both corresponding slowdown comparisons failed the
+pre-injection drift gate (ratios about 0.706; allowed range 0.8-1.2), despite
+matching outputs and recovery. The cause is not established. The entire timed
+attempt was stopped and excluded; 21 finished runs and one interrupted run are
+retained privately. All 27 timed trials will be repeated under unchanged gates.
+The separate nine-run healthy baseline for B2/P512 passed and is included.
 
 [Throughput summaries](summary.json), [matched active-window comparisons](active-placement-comparison.json),
 [placement savings](placement-savings.json), and [unfinished configurations](gaps.json)
-contain sanitized measurements. The nine preview runs are separately identified
-by purpose in summary.json. They are not experiment A or B trials.
+contain sanitized accepted measurements. Preview trials are separately identified
+by purpose. Raw traces, all rejected attempts and full provenance remain backed
+up locally and on cluster storage.
 
-See [the measurement contract](../../docs/METHODOLOGY.md) for the timing
-numerator, output matching, warmup, calibration and interpretation limits.
+See [the measurement contract](../../docs/METHODOLOGY.md) for timing,
+output matching, warmup, calibration and interpretation limits.
 
 Hardware: 2 x NVIDIA RTX A6000; weights=float32.
 
-Campaign: sweep_partial. Accepted runs: 117. Incomplete configurations: 60.
-Accepted trials: A 27/72; B 81/216; preview 9/9.
+Campaign: sweep_partial. Accepted runs: 126. Incomplete configurations: 57.
+Accepted trials: A 36/72; B 81/216; preview 9/9.
 All included timings are actual two-GPU Slurm runs. Variation is sample SD across trials.
 
 ![Matched throughput](throughput-by-split.png)
@@ -50,6 +56,7 @@ Healthy short-workload winners (256 output tokens):
 - B1, P128: 14/14 has the highest mean healthy throughput.
 - B1, P512: 14/14 has the highest mean healthy throughput.
 - B2, P128: 14/14 has the highest mean healthy throughput.
+- B2, P512: 14/14 has the highest mean healthy throughput.
 
 During-slowdown winners, matched active cache positions across ALL three splits:
 
