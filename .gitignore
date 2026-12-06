@@ -48,3 +48,7 @@ results/a6000-node/*
 !results/a6000-node/slowdown-effects-summary.json
 !results/a6000-node/throughput-by-split.png
 !results/a6000-node/slowdown-recovery.png
+
+!results/a6000-node/audit.json
+
+!results/a6000-node/provenance.json

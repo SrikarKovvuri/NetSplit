@@ -1,0 +1,104 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_files": [
+    {
+      "name": "config.json",
+      "bytes": 660,
+      "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670"
+    },
+    {
+      "name": "generation_config.json",
+      "bytes": 242,
+      "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+    },
+    {
+      "name": "merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 3087467144,
+      "sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 7031645,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 7305,
+      "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    },
+    {
+      "name": "vocab.json",
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    }
+  ],
+  "measured_source_commit": "2db7a1153a12871e52ea8680f5b17f546030444a",
+  "measured_source_archive_sha256": "2235e27c93c7136648526445de4d9dcdce5c14256961b92b2e073866550956f2",
+  "measured_core_source_sha256": {
+    "src/netsplit/workload.py": "fdb4852395c504d8d469ee8ad1d3084082e1063c576bd69f78121db24e19fc33",
+    "src/netsplit/correctness.py": "fe2fdfcbb69d01349570ae93f416790650313596767c02312cbeceef956f01c3",
+    "src/netsplit/benchmark.py": "fd9d21dba6e9b4af6a193579d70a6c57a224af5addd6433ee000205557403e75",
+    "src/netsplit/environment.py": "da775176750cc000483cd81da8383e096513232569a1500bb87c639ae9806557",
+    "src/netsplit/runner.py": "8b390fc5c932c2597af1a26837c38315a8566bb93fc5831335297f79e4119618"
+  },
+  "analysis_base_commit": "a2f0a80b9f1f988c0527fdf44dbb61fb1f23706f",
+  "software": {
+    "python": "3.12.11",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.46.3",
+    "cuda_runtime": "12.8",
+    "cudnn": 91002,
+    "attention": "sdpa",
+    "tf32_matmul": false
+  },
+  "apptainer": "1.4.5",
+  "container_sha256": "9ece47883aeced0f1a48e1b4aaeac11a2f7f594d7997ca4db9ef6cd05102a058",
+  "hardware": {
+    "gpu_models": [
+      "NVIDIA RTX A6000",
+      "NVIDIA RTX A6000"
+    ],
+    "same_node": true,
+    "pair_link": "NODE",
+    "peer_access": [
+      true,
+      true
+    ]
+  },
+  "weights_and_kv_dtype": "float32",
+  "matrix_dtype": "float32",
+  "matrix_size": 1536,
+  "scratch_bytes": 28311552,
+  "seed": 1234,
+  "trials": 3,
+  "initial_calibration_reference": "14/14 B4 P128 O128",
+  "initial_calibration_candidate_ratios": {
+    "1664": 1.6545958329885353,
+    "1536": 1.3572512459542425
+  },
+  "contributing_calibration_ratios": [
+    1.3572512459542425,
+    1.353077425239911,
+    1.364111655731688,
+    1.3778443570090935,
+    1.3656677126672343,
+    1.3781932462569555,
+    1.3634068202880683,
+    1.3556273646036534,
+    1.3868271751994063
+  ],
+  "completion_time_eastern": "2026-12-06T06:16:05-05:00",
+  "snapshot_captured_utc": "2026-12-06T22:47:58.036168+00:00",
+  "private_raw_archive_sha256": "6f6854f9b5111c5eeef3059785304de5aae8a2be191bbdf95e63c6441dde55af",
+  "archive_checksum_matches_cluster": true,
+  "allocation_directories_preserved": 10,
+  "excluded_failed_calibration_ratio": 1.341942107771169,
+  "excluded_interrupted_timed_run_folders": 15,
+  "hardware_campaigns_merged": false
+}

@@ -4,24 +4,27 @@ Fixed contiguous transformer-layer placement for Qwen2.5-1.5B-Instruct on two
 matching CUDA GPUs on one Columbia Insomnia Slurm node. No migration, controller,
 serving API, tensor parallelism, or crash recovery.
 
-**Validation status:** real FP32 two-GPU correctness passes for all three
-splits, unequal prompts, greedy agreement and injector invariance. Three separate
-partial campaigns have independently audited evidence: A6000/NV4 has A 36/72
-and B 81/216; H100 NVL/SYS has A 9/72 and B 27/216; A6000/NODE has A 9/72
-and B 27/216. Each also has nine accepted preview trials.
-As of December 5, 2026, 15:58 Eastern, the A6000/NODE campaign completed its
-first full workload cell and automatically started a continuation for B1/P512.
-The independent 45-run snapshot includes both allocations' prerequisite audits.
-The large-container unpacking bottleneck was resolved with a pinned direct-mount
-helper. Successful partial runs queue strict dependent continuations.
+**Complete and independently validated:** Experiment A 72/72, Experiment B
+216/216, and nine preview runs on two matching RTX A6000 GPUs with a NODE
+interconnect and FP32 weights/KV caches. The final Slurm job completed
+December 6, 2026, 06:16 Eastern. The strict full-grid audit passed all 297 runs,
+150 matched slowdown/control checks, and nine contributing allocations'
+correctness/calibration evidence. No configurations are missing.
 
-Both full experiments remain incomplete. The earlier A6000/NV4 B2/P512 timed attempt failed
-the drift gate and must be repeated when that campaign resumes. Measurements
-from separate hardware profiles are not merged. See the [active A6000/NODE results](results/a6000-node/README.md),
-[earlier A6000/NV4 results](results/sweep/README.md),
-[H100 partial results](results/h100/README.md), [earlier prerequisite preview](results/preview/README.md),
-and [current status](results/STATUS.md).
-Do not interpret CPU fixture outputs as Qwen 1.5B accuracy or GPU performance.
+During sustained slowdown, 12/16 had the lowest mean batch-step latency at
+matched active cache positions for all eight workloads, saving 0.382-0.661 ms
+per batch step versus 14/14. Whole-decode rankings vary with batch size and
+timing window. Migration cost is not measured.
+
+See the [complete results and two figures](results/a6000-node/README.md),
+[machine-readable audit](results/a6000-node/audit.json),
+[reproducibility metadata](results/a6000-node/provenance.json), and
+[requirement-by-requirement completion evidence](docs/STEP1_COMPLETION.md).
+Raw results and full provenance are preserved locally and on the cluster.
+The earlier [A6000/NV4](results/sweep/README.md), [H100/SYS](results/h100/README.md),
+and [preview](results/preview/README.md) results remain separate historical
+campaigns. No hardware profiles were merged. CPU fixtures are software tests,
+not measurements of Qwen 1.5B accuracy or GPU performance.
 
 ## Entry points
 

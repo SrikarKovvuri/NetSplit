@@ -57,7 +57,7 @@ with exact greedy agreement throughout. The 1e-3 absolute allowance covers this
 reference kernel variation; it does not relax split-versus-unsplit comparisons,
 exact greedy checks, or bitwise injector invariance. Measured row errors are
 saved in correctness.json. BF16 changed greedy tokens across batch shapes in
-these diagnostics, so the next complete baseline uses explicit FP32 model/KV
+these diagnostics, so the completed baseline uses explicit FP32 model/KV
 and FP32 injector matrices throughout. No precision switching occurs mid-run.
 
 See [PyTorch numerical accuracy](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html#batched-computations-or-slice-computations)

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "accepted_runs": 297,
+  "experiment_a_runs": 72,
+  "experiment_b_runs": 216,
+  "preview_runs": 9,
+  "prerequisite_sessions": [
+    {
+      "session": 0,
+      "calibration_mean_ratio": 1.3572512459542425
+    },
+    {
+      "session": 1,
+      "calibration_mean_ratio": 1.353077425239911
+    },
+    {
+      "session": 2,
+      "calibration_mean_ratio": 1.364111655731688
+    },
+    {
+      "session": 3,
+      "calibration_mean_ratio": 1.3778443570090935
+    },
+    {
+      "session": 4,
+      "calibration_mean_ratio": 1.3656677126672343
+    },
+    {
+      "session": 6,
+      "calibration_mean_ratio": 1.3781932462569555
+    },
+    {
+      "session": 7,
+      "calibration_mean_ratio": 1.3634068202880683
+    },
+    {
+      "session": 8,
+      "calibration_mean_ratio": 1.3556273646036534
+    },
+    {
+      "session": 9,
+      "calibration_mean_ratio": 1.3868271751994063
+    }
+  ],
+  "note": "Saved identity, grid, token/workload hashes, traces and paired checks revalidated.",
+  "paired_checks": 150,
+  "contributing_correctness_cases": 54,
+  "contributing_frozen_calibration_runs": 54,
+  "additional_initial_candidate_runs_checked": 6,
+  "missing_configurations": 0
+}
