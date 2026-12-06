@@ -1,17 +1,25 @@
 # NetSplit Step 1 status
 
-Latest audited snapshot: December 6, 2026, 00:52 Eastern. Five of eight
-A6000/NODE workload cells are complete: **A 45/72, B 135/216, preview 9/9**.
-All 189 accepted runs passed independent raw-trace, identity and instrumentation
-checks; all 96 matched preview/timed comparisons passed. Six contributing
-sessions' correctness cases and raw calibration evidence passed, including the
-latest frozen-size ratio 1.37819. See the [five-cell results and figures](a6000-node/README.md).
+Latest independently audited snapshot: December 6, 2026, 00:56 Eastern.
+**A 54/72, B 135/216, preview 9/9** are validated: five complete workload
+cells plus the B4/P512 healthy baseline. All 198 accepted runs passed raw-trace,
+identity and instrumentation checks; all 96 matched preview/timed comparisons
+passed. Seven contributing sessions' correctness cases and raw calibration
+evidence passed, including the latest frozen-size recheck ratio 1.36341.
+The [five-cell results and figures](a6000-node/README.md) remain the explicitly
+dated 189-run snapshot until the sixth timed group is independently verified.
 
 The B4/P128 allocation completed successfully in 41m58s. Its strict successor
 started four seconds later on the same two A6000 GPUs with another one-hour
-grant, so this handoff added no material queue delay. B4/P512 and both B8 prompt
-lengths remain incomplete in the audited snapshot. Full-grid completion and its
-independent audit are still required. Other hardware campaigns remain separate.
+grant. That successor passed prerequisites and finished nine additional A runs.
+At the last live check, 00:59 Eastern, its B4/P512 timed group was running.
+A later monitoring interruption prevents verification of the subsequent cluster
+outcome. Neither failure nor completion is inferred from that loss of access.
+The existing automatic continuation chain must be inspected before any resubmission.
+
+The audited snapshot still lacks the B4/P512 timed group and both B8 prompt
+lengths. Full-grid completion and its independent audit remain required.
+Other hardware campaigns remain separate.
 
 The earlier failed calibration ratio 1.34194 remains excluded, with raw evidence
 preserved. The new allocation passed without changing injector size or gates.
@@ -51,8 +59,8 @@ cells and the final full-grid audit are still required.
 
 The prerequisite audit now independently reconciles accepted runs with their
 contributing sessions, all six correctness cases, and the raw three-pair calibration
-evidence. All eleven contributing sessions across the three saved campaign snapshots
-passed, including 66 raw calibration runs. The failed calibration allocation is
+evidence. All twelve contributing sessions across the three saved campaign snapshots
+passed, including 72 raw calibration runs. The failed calibration allocation is
 not a contributing session and is retained separately. Forty-three audit tests pass, including
 missing sessions, foreign calibration records, incorrect injector activity, changed
 outputs and inconsistent reported ratios. This is additional partial-evidence
