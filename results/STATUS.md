@@ -1,32 +1,25 @@
 # NetSplit Step 1 status
 
-Latest check: December 6, 2026, 00:16 Eastern. The matching two-A6000/NODE
-continuation started at 00:09 after 5h44m in the queue, with a one-hour grant.
-Its unchanged 1536-square FP32 calibration recheck passed at ratio 1.37819.
-The independently audited snapshot is now **A 45/72, B 108/216, preview 9/9**:
-four complete workload cells plus the B4/P128 healthy baseline. All 162 accepted
-runs passed raw-trace, identity and instrumentation checks; all 78 matched
-preview/timed comparisons passed. All six contributing sessions' correctness
-cases and raw calibration evidence passed. B4/P128 timed trials are running;
-those unfinished comparisons are not included in the accepted totals.
+Latest audited snapshot: December 6, 2026, 00:52 Eastern. Five of eight
+A6000/NODE workload cells are complete: **A 45/72, B 135/216, preview 9/9**.
+All 189 accepted runs passed independent raw-trace, identity and instrumentation
+checks; all 96 matched preview/timed comparisons passed. Six contributing
+sessions' correctness cases and raw calibration evidence passed, including the
+latest frozen-size ratio 1.37819. See the [five-cell results and figures](a6000-node/README.md).
 
-The [A6000/NODE figures and measured comparisons](a6000-node/README.md) remain
-the explicitly dated four-cell, 153-run snapshot until the next full timed cell
-passes. The latest raw snapshot is preserved locally with all seven allocation
-directories. Both experiments and the independent full-grid audit remain incomplete.
+The B4/P128 allocation completed successfully in 41m58s. Its strict successor
+started four seconds later on the same two A6000 GPUs with another one-hour
+grant, so this handoff added no material queue delay. B4/P512 and both B8 prompt
+lengths remain incomplete in the audited snapshot. Full-grid completion and its
+independent audit are still required. Other hardware campaigns remain separate.
 
-The previous continuation stopped at its calibration prerequisite: ratio 1.34194
-missed the unchanged 1.35 minimum. No experiment runs were accepted from that
-allocation; its raw evidence is preserved separately. The new allocation passed
-without changing the frozen injector or gates. Other hardware campaigns remain
-separate. Further queue time is unknown; one successful partial allocation queues
-a strict continuation for the remaining cells.
-
-Measured 14/14-to-12/16 active-window savings are 0.612 +/- 0.016 ms for B1/P128,
-0.568 +/- 0.083 ms for B1/P512, 0.661 +/- 0.043 ms for B2/P128, and
-0.626 +/- 0.019 ms for B2/P512, per batch step (three trials each). Both prompt
-lengths for batches 4 and 8 remain incomplete. The actual four-cell throughput
-figure was regenerated and visually checked in its two-column layout.
+The earlier failed calibration ratio 1.34194 remains excluded, with raw evidence
+preserved. The new allocation passed without changing injector size or gates.
+At B4/P128, 12/16 saved 0.447 +/- 0.003 ms per batch step versus 14/14 during
+sustained slowdown (three trials at matched active cache positions). Whole-decode
+sustained throughput instead had its highest mean at 14/14. These windows answer
+different questions; neither includes migration cost. The updated five-panel
+throughput and preview recovery figures were regenerated and visually checked.
 
 The preceding one-hour allocation spent more than 27 minutes unpacking its SIF.
 A direct-mount helper opened the same image in a one-second launch probe, and the
