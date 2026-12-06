@@ -1,20 +1,26 @@
 # NetSplit Step 1 status
 
-Latest check: December 5, 2026, 18:29 Eastern. Four A6000/NODE workload
-cells completed successfully. The independently audited snapshot is
-**A 36/72, B 108/216, preview 9/9**: four of eight complete workload cells.
-All 153 accepted runs passed raw-trace, identity and instrumentation checks;
-all 78 matched preview/timed comparisons passed. All five contributing sessions'
-six correctness cases and raw calibration evidence passed. The fixed 1536-square
-FP32 injector calibrated at ratio 1.35725 and rechecked at 1.35308, 1.36411,
-1.37784 and 1.36567. See the [A6000/NODE snapshot and figures](a6000-node/README.md).
+Latest check: December 6, 2026, 00:16 Eastern. The matching two-A6000/NODE
+continuation started at 00:09 after 5h44m in the queue, with a one-hour grant.
+Its unchanged 1536-square FP32 calibration recheck passed at ratio 1.37819.
+The independently audited snapshot is now **A 45/72, B 108/216, preview 9/9**:
+four complete workload cells plus the B4/P128 healthy baseline. All 162 accepted
+runs passed raw-trace, identity and instrumentation checks; all 78 matched
+preview/timed comparisons passed. All six contributing sessions' correctness
+cases and raw calibration evidence passed. B4/P128 timed trials are running;
+those unfinished comparisons are not included in the accepted totals.
 
-The next allocation stopped at its calibration prerequisite: ratio 1.34194
-missed the unchanged 1.35 minimum. No new experiment runs were accepted from
-that allocation. Its raw calibration and correctness evidence are preserved.
-A fresh strict continuation is queued on the matching hardware; no reliable
-start time is established. Other allowed GPU options were checked, with no
-usable free pair available at that check. Completed campaigns remain separate.
+The [A6000/NODE figures and measured comparisons](a6000-node/README.md) remain
+the explicitly dated four-cell, 153-run snapshot until the next full timed cell
+passes. The latest raw snapshot is preserved locally with all seven allocation
+directories. Both experiments and the independent full-grid audit remain incomplete.
+
+The previous continuation stopped at its calibration prerequisite: ratio 1.34194
+missed the unchanged 1.35 minimum. No experiment runs were accepted from that
+allocation; its raw evidence is preserved separately. The new allocation passed
+without changing the frozen injector or gates. Other hardware campaigns remain
+separate. Further queue time is unknown; one successful partial allocation queues
+a strict continuation for the remaining cells.
 
 Measured 14/14-to-12/16 active-window savings are 0.612 +/- 0.016 ms for B1/P128,
 0.568 +/- 0.083 ms for B1/P512, 0.661 +/- 0.043 ms for B2/P128, and
@@ -52,9 +58,9 @@ cells and the final full-grid audit are still required.
 
 The prerequisite audit now independently reconciles accepted runs with their
 contributing sessions, all six correctness cases, and the raw three-pair calibration
-evidence. All ten contributing sessions across the three saved campaign snapshots
-passed, including 60 raw calibration runs. The failed new allocation is not a
-contributing session and is retained separately. Forty-three audit tests pass, including
+evidence. All eleven contributing sessions across the three saved campaign snapshots
+passed, including 66 raw calibration runs. The failed calibration allocation is
+not a contributing session and is retained separately. Forty-three audit tests pass, including
 missing sessions, foreign calibration records, incorrect injector activity, changed
 outputs and inconsistent reported ratios. This is additional partial-evidence
 validation; it does not establish full-grid completion.
