@@ -1,0 +1,192 @@
+{
+  "slowdown_kind": "matmul",
+  "model": "/insomnia001/depts/edu/users/skn2134/models/Qwen2.5-1.5B-Instruct",
+  "dtype": "bfloat16",
+  "batch": 1,
+  "prompt_tokens": 128,
+  "n_layers": 28,
+  "initial_split": 16,
+  "min_split": 12,
+  "max_split": 16,
+  "layer_bytes": 93595904,
+  "gpu_names": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+  ],
+  "healthy": {
+    "a_ms": 0.6637760102748871,
+    "b_ms": 0.6610400080680847,
+    "overhead_ms": 1.3467117846012115,
+    "step_ms": 19.86143132671714
+  },
+  "sleep_cycles_per_ms": 1798457.6749042694,
+  "slowdown": {
+    "2.0": {
+      "extra_ms": 256,
+      "achieved_a_ratio": 1.072699237499016,
+      "step_ms": 21.074563497677445,
+      "history": [
+        {
+          "extra_ms": 512,
+          "achieved_a_ratio": 1.0704815826170841,
+          "step_ms": 21.019258070737123
+        },
+        {
+          "extra_ms": 256,
+          "achieved_a_ratio": 1.072699237499016,
+          "step_ms": 21.074563497677445
+        },
+        {
+          "extra_ms": 384,
+          "achieved_a_ratio": 1.051574607701193,
+          "step_ms": 20.672859624028206
+        },
+        {
+          "extra_ms": 448,
+          "achieved_a_ratio": 1.0380369141008827,
+          "step_ms": 20.43923456221819
+        },
+        {
+          "extra_ms": 480,
+          "achieved_a_ratio": 1.0269970399091226,
+          "step_ms": 20.222700433805585
+        }
+      ],
+      "method": "bisection",
+      "kind": "matmul",
+      "level_meaning": "matrix size"
+    }
+  },
+  "native_moves": [
+    {
+      "from": 16,
+      "to": 12,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "A->B",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.008366859052330256,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.008368948940187693,
+      "link": "native"
+    },
+    {
+      "from": 12,
+      "to": 16,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "B->A",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.011237662751227617,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.011239072773605585,
+      "link": "native"
+    },
+    {
+      "from": 16,
+      "to": 12,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "A->B",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.008213059976696968,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.008213920053094625,
+      "link": "native"
+    },
+    {
+      "from": 12,
+      "to": 16,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "B->A",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.011270401999354362,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.011271271854639053,
+      "link": "native"
+    },
+    {
+      "from": 16,
+      "to": 12,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "A->B",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.00818766001611948,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.008188480045646429,
+      "link": "native"
+    },
+    {
+      "from": 12,
+      "to": 16,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "B->A",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.011306302156299353,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.011307102162390947,
+      "link": "native"
+    }
+  ],
+  "native_move_gbps": 312.6816490992808,
+  "link_probes": {
+    "native": {
+      "bytes": 16777216,
+      "seconds": 0.0014858460053801537,
+      "measured_native_s": 0.0014847563579678535,
+      "gbps": 90.33084688050187
+    },
+    "10 Gbps": {
+      "bytes": 16777216,
+      "seconds": 0.013484206981956959,
+      "measured_native_s": 0.0003499588929116726,
+      "gbps": 9.953698291608472
+    },
+    "1 Gbps": {
+      "bytes": 16777216,
+      "seconds": 0.13428180012851954,
+      "measured_native_s": 0.0003738589584827423,
+      "gbps": 0.9995228532201818
+    },
+    "0.1 Gbps": {
+      "bytes": 16777216,
+      "seconds": 1.342273823916912,
+      "measured_native_s": 0.0003894190303981304,
+      "gbps": 0.09999280743502616
+    }
+  },
+  "kv_bytes_per_token_per_layer": 1024
+}
