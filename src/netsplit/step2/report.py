@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from ..benchmark import write_json  # noqa: E402
-from . import simulate  # noqa: E402
+from . import costmodel, simulate  # noqa: E402
 from .costmodel import LAYERS, CostModel, layers_on  # noqa: E402
 
 COLORS = {"static-14": "#888888", "static-balanced": "#bbbbbb", "greedy": "#d62728", "petals-gate": "#ff9896",
@@ -46,7 +46,7 @@ def condition_label(r):
 
 def profile_figures(profile_dir, out):
     prof = read_json(profile_dir / "profile.json")
-    model = CostModel.from_json(read_json(profile_dir / "costmodel.json"))
+    model = costmodel.fit(prof)
     figs = []
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
     for g, ax in enumerate(axes):
@@ -173,11 +173,15 @@ def simulation_figures(sim_dir, out):
 
 
 def live_figures(live_dirs, model, out):
-    runs = []
+    runs, controllers = [], {}
     for d in live_dirs:
+        used = Path(d) / "costmodel.json"
         for path in sorted(Path(d).glob("live-*-*.json")):
             if path.name != "live-summary.json":
-                runs.append(read_json(path))
+                run = read_json(path)
+                run["_dir"] = str(d)
+                runs.append(run)
+        controllers[str(d)] = CostModel.from_json(read_json(used)) if used.exists() else None
     figs, summary, validation = [], [], []
     by_scen = defaultdict(list)
     for run in runs:
@@ -199,7 +203,8 @@ def live_figures(live_dirs, model, out):
             summary.append({"scenario": scen, "policy": r["policy"], "total_s": r["total_s"], "moves": r["moves"],
                             "vs_static_pct": (100 * (r["total_s"] / static["total_s"] - 1) if static else None)})
             if spec.get("interval") is None and model is not None:
-                pred, _, _ = simulate.replay(model, spec, r["policy"], scale=r.get("scale", 1.0))
+                pred, _, _ = simulate.replay(model, spec, r["policy"], scale=r.get("scale", 1.0),
+                                             controller_model=controllers.get(r["_dir"]))
                 validation.append({"scenario": scen, "policy": r["policy"], "live_s": r["total_s"],
                                    "simulated_s": pred["expected_s"], "live_moves": r["moves"],
                                    "simulated_moves": pred["moves"]})
@@ -231,9 +236,12 @@ def report(out, profile_dir=None, sim_dir=None, live_dirs=()):
     if profile_dir:
         f, model = profile_figures(Path(profile_dir), out)
         figs += f
-        acc = Path(profile_dir) / "accuracy.json"
-        if acc.exists():
-            result["cost_model_accuracy"] = read_json(acc)
+        write_json(out / "costmodel.json", model.to_json())
+        acc = costmodel.accuracy(read_json(Path(profile_dir) / "profile.json"))
+        result["cost_model_accuracy"] = {key: v for key, v in acc.items() if key != "rows"}
+        first = Path(profile_dir) / "accuracy.json"
+        if first.exists():
+            result["cost_model_accuracy_v1"] = {key: v for key, v in read_json(first).items() if key != "rows"}
     if sim_dir:
         figs += simulation_figures(Path(sim_dir), out)
     if live_dirs:

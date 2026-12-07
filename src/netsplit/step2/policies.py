@@ -218,7 +218,10 @@ class Estimator:
                 self.detectors[g].sigma = max(self.noise * (a + b * n) / (b * n), 1e-4)
                 if self.detectors[g].update(y):
                     self.alarms[g].append(self.epoch)
-        if is_split(k) and decode.get("handoff_ms") is not None:
+        if is_split(k) and decode.get("return_ms") is not None and "return_ms" in self.model.p:
+            # The handoff also waits for a time-sliced GPU 0; the return hop does not.
+            self.alpha_ms = max(0.0, decode["return_ms"] - self.model.p["return_ms"]["decode"])
+        elif is_split(k) and decode.get("handoff_ms") is not None:
             ret = decode.get("return_ms") or 0.0
             self.alpha_ms = max(0.0, (decode["handoff_ms"] - self.model.p["copy_ms"]["decode"] + ret) / 2)
         self.epoch += 1

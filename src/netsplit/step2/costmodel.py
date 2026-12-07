@@ -2,13 +2,15 @@
 
 Per phase (prefill, decode) the step time of split k is
 
-    T(k) = o + sum_g [n_g > 0] (a_g + b_g n_g) + [0 < k < 28] (h + 2 alpha)
+    T(k) = o(kind, l_first, l_last) + sum_g [n_g > 0] (a_g,l + b_g,l n_g) + [0 < k < 28] (h + L(alpha))
 
-with n_0 = k, n_1 = 28 - k, o a host overhead that differs for split and
-single-device placements, h the base handoff copy time and alpha the emulated
-per-crossing link delay (hidden state forward, token back). Contention level
-l on GPU g has its own fitted (a_g, b_g). A request costs
-T_prefill(k) + (out_tokens - 1) T_decode(k). Moving between splits costs
+with n_0 = k, n_1 = 28 - k. Contention level l on GPU g has its own fitted
+(a, b). o is the time outside the timed stages for a split or single-device
+placement, given the contention levels of the GPUs holding the embedding
+(first) and the head (last); time-slicing makes it grow on a contended GPU.
+h is the base handoff copy and L(alpha) the measured extra time for an
+emulated per-crossing delay alpha (two crossings, partly hidden). A request
+costs T_prefill(k) + (out_tokens - 1) T_decode(k). Moving between splits costs
 C = c0 + bytes / bandwidth.
 """
 import math
@@ -63,12 +65,57 @@ class CostModel:
         a, b = fits["none"]
         return a + sigma * b * n
 
+    def level_sigma(self, g, level, phase="decode", n=14):
+        return self.sigma_from_stage(g, n, self.stage_ms(phase, g, n, level), phase)
+
+    def level_of(self, g, sigma, phase="decode"):
+        """Nearest fitted contention level for an estimated per-layer slowdown.
+        Levels whose slowdown is within 5% of a milder one cannot be told apart
+        from stage times and are skipped (mild contention on GPU 0 is like this)."""
+        kept = []
+        for level in sorted(self.p["stage"][phase][str(g)], key=lambda lv: self.level_sigma(g, lv, phase)):
+            s = self.level_sigma(g, level, phase)
+            if not kept or s > 1.05 * kept[-1][1]:
+                kept.append((level, s))
+        return min(kept, key=lambda ls: abs(math.log(max(sigma, 1e-3)) - math.log(ls[1])))[0]
+
+    def overhead_ms(self, phase, k, levels=None):
+        """Host overhead plus waits outside the timed stages. Time-slicing a
+        contended GPU adds a per-step penalty to any placement that touches it."""
+        o = self.p["overhead"][phase]
+        kind = "split" if is_split(k) else "single"
+        table = o.get("touch")
+        if not table or levels is None:
+            return o[kind]
+        first, last = int(k == 0), int(k < LAYERS)
+        key = f"{kind}:{levels[first]}:{levels[last]}"
+        if key in table:
+            return table[key]
+        extra = sum(table[role] - o["split"] for role in (f"split:{levels[first]}:none", f"split:none:{levels[last]}")
+                    if role in table)
+        return o[kind] + extra
+
+    def link_ms(self, phase, alpha_ms):
+        """Measured extra step time for a per-crossing delay alpha (two crossings).
+        Below 2 alpha because the host queues the next stage's kernels during the wait."""
+        points = self.p.get("link", {}).get(phase)
+        if not points or alpha_ms <= 0:
+            return 2 * max(alpha_ms, 0.0) if not points else 0.0
+        xs, ys = [0.0] + [x for x, _ in points], [0.0] + [y for _, y in points]
+        for x0, y0, x1, y1 in zip(xs, ys, xs[1:], ys[1:]):
+            if alpha_ms <= x1:
+                return y0 + (y1 - y0) * (alpha_ms - x0) / (x1 - x0)
+        return ys[-1] + 2 * (alpha_ms - xs[-1])
+
     def step_ms(self, phase, k, alpha_ms=0.0, levels=None, sigma=(1.0, 1.0)):
-        t = self.p["overhead"][phase]["split" if is_split(k) else "single"]
+        touch = levels
+        if touch is None and self.p["overhead"][phase].get("touch"):
+            touch = [self.level_of(g, sigma[g]) for g in (0, 1)]
+        t = self.overhead_ms(phase, k, touch)
         for g, n in enumerate(layers_on(k)):
             t += self.stage_ms(phase, g, n, levels[g] if levels else None, sigma[g])
         if is_split(k):
-            t += self.p["copy_ms"][phase] + 2 * alpha_ms
+            t += self.p["copy_ms"][phase] + self.link_ms(phase, alpha_ms)
         return t
 
     def epoch_s(self, k, steps=None, **cond):
@@ -112,23 +159,49 @@ def fit(profile, exclude_k=None):
         for g in (0, 1):
             fits = {}
             for level in LEVEL_NAMES:
+                # Only records whose other GPU is healthy: a contended GPU 0 also
+                # changes GPU 1's stage time (its kernels queue up during the wait).
                 points = [(layers_on(r["k"])[g], r[phase][f"gpu{g}_stage_ms"]) for r in base
-                          if r["contend"][g] == level and layers_on(r["k"])[g] > 0
-                          and r[phase][f"gpu{g}_stage_ms"] is not None]
+                          if r["contend"][g] == level and r["contend"][1 - g] == "none"
+                          and layers_on(r["k"])[g] > 0 and r[phase][f"gpu{g}_stage_ms"] is not None]
                 if len({x for x, _ in points}) >= 2:
                     fits[level] = least_squares(points)
             stage[phase][str(g)] = fits
-    params = {"stage": stage, "overhead": {}, "copy_ms": {}, "layer_bytes": profile["layer_bytes"]}
+    params = {"stage": stage, "overhead": {}, "copy_ms": {}, "return_ms": {}, "link": {},
+              "layer_bytes": profile["layer_bytes"]}
     healthy = [r for r in base if r["contend"] == ["none", "none"]]
     for phase in PHASES:
-        params["copy_ms"][phase] = statistics.fmean(r[phase]["handoff_ms"] for r in healthy if is_split(r["k"]))
-        overhead = {"split": [], "single": []}
-        for r in healthy:
-            stages = sum(r[phase][f"gpu{g}_stage_ms"] or 0.0 for g in (0, 1))
-            link = (r[phase]["handoff_ms"] or 0.0) + (r[phase]["return_ms"] or 0.0) if is_split(r["k"]) else 0.0
-            extra = phase_ms(r, phase) - stages - link
-            overhead["split" if is_split(r["k"]) else "single"].append(extra)
-        params["overhead"][phase] = {key: statistics.fmean(v) if v else 0.0 for key, v in overhead.items()}
+        split_healthy = [r for r in healthy if is_split(r["k"])]
+        params["copy_ms"][phase] = statistics.fmean(r[phase]["handoff_ms"] for r in split_healthy)
+        params["return_ms"][phase] = statistics.fmean(r[phase]["return_ms"] or 0.0 for r in split_healthy)
+        touch = {}
+        fitted = CostModel({"stage": stage}, None)
+        for r in base:
+            first, last = int(r["k"] == 0), int(r["k"] < LAYERS)
+            kind = "split" if is_split(r["k"]) else "single"
+            try:
+                stages = sum(fitted.stage_ms(phase, g, n, r["contend"][g]) for g, n in enumerate(layers_on(r["k"])))
+            except KeyError:
+                continue
+            copy = params["copy_ms"][phase] if kind == "split" else 0.0
+            key = f"{kind}:{r['contend'][first]}:{r['contend'][last]}"
+            touch.setdefault(key, []).append(phase_ms(r, phase) - stages - copy)
+        touch = {key: statistics.fmean(v) for key, v in touch.items()}
+        params["overhead"][phase] = {"split": touch.get("split:none:none", 0.0),
+                                     "single": touch.get("single:none:none", 0.0), "touch": touch}
+        at_zero = {}
+        for r in split_healthy:
+            at_zero.setdefault(r["k"], []).append(phase_ms(r, phase))
+        points = []
+        for alpha in sorted({r["alpha_ms"] for r in records if r["alpha_ms"] > 0}):
+            delayed = {}
+            for r in records:
+                if r["alpha_ms"] == alpha and r["contend"] == ["none", "none"] and r["k"] in at_zero:
+                    delayed.setdefault(r["k"], []).append(phase_ms(r, phase))
+            if delayed:
+                points.append([alpha, statistics.fmean(statistics.fmean(v) - statistics.fmean(at_zero[k])
+                                                       for k, v in delayed.items())])
+        params["link"][phase] = points
     moves = [m for m in profile.get("moves", []) if not m.get("with_kv")]
     if len({m["bytes"] for m in moves}) >= 2:
         params["migration"] = least_squares([(m["bytes"], m["seconds"]) for m in moves])

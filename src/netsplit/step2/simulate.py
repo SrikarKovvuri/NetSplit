@@ -49,8 +49,9 @@ def oracle(model, table, k0=14, scale=1.0):
 
 
 def run(model, scenario, policy, detector="cusum", k0=14, scale=1.0, seed=0, oracle_detector=False,
-        steps=None, noise_scale=1.0, table=None):
-    """Simulate one policy; returns summary metrics and the per-epoch trace."""
+        steps=None, noise_scale=1.0, table=None, controller_model=None):
+    """Simulate one policy; returns summary metrics and the per-epoch trace.
+    `model` is the ground truth; the controller may use a different model."""
     rng = random.Random(seed)
     noise = model.p.get("noise", {})
     cv_req, cv_stage = noise.get("request_cv", 0.01) * noise_scale, noise.get("stage_cv", 0.01) * noise_scale
@@ -59,7 +60,8 @@ def run(model, scenario, policy, detector="cusum", k0=14, scale=1.0, seed=0, ora
         return math.exp(rng.gauss(0, cv)) if cv > 0 else 1.0
 
     table = table or cost_table(model, scenario, steps)
-    ctl = Controller(model, make_policy(policy, seed), detector, steps, scale, k0, noise_scale or 1.0)
+    ctl = Controller(controller_model or model, make_policy(policy, seed), detector, steps, scale, k0,
+                     noise_scale or 1.0)
     k, expected, sampled, moves, trace = k0, 0.0, 0.0, [], []
 
     def move(t, target, forced):
@@ -186,7 +188,6 @@ def summarize(rows, keys, value):
             for key, v in sorted(groups.items(), key=lambda kv: tuple(str(x) for x in kv[0]))]
 
 
-def replay(model, scenario, policy, detector="cusum", k0=14, scale=1.0):
+def replay(model, scenario, policy, detector="cusum", k0=14, scale=1.0, controller_model=None):
     """Noise-free prediction of one live run, for validating the simulator."""
-    res, trace, moves = run(model, scenario, policy, detector, k0, scale, noise_scale=0.0)
-    return res, trace, moves
+    return run(model, scenario, policy, detector, k0, scale, noise_scale=0.0, controller_model=controller_model)
