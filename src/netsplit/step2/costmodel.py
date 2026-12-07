@@ -40,6 +40,15 @@ def least_squares(points):
     return [my - b * mx, b]
 
 
+def touch_key(k, levels):
+    """Overhead table key: a split always starts on GPU 0 and ends on GPU 1;
+    a single-GPU placement names its GPU."""
+    if is_split(k):
+        return f"split:{levels[0]}:{levels[1]}"
+    g = int(k == 0)
+    return f"single{g}:{levels[g]}"
+
+
 def phase_ms(record, phase):
     """Host-measured milliseconds for one prefill or one mean decode step."""
     return record["ttft_s"] * 1000 if phase == "prefill" else record["decode"]["step_ms"]
@@ -88,9 +97,9 @@ class CostModel:
         if not table or levels is None:
             return o[kind]
         first, last = int(k == 0), int(k < LAYERS)
-        key = f"{kind}:{levels[first]}:{levels[last]}"
-        if key in table:
-            return table[key]
+        for key in (touch_key(k, levels), f"{kind}:{levels[first]}:{levels[last]}"):  # current, then older format
+            if key in table:
+                return table[key]
         extra = sum(table[role] - o["split"] for role in (f"split:{levels[first]}:none", f"split:none:{levels[last]}")
                     if role in table)
         return o[kind] + extra
@@ -177,18 +186,16 @@ def fit(profile, exclude_k=None):
         touch = {}
         fitted = CostModel({"stage": stage}, None)
         for r in base:
-            first, last = int(r["k"] == 0), int(r["k"] < LAYERS)
-            kind = "split" if is_split(r["k"]) else "single"
             try:
                 stages = sum(fitted.stage_ms(phase, g, n, r["contend"][g]) for g, n in enumerate(layers_on(r["k"])))
             except KeyError:
                 continue
-            copy = params["copy_ms"][phase] if kind == "split" else 0.0
-            key = f"{kind}:{r['contend'][first]}:{r['contend'][last]}"
-            touch.setdefault(key, []).append(phase_ms(r, phase) - stages - copy)
+            copy = params["copy_ms"][phase] if is_split(r["k"]) else 0.0
+            touch.setdefault(touch_key(r["k"], r["contend"]), []).append(phase_ms(r, phase) - stages - copy)
         touch = {key: statistics.fmean(v) for key, v in touch.items()}
+        singles = [touch[key] for key in ("single0:none", "single1:none") if key in touch]
         params["overhead"][phase] = {"split": touch.get("split:none:none", 0.0),
-                                     "single": touch.get("single:none:none", 0.0), "touch": touch}
+                                     "single": statistics.fmean(singles) if singles else 0.0, "touch": touch}
         at_zero = {}
         for r in split_healthy:
             at_zero.setdefault(r["k"], []).append(phase_ms(r, phase))

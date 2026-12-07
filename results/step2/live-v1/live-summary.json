@@ -1,0 +1,212 @@
+[
+  {
+    "scenario": "long-strong",
+    "policy": "static-14",
+    "detector": "cusum",
+    "total_s": 54.31110916938633,
+    "moves": 0
+  },
+  {
+    "scenario": "long-strong",
+    "policy": "greedy",
+    "detector": "cusum",
+    "total_s": 49.27929236134514,
+    "moves": 3
+  },
+  {
+    "scenario": "long-strong",
+    "policy": "forecast-w5",
+    "detector": "cusum",
+    "total_s": 49.57775405375287,
+    "moves": 3
+  },
+  {
+    "scenario": "long-strong",
+    "policy": "breakeven",
+    "detector": "cusum",
+    "total_s": 50.01150741940364,
+    "moves": 3
+  },
+  {
+    "scenario": "long-strong",
+    "policy": "hysteresis",
+    "detector": "cusum",
+    "total_s": 49.44505163887516,
+    "moves": 3
+  },
+  {
+    "scenario": "bursts-2",
+    "policy": "static-14",
+    "detector": "cusum",
+    "total_s": 49.02540945727378,
+    "moves": 0
+  },
+  {
+    "scenario": "bursts-2",
+    "policy": "greedy",
+    "detector": "cusum",
+    "total_s": 47.8851947770454,
+    "moves": 10
+  },
+  {
+    "scenario": "bursts-2",
+    "policy": "forecast-w5",
+    "detector": "cusum",
+    "total_s": 48.44365688180551,
+    "moves": 10
+  },
+  {
+    "scenario": "bursts-2",
+    "policy": "breakeven",
+    "detector": "cusum",
+    "total_s": 48.41500761033967,
+    "moves": 10
+  },
+  {
+    "scenario": "bursts-2",
+    "policy": "hysteresis",
+    "detector": "cusum",
+    "total_s": 45.43348089372739,
+    "moves": 2
+  },
+  {
+    "scenario": "memory",
+    "policy": "static-14",
+    "detector": "cusum",
+    "total_s": 42.868394639808685,
+    "moves": 2
+  },
+  {
+    "scenario": "memory",
+    "policy": "greedy",
+    "detector": "cusum",
+    "total_s": 41.154012344777584,
+    "moves": 5
+  },
+  {
+    "scenario": "memory",
+    "policy": "forecast-w5",
+    "detector": "cusum",
+    "total_s": 40.9777393671684,
+    "moves": 3
+  },
+  {
+    "scenario": "memory",
+    "policy": "breakeven",
+    "detector": "cusum",
+    "total_s": 40.96728783193976,
+    "moves": 3
+  },
+  {
+    "scenario": "memory",
+    "policy": "hysteresis",
+    "detector": "cusum",
+    "total_s": 41.75637592328712,
+    "moves": 4
+  },
+  {
+    "scenario": "network",
+    "policy": "static-14",
+    "detector": "cusum",
+    "total_s": 44.80913693923503,
+    "moves": 0
+  },
+  {
+    "scenario": "network",
+    "policy": "greedy",
+    "detector": "cusum",
+    "total_s": 43.247640173416585,
+    "moves": 7
+  },
+  {
+    "scenario": "network",
+    "policy": "forecast-w5",
+    "detector": "cusum",
+    "total_s": 43.013835419900715,
+    "moves": 5
+  },
+  {
+    "scenario": "network",
+    "policy": "breakeven",
+    "detector": "cusum",
+    "total_s": 43.24833261361346,
+    "moves": 5
+  },
+  {
+    "scenario": "network",
+    "policy": "hysteresis",
+    "detector": "cusum",
+    "total_s": 43.39301145076752,
+    "moves": 4
+  },
+  {
+    "scenario": "bursts-slowlink",
+    "policy": "static-14",
+    "detector": "cusum",
+    "total_s": 48.821645855903625,
+    "moves": 0
+  },
+  {
+    "scenario": "bursts-slowlink",
+    "policy": "greedy",
+    "detector": "cusum",
+    "total_s": 113.93738718703389,
+    "moves": 8
+  },
+  {
+    "scenario": "bursts-slowlink",
+    "policy": "forecast-w5",
+    "detector": "cusum",
+    "total_s": 48.96831333031878,
+    "moves": 0
+  },
+  {
+    "scenario": "bursts-slowlink",
+    "policy": "breakeven",
+    "detector": "cusum",
+    "total_s": 49.062205062713474,
+    "moves": 0
+  },
+  {
+    "scenario": "bursts-slowlink",
+    "policy": "hysteresis",
+    "detector": "cusum",
+    "total_s": 48.956498929299414,
+    "moves": 0
+  },
+  {
+    "scenario": "long-mid",
+    "policy": "static-14",
+    "detector": "cusum",
+    "total_s": 26.823234003502876,
+    "moves": 0
+  },
+  {
+    "scenario": "long-mid",
+    "policy": "greedy",
+    "detector": "cusum",
+    "total_s": 24.30911771999672,
+    "moves": 3
+  },
+  {
+    "scenario": "long-mid",
+    "policy": "forecast-w5",
+    "detector": "cusum",
+    "total_s": 24.224789733067155,
+    "moves": 1
+  },
+  {
+    "scenario": "long-mid",
+    "policy": "breakeven",
+    "detector": "cusum",
+    "total_s": 24.378071797546,
+    "moves": 3
+  },
+  {
+    "scenario": "long-mid",
+    "policy": "hysteresis",
+    "detector": "cusum",
+    "total_s": 24.280080048833042,
+    "moves": 1
+  }
+]

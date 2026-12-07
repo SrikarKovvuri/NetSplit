@@ -186,8 +186,12 @@ def live_figures(live_dirs, model, out):
     by_scen = defaultdict(list)
     for run in runs:
         by_scen[run["scenario"]].append(run)
+    def charged(r):
+        """Per-request seconds including between-request moves (mid-request moves are in latency)."""
+        return [row["latency_s"] + sum(m["seconds"] for m in row["moves"] if m["when"] != "mid") for row in r["rows"]]
+
     for scen, rs in sorted(by_scen.items()):
-        fig, (ax, axk) = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True, height_ratios=[2, 1])
+        fig, (ax, axc, axk) = plt.subplots(3, 1, figsize=(9, 7), sharex=True, height_ratios=[2, 1.3, 1])
         spec = rs[0]["scenario_spec"]
         for t, c in enumerate(spec["epochs"]):
             stressed = any(lvl != "none" for lvl in c["contend"]) or c["alpha_ms"] > 0
@@ -196,9 +200,16 @@ def live_figures(live_dirs, model, out):
             if c["cap"] != spec["epochs"][0]["cap"]:
                 axk.axvspan(t - 0.5, t + 0.5, color="#d9ead3", lw=0)
         static = next((r for r in rs if r["policy"] == "static-14"), None)
+        base = charged(static) if static else None
         for r in sorted(rs, key=lambda r: r["policy"]):
             color = COLORS.get(r["policy"])
             ax.plot([row["latency_s"] for row in r["rows"]], "-", color=color, label=r["policy"], lw=1.2)
+            if base:
+                diff, total = [], 0.0
+                for mine, ref in zip(charged(r), base):
+                    total += mine - ref
+                    diff.append(total)
+                axc.plot(diff, "-", color=color, lw=1.2)
             axk.step(range(len(r["rows"])), [row["k"] for row in r["rows"]], where="mid", color=color, lw=1.2)
             summary.append({"scenario": scen, "policy": r["policy"], "total_s": r["total_s"], "moves": r["moves"],
                             "vs_static_pct": (100 * (r["total_s"] / static["total_s"] - 1) if static else None)})
@@ -211,6 +222,8 @@ def live_figures(live_dirs, model, out):
         ax.set_ylabel("request latency (s)")
         ax.set_title(f"Live: {scen} (red = slowed GPU or added delay; green = changed memory cap)")
         ax.legend(fontsize=7, ncol=3)
+        axc.axhline(0, color="k", lw=0.5)
+        axc.set_ylabel("cumulative s vs\nstatic-14 (incl. moves)", fontsize=8)
         axk.set_ylabel("split k")
         axk.set_xlabel("request")
         axk.set_ylim(-1, LAYERS + 1)

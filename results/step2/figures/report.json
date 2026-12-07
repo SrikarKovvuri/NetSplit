@@ -1,0 +1,442 @@
+{
+  "cost_model_accuracy": {
+    "affine_step_mape": 2.0735650805447006,
+    "affine_request_mape": 1.974006384613848,
+    "ratio_gpu_time_mape": 0.4955670483500698
+  },
+  "cost_model_accuracy_v1": {
+    "affine_step_mape": 8.20473773890024,
+    "affine_request_mape": 7.805509373168637,
+    "ratio_gpu_time_mape": 0.4955670483500698
+  },
+  "live_summary": [
+    {
+      "scenario": "bursts-2",
+      "policy": "breakeven",
+      "total_s": 48.41500761033967,
+      "moves": 10,
+      "vs_static_pct": -1.245072409779835
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "forecast-w5",
+      "total_s": 48.44365688180551,
+      "moves": 10,
+      "vs_static_pct": -1.18663481225032
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "greedy",
+      "total_s": 47.8851947770454,
+      "moves": 10,
+      "vs_static_pct": -2.325762686841182
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "hysteresis",
+      "total_s": 45.43348089372739,
+      "moves": 2,
+      "vs_static_pct": -7.326667137123655
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "static-14",
+      "total_s": 49.02540945727378,
+      "moves": 0,
+      "vs_static_pct": 0.0
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "breakeven",
+      "total_s": 49.062205062713474,
+      "moves": 0,
+      "vs_static_pct": 0.4927306373895268
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "forecast-w5",
+      "total_s": 48.96831333031878,
+      "moves": 0,
+      "vs_static_pct": 0.3004148505112658
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "greedy",
+      "total_s": 113.93738718703389,
+      "moves": 8,
+      "vs_static_pct": 133.3747361228223
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "hysteresis",
+      "total_s": 48.956498929299414,
+      "moves": 0,
+      "vs_static_pct": 0.27621574617497924
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "static-14",
+      "total_s": 48.821645855903625,
+      "moves": 0,
+      "vs_static_pct": 0.0
+    },
+    {
+      "scenario": "long-mid",
+      "policy": "breakeven",
+      "total_s": 24.378071797546,
+      "moves": 3,
+      "vs_static_pct": -9.115836687095824
+    },
+    {
+      "scenario": "long-mid",
+      "policy": "forecast-w5",
+      "total_s": 24.224789733067155,
+      "moves": 1,
+      "vs_static_pct": -9.687289273531995
+    },
+    {
+      "scenario": "long-mid",
+      "policy": "greedy",
+      "total_s": 24.30911771999672,
+      "moves": 3,
+      "vs_static_pct": -9.372905158184263
+    },
+    {
+      "scenario": "long-mid",
+      "policy": "hysteresis",
+      "total_s": 24.280080048833042,
+      "moves": 1,
+      "vs_static_pct": -9.48116082623639
+    },
+    {
+      "scenario": "long-mid",
+      "policy": "static-14",
+      "total_s": 26.823234003502876,
+      "moves": 0,
+      "vs_static_pct": 0.0
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "breakeven",
+      "total_s": 50.01150741940364,
+      "moves": 3,
+      "vs_static_pct": -7.9166156164718
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "forecast-w5",
+      "total_s": 49.57775405375287,
+      "moves": 3,
+      "vs_static_pct": -8.71526136737697
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "greedy",
+      "total_s": 49.27929236134514,
+      "moves": 3,
+      "vs_static_pct": -9.264802146367291
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "hysteresis",
+      "total_s": 49.44505163887516,
+      "moves": 3,
+      "vs_static_pct": -8.959598883047725
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "static-14",
+      "total_s": 54.31110916938633,
+      "moves": 0,
+      "vs_static_pct": 0.0
+    },
+    {
+      "scenario": "memory",
+      "policy": "breakeven",
+      "total_s": 40.96728783193976,
+      "moves": 3,
+      "vs_static_pct": -4.4347515782723335
+    },
+    {
+      "scenario": "memory",
+      "policy": "forecast-w5",
+      "total_s": 40.9777393671684,
+      "moves": 3,
+      "vs_static_pct": -4.410371063638053
+    },
+    {
+      "scenario": "memory",
+      "policy": "greedy",
+      "total_s": 41.154012344777584,
+      "moves": 5,
+      "vs_static_pct": -3.999175405180866
+    },
+    {
+      "scenario": "memory",
+      "policy": "hysteresis",
+      "total_s": 41.75637592328712,
+      "moves": 4,
+      "vs_static_pct": -2.5940292979595547
+    },
+    {
+      "scenario": "memory",
+      "policy": "static-14",
+      "total_s": 42.868394639808685,
+      "moves": 2,
+      "vs_static_pct": 0.0
+    },
+    {
+      "scenario": "network",
+      "policy": "breakeven",
+      "total_s": 43.24833261361346,
+      "moves": 5,
+      "vs_static_pct": -3.483227824133628
+    },
+    {
+      "scenario": "network",
+      "policy": "forecast-w5",
+      "total_s": 43.013835419900715,
+      "moves": 5,
+      "vs_static_pct": -4.0065523283095095
+    },
+    {
+      "scenario": "network",
+      "policy": "greedy",
+      "total_s": 43.247640173416585,
+      "moves": 7,
+      "vs_static_pct": -3.4847731344077593
+    },
+    {
+      "scenario": "network",
+      "policy": "hysteresis",
+      "total_s": 43.39301145076752,
+      "moves": 4,
+      "vs_static_pct": -3.160349842015253
+    },
+    {
+      "scenario": "network",
+      "policy": "static-14",
+      "total_s": 44.80913693923503,
+      "moves": 0,
+      "vs_static_pct": 0.0
+    }
+  ],
+  "sim_vs_live": [
+    {
+      "scenario": "bursts-2",
+      "policy": "breakeven",
+      "live_s": 48.41500761033967,
+      "simulated_s": 48.36823144395582,
+      "live_moves": 10,
+      "simulated_moves": 10
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "forecast-w5",
+      "live_s": 48.44365688180551,
+      "simulated_s": 48.33824384071757,
+      "live_moves": 10,
+      "simulated_moves": 10
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "greedy",
+      "live_s": 47.8851947770454,
+      "simulated_s": 48.33824384071757,
+      "live_moves": 10,
+      "simulated_moves": 10
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "hysteresis",
+      "live_s": 45.43348089372739,
+      "simulated_s": 46.11463270335031,
+      "live_moves": 2,
+      "simulated_moves": 2
+    },
+    {
+      "scenario": "bursts-2",
+      "policy": "static-14",
+      "live_s": 49.02540945727378,
+      "simulated_s": 47.49915079524122,
+      "live_moves": 0,
+      "simulated_moves": 0
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "breakeven",
+      "live_s": 49.062205062713474,
+      "simulated_s": 47.49915079524122,
+      "live_moves": 0,
+      "simulated_moves": 0
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "forecast-w5",
+      "live_s": 48.96831333031878,
+      "simulated_s": 47.49915079524122,
+      "live_moves": 0,
+      "simulated_moves": 0
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "greedy",
+      "live_s": 113.93738718703389,
+      "simulated_s": 114.43845146061891,
+      "live_moves": 8,
+      "simulated_moves": 8
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "hysteresis",
+      "live_s": 48.956498929299414,
+      "simulated_s": 47.49915079524122,
+      "live_moves": 0,
+      "simulated_moves": 0
+    },
+    {
+      "scenario": "bursts-slowlink",
+      "policy": "static-14",
+      "live_s": 48.821645855903625,
+      "simulated_s": 47.49915079524122,
+      "live_moves": 0,
+      "simulated_moves": 0
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "breakeven",
+      "live_s": 50.01150741940364,
+      "simulated_s": 50.12654810798261,
+      "live_moves": 3,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "forecast-w5",
+      "live_s": 49.57775405375287,
+      "simulated_s": 50.11772822467724,
+      "live_moves": 3,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "greedy",
+      "live_s": 49.27929236134514,
+      "simulated_s": 50.11772822467724,
+      "live_moves": 3,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "hysteresis",
+      "live_s": 49.44505163887516,
+      "simulated_s": 50.14424473993152,
+      "live_moves": 3,
+      "simulated_moves": 4
+    },
+    {
+      "scenario": "long-strong",
+      "policy": "static-14",
+      "live_s": 54.31110916938633,
+      "simulated_s": 52.42897118940687,
+      "live_moves": 0,
+      "simulated_moves": 0
+    },
+    {
+      "scenario": "memory",
+      "policy": "breakeven",
+      "live_s": 40.96728783193976,
+      "simulated_s": 41.25548983441167,
+      "live_moves": 3,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "memory",
+      "policy": "forecast-w5",
+      "live_s": 40.9777393671684,
+      "simulated_s": 41.246669951106306,
+      "live_moves": 3,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "memory",
+      "policy": "greedy",
+      "live_s": 41.154012344777584,
+      "simulated_s": 41.246669951106306,
+      "live_moves": 5,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "memory",
+      "policy": "hysteresis",
+      "live_s": 41.75637592328712,
+      "simulated_s": 41.79814687052218,
+      "live_moves": 4,
+      "simulated_moves": 4
+    },
+    {
+      "scenario": "memory",
+      "policy": "static-14",
+      "live_s": 42.868394639808685,
+      "simulated_s": 42.569844381738406,
+      "live_moves": 2,
+      "simulated_moves": 2
+    },
+    {
+      "scenario": "network",
+      "policy": "breakeven",
+      "live_s": 43.24833261361346,
+      "simulated_s": 43.33063078066305,
+      "live_moves": 5,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "network",
+      "policy": "forecast-w5",
+      "live_s": 43.013835419900715,
+      "simulated_s": 43.328866804001976,
+      "live_moves": 5,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "network",
+      "policy": "greedy",
+      "live_s": 43.247640173416585,
+      "simulated_s": 43.328866804001976,
+      "live_moves": 7,
+      "simulated_moves": 3
+    },
+    {
+      "scenario": "network",
+      "policy": "hysteresis",
+      "live_s": 43.39301145076752,
+      "simulated_s": 43.48743298042831,
+      "live_moves": 4,
+      "simulated_moves": 5
+    },
+    {
+      "scenario": "network",
+      "policy": "static-14",
+      "live_s": 44.80913693923503,
+      "simulated_s": 45.356596523363685,
+      "live_moves": 0,
+      "simulated_moves": 0
+    }
+  ],
+  "figures": [
+    "stage_fit.png",
+    "latency_vs_split.png",
+    "migration_cost.png",
+    "regret_vs_migration_cost.png",
+    "regret_by_scenario_x1.png",
+    "regret_by_scenario_x100.png",
+    "detectors.png",
+    "live_bursts-2.png",
+    "live_bursts-slowlink.png",
+    "live_long-mid.png",
+    "live_long-strong.png",
+    "live_memory.png",
+    "live_network.png",
+    "sim_vs_live.png"
+  ]
+}
