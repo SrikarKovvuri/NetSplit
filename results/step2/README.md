@@ -11,12 +11,12 @@ when conditions change, should the system move layers, and when?
   in about a tenth of a request. Live, adaptive rules finished 30-request runs
   3-10% faster than a fixed 14/14 split.
 - **Plain greedy is dangerous.** When moves are expensive (slow link), greedy
-  was 133% slower live; break-even, forecast and hysteresis correctly stayed put.
+  was 21-133% slower live; break-even, forecast and hysteresis correctly stayed put.
 - **Best rules overall:** forecast (5 requests) and the lambda rule, then
   break-even. They stay within about 1% of the offline oracle at the measured
   move cost and stop moving when moves get expensive.
 - **Detection:** CUSUM finds 97% of slowdowns within about 1.5 requests. The
-  draft "3 in a row above 1.2x" rule misses about 90% of real (5-50%) slowdowns.
+  draft "3 in a row above 1.2x" rule misses about 90% of simulated 5-50% slowdowns.
 - **A shared GPU costs a fixed penalty just for being used** (time-slicing),
   so the best response is to stop using it entirely when memory allows.
 - **Outputs never changed:** all live runs (every policy, every move, including
@@ -91,9 +91,50 @@ Measurement noise is tiny (0.3% of stage time), so even unfiltered estimates
 work. The draft 20% thresholds are the problem, not the noise. CUSUM's false
 alarms rarely cause moves because the decision rules need savings to add up.
 
-## Live runs (30 requests per run, same GPUs)
+## Live runs (30 requests per run, same two GPUs)
 
-LIVE_PLACEHOLDER
+Two live jobs on ins094: [first model](live-v1/) (job 14285356) and
+[final model](live-v2/) (job 14285393), 23 and 22 minutes. Each cell is total
+time versus never adapting (static-14), including move time; moves in brackets.
+First model / final model. Static-14 repeated within 0.2-1.5% between jobs.
+
+| Scenario | static-14 | greedy | forecast-w5 | breakeven | hysteresis |
+| --- | --- | --- | --- | --- | --- |
+| long slowdown (GPU 0 strong for 15 requests) | 54.4 s | -9.3% (3) / -9.6% (3) | -8.7% (3) / -10.1% (1) | -7.9% (3) / -10.0% (1) | -9.0% (3) / -9.5% (1) |
+| long slowdown, decisions every 16 tokens (moves carry KV) | 26.8 s | -9.4% (3) / -9.7% (3) | -9.7% (1) / -10.5% (1) | -9.1% (3) / -10.4% (1) | -9.5% (1) / -10.4% (1) |
+| bursts (2 slow, 4 healthy, repeating) | 48.7 s | -2.3% (10) / -7.3% (2) | -1.2% (10) / -7.9% (1) | -1.2% (10) / -7.7% (1) | -7.3% (2) / -7.7% (1) |
+| bursts + slow migration link (2 Gbit/s, about 4.5-9 s per move) | 48.5 s | +133% (8) / +21% (2) | +0.3% (0) / +0.4% (0) | +0.5% (0) / +0.3% (0) | +0.3% (0) / +0.2% (0) |
+| memory cap shrinks to 8 layers on GPU 0, later GPU 1 slows | 42.7 s | -4.0% (5) / -4.0% (5) | -4.4% (3) / -4.9% (2) | -4.4% (3) / -4.1% (4) | -2.6% (4) / -2.7% (3) |
+| 4 ms network delay, memory cap lifted midway | 44.1 s | -3.5% (7) / -4.5% (4) | -4.0% (5) / -4.4% (3) | -3.5% (5) / -4.3% (3) | -3.2% (4) / -4.6% (3) |
+
+- **Adapting pays:** about 3-10% faster whenever a GPU slows or the network
+  gets slower, with 1-4 moves for the savings-based rules.
+- **The first model caused flapping.** Its healthy-GPU fit was skewed by the
+  contended runs, so GPU 1 looked 8-16% slow when healthy. Rules kept moving
+  toward k=20 (more on GPU 0), right where the bursts hit, then back. The
+  final model fixed this: bursts went from 1-2% to 7-8% faster with one move
+  (`figures/live_live-v1_bursts-2.png` vs `figures/live_live-v2_bursts-2.png`).
+- **Expensive moves:** greedy lost 21-133% on the slow link; the savings-based
+  rules never moved, which was right (a burst saves about 1.2 s, a move costs 4.5-9 s).
+- **Same answers:** all 300 live runs produced the same tokens.
+- **Simulator vs live** (`figures/sim_vs_live.png`): excluding greedy, the
+  simulator predicts live totals within about 2% (worst 3.7%) and the exact
+  number of moves in 33 of 40 runs. Greedy's moves hinge on 0.1% predicted
+  differences between splits, so noise decides them and no model can predict them.
+
+## Caveats
+
+- One node: the "network" is PCIe plus an emulated delay, not a real link.
+  Migration at 25 GB/s is why moves are cheap; the slow-link scenario and the
+  simulator's cost scaling cover slower links.
+- Contention is time-slicing against one synthetic process; other co-tenants
+  (memory-bandwidth heavy, MPS) could behave differently.
+- One model, batch 4, 64-token outputs. The memory cap is pretend, not real
+  memory pressure.
+- Mild contention on GPU 0 barely changes stage times, so a stage-time
+  detector cannot see it (it costs about 2 ms per step).
+- The live controller decides once per request (or every 16 tokens); a
+  slowdown shorter than that cannot be reacted to.
 
 ## What was built
 
@@ -142,5 +183,5 @@ sbatch scripts/step2.sbatch live --profile $BASE/results/profile-<job>
 # Locally, from the pulled results
 python -m netsplit.step2 simulate --profile results/step2/profile --output results/step2/sim
 python -m netsplit.step2 report --output results/step2/figures --profile results/step2/profile \
-    --sim results/step2/sim --live results/step2/live
+    --sim results/step2/sim --live results/step2/live-v1 results/step2/live-v2
 ```

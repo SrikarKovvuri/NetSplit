@@ -17,18 +17,25 @@
    Moving off a strongly slowed GPU pays for itself within one request.
 6. **Cost model** (`figures/stage_fit.png`). Per-GPU a + b x layers per slowdown
    level, plus a per-level touch overhead and a measured delay curve.
-   Leave-one-split-out error: 8.2% (first model) to 1.9% (final).
+   Leave-one-split-out error: 8.2% (first model) to 2.1% (final).
 7. **Decision rules.** Table from the README: greedy, PETALS 20% gate, myopic,
    forecast, break-even, hysteresis, lambda rule, randomized, offline oracle.
 8. **Simulation: which rule wins** (`figures/regret_vs_migration_cost.png`).
    At the measured move cost, forecast / lambda / break-even are within about
    0.7% of the oracle; never moving loses 4.4% (5.8% in long slowdowns).
-   As moves get 30-1000x more expensive, greedy blows up (up to 770% extra);
+   As moves get 30-1000x more expensive, greedy blows up (up to 775% extra);
    the cautious rules learn to stop moving.
 9. **Detectors** (`figures/detectors.png`). CUSUM finds 97% of changes in
    about 1.5 requests with the lowest regret; the draft "3 in a row above 1.2x"
    rule misses about 90% of changes and has about 8x the regret.
-10. **Live runs** (`figures/live_*.png`, `figures/sim_vs_live.png`). LIVE_PLACEHOLDER
+10. **Live runs** (`figures/live_live-v2_*.png`, `figures/sim_vs_live.png`).
+    Adaptive rules 3-10% faster than never adapting, usually with one move
+    (long slowdown -10%, mid-request with KV -10.5%, bursts -8%, delay -4.5%).
+    Slow migration link: greedy +21% to +133%, savings-based rules correctly stay put.
+    Simulator predicts live totals within about 2%. All 300 runs: identical tokens.
+    Story slide: the first cost model was slightly biased and made rules flap
+    (bursts: 10 moves, -1%); fixing the model gave 1 move and -8%
+    (`figures/live_live-v1_bursts-2.png` vs `figures/live_live-v2_bursts-2.png`).
 11. **Takeaways.** Moving is cheap on one node, so react fast; avoid touching a
     shared GPU at all when memory allows; use a savings-based rule (break-even
     or forecast), never plain greedy; detect with CUSUM, not fixed 20% thresholds.

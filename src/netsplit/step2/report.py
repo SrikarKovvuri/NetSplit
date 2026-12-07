@@ -185,12 +185,14 @@ def live_figures(live_dirs, model, out):
     figs, summary, validation = [], [], []
     by_scen = defaultdict(list)
     for run in runs:
-        by_scen[run["scenario"]].append(run)
+        by_scen[(run["_dir"], run["scenario"])].append(run)
+
     def charged(r):
         """Per-request seconds including between-request moves (mid-request moves are in latency)."""
         return [row["latency_s"] + sum(m["seconds"] for m in row["moves"] if m["when"] != "mid") for row in r["rows"]]
 
-    for scen, rs in sorted(by_scen.items()):
+    for (run_dir, scen), rs in sorted(by_scen.items()):
+        version = Path(run_dir).name
         fig, (ax, axc, axk) = plt.subplots(3, 1, figsize=(9, 7), sharex=True, height_ratios=[2, 1.3, 1])
         spec = rs[0]["scenario_spec"]
         for t, c in enumerate(spec["epochs"]):
@@ -211,33 +213,43 @@ def live_figures(live_dirs, model, out):
                     diff.append(total)
                 axc.plot(diff, "-", color=color, lw=1.2)
             axk.step(range(len(r["rows"])), [row["k"] for row in r["rows"]], where="mid", color=color, lw=1.2)
-            summary.append({"scenario": scen, "policy": r["policy"], "total_s": r["total_s"], "moves": r["moves"],
+            summary.append({"version": version, "scenario": scen, "policy": r["policy"], "total_s": r["total_s"],
+                            "moves": r["moves"],
                             "vs_static_pct": (100 * (r["total_s"] / static["total_s"] - 1) if static else None)})
             if spec.get("interval") is None and model is not None:
                 pred, _, _ = simulate.replay(model, spec, r["policy"], scale=r.get("scale", 1.0),
                                              controller_model=controllers.get(r["_dir"]))
-                validation.append({"scenario": scen, "policy": r["policy"], "live_s": r["total_s"],
-                                   "simulated_s": pred["expected_s"], "live_moves": r["moves"],
-                                   "simulated_moves": pred["moves"]})
+                validation.append({"version": version, "scenario": scen, "policy": r["policy"],
+                                   "live_s": r["total_s"], "simulated_s": pred["expected_s"],
+                                   "live_moves": r["moves"], "simulated_moves": pred["moves"]})
         ax.set_ylabel("request latency (s)")
-        ax.set_title(f"Live: {scen} (red = slowed GPU or added delay; green = changed memory cap)")
+        ax.set_title(f"Live ({version}): {scen}\nred = slowed GPU or added delay; green = changed memory cap",
+                     fontsize=10)
         ax.legend(fontsize=7, ncol=3)
         axc.axhline(0, color="k", lw=0.5)
         axc.set_ylabel("cumulative s vs\nstatic-14 (incl. moves)", fontsize=8)
         axk.set_ylabel("split k")
         axk.set_xlabel("request")
         axk.set_ylim(-1, LAYERS + 1)
-        figs.append(save(fig, out, f"live_{scen}.png"))
+        figs.append(save(fig, out, f"live_{scen}.png" if len(live_dirs) == 1 else f"live_{version}_{scen}.png"))
     if validation:
-        fig, ax = plt.subplots(figsize=(5, 5))
+        fig, ax = plt.subplots(figsize=(5.5, 5))
+        markers = dict(zip(sorted({v["version"] for v in validation}), "osD^"))
+        for version, marker in markers.items():
+            vs = [v for v in validation if v["version"] == version]
+            ax.scatter([v["simulated_s"] for v in vs], [v["live_s"] for v in vs], marker=marker,
+                       c=[COLORS.get(v["policy"], "k") for v in vs])
+            ax.scatter([], [], marker=marker, c="k", label=version)
         xs = [v["simulated_s"] for v in validation]
         ys = [v["live_s"] for v in validation]
-        ax.scatter(xs, ys, c=[COLORS.get(v["policy"], "k") for v in validation])
         lo, hi = min(xs + ys), max(xs + ys)
         ax.plot([lo, hi], [lo, hi], "k--", lw=1)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
         ax.set_xlabel("simulator prediction (s)")
         ax.set_ylabel("live measurement (s)")
-        ax.set_title("Simulator vs live totals")
+        ax.set_title("Simulator vs live totals (color = policy)")
+        ax.legend(fontsize=8)
         figs.append(save(fig, out, "sim_vs_live.png"))
     return figs, summary, validation
 

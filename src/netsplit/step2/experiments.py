@@ -10,7 +10,7 @@ from .profile import load
 def write_csv(path, rows):
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, keys)
+        writer = csv.DictWriter(handle, keys, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
