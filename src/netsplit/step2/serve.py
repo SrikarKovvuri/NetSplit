@@ -54,8 +54,8 @@ def run_request(split, ids, mask, out_tokens, interval=None, hook=None):
             if target is not None and target != split.k:
                 nbytes, k_from = split.move_bytes(target, cache), split.k
                 seconds = split.move_to(target, cache)
-                moves.append({"step": step, "from": k_from, "to": target, "seconds": seconds,
-                              "bytes": nbytes, "with_kv": True})
+                moves.append({"step": step, "from": k_from, "to": target, "layers": abs(target - k_from),
+                              "seconds": seconds, "bytes": nbytes, "with_kv": True})
     latency = time.perf_counter() - started
     rows = [{"k": k, "step_ms": ms, **ev.resolve()} for k, ms, ev in raw]
     segments, start = [], 0

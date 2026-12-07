@@ -139,7 +139,8 @@ def fit(profile, exclude_k=None):
 
 
 def noise(records):
-    """Median coefficient of variation across repeated requests at the same split."""
+    """Pooled (root-mean-square) coefficient of variation across repeated requests at
+    the same split; a median of 3-sample deviations would understate the noise."""
     groups = {}
     for r in records:
         groups.setdefault(r["k"], []).append(r)
@@ -150,8 +151,11 @@ def noise(records):
     request = [cv([r["latency_s"] for r in g]) for g in groups.values() if len(g) > 1]
     stage = [cv([r["decode"][f"gpu{i}_stage_ms"] for r in g]) for g in groups.values() if len(g) > 1
              for i in (0, 1) if all(r["decode"][f"gpu{i}_stage_ms"] for r in g)]
-    return {"request_cv": statistics.median(request) if request else 0.01,
-            "stage_cv": statistics.median(stage) if stage else 0.01}
+    def pooled(cvs):
+        return math.sqrt(statistics.fmean(c * c for c in cvs))
+
+    return {"request_cv": pooled(request) if request else 0.01,
+            "stage_cv": pooled(stage) if stage else 0.01}
 
 
 def ratio_model_ms(profile_records, k_ref, k, phase="decode"):

@@ -1,6 +1,7 @@
 """Measure step times, link crossings and migration costs on two real GPUs."""
 import copy
 import gc
+import itertools
 import json
 from pathlib import Path
 import time
@@ -97,7 +98,7 @@ def profile(model, workload, out, reps=3, out_tokens=64, log=print):
                                   "seconds": split.move_to(b), "with_kv": False})
             log(f"move {d} layers: {moves[-1]['seconds']*1000:.1f} ms")
         split.move_to(14)
-        targets = iter([8, 14, 20, 14] * 4)
+        targets = itertools.cycle([8, 14, 20, 14])
         for _ in range(reps):
             rec = run_request(split, ids, mask, out_tokens, interval=12, hook=lambda seg: next(targets))
             moves += rec["moves"]
@@ -118,7 +119,10 @@ def profile(model, workload, out, reps=3, out_tokens=64, log=print):
 
 
 def load(path):
+    """Cost model for a profile directory, refit from the raw profile with the current code."""
     path = Path(path)
+    if path.is_dir() and (path / "profile.json").exists():
+        return costmodel.fit(json.loads((path / "profile.json").read_text(encoding="utf-8")))
     if path.is_dir():
         path = path / "costmodel.json"
     return costmodel.CostModel.from_json(json.loads(path.read_text(encoding="utf-8")))

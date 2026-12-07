@@ -71,8 +71,10 @@ def main(argv=None):
     elif args.command == "live":
         from .live import live
         from .profile import load
+        from ..benchmark import write_json
         fit = load(args.profile)
         model, workload = gpu_setup(args)
+        write_json(args.output / "costmodel.json", fit.to_json())
         live(fit, model, workload, args.output, args.scenarios, args.policies, args.detector,
              args.requests, args.output_tokens, log_to(args.output / "progress.log"))
     elif args.command == "simulate":

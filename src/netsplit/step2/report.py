@@ -86,7 +86,8 @@ def profile_figures(profile_dir, out):
     if moves:
         fig, ax = plt.subplots(figsize=(6, 4))
         for with_kv, marker in ((False, "o"), (True, "s")):
-            pts = [(m["layers"], m["seconds"] * 1000) for m in moves if bool(m.get("with_kv")) == with_kv]
+            pts = [(m.get("layers", abs(m["from"] - m["to"])), m["seconds"] * 1000) for m in moves
+                   if bool(m.get("with_kv")) == with_kv]
             if pts:
                 ax.scatter(*zip(*pts), marker=marker, label="weights + KV" if with_kv else "weights only")
         xs = range(0, LAYERS + 1)
