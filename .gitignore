@@ -39,6 +39,8 @@ results/h100/*
 !results/h100/slowdown-recovery.png
 
 !results/step2/
+# Raw migration logs are committed gzipped (*.jsonl.gz) only.
+results/step2/migration/**/*.jsonl
 
 !results/a6000-node/
 results/a6000-node/*

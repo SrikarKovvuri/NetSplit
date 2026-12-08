@@ -1,0 +1,217 @@
+{
+  "slowdown_kind": "matmul",
+  "model": "/insomnia001/depts/edu/users/skn2134/models/Qwen2.5-1.5B-Instruct",
+  "dtype": "bfloat16",
+  "batch": 1,
+  "prompt_tokens": 128,
+  "n_layers": 28,
+  "initial_split": 16,
+  "min_split": 12,
+  "max_split": 16,
+  "layer_bytes": 93595904,
+  "gpu_names": [
+    "NVIDIA RTX A6000",
+    "NVIDIA RTX A6000"
+  ],
+  "healthy": {
+    "a_ms": 0.6697919964790344,
+    "b_ms": 0.6609519918759664,
+    "overhead_ms": 1.3328980524092913,
+    "step_ms": 19.956983625888824
+  },
+  "sleep_cycles_per_ms": 1798493.919824544,
+  "slowdown": {
+    "2.0": {
+      "extra_ms": 4224,
+      "achieved_a_ratio": 2.0328699783621342,
+      "step_ms": 26.28531865775585,
+      "history": [
+        {
+          "extra_ms": 512,
+          "achieved_a_ratio": 1.0137595113393008,
+          "step_ms": 20.097385859116912
+        },
+        {
+          "extra_ms": 1024,
+          "achieved_a_ratio": 1.086713513855042,
+          "step_ms": 21.493467269465327
+        },
+        {
+          "extra_ms": 2048,
+          "achieved_a_ratio": 1.0354020491677454,
+          "step_ms": 20.18168196082115
+        },
+        {
+          "extra_ms": 4096,
+          "achieved_a_ratio": 1.952512114846655,
+          "step_ms": 25.42841504327953
+        },
+        {
+          "extra_ms": 8192,
+          "achieved_a_ratio": 13.26157363303906,
+          "step_ms": 146.62796538323164
+        },
+        {
+          "extra_ms": 6144,
+          "achieved_a_ratio": 7.79843280092229,
+          "step_ms": 88.0823670886457
+        },
+        {
+          "extra_ms": 5120,
+          "achieved_a_ratio": 3.7180737805396253,
+          "step_ms": 44.35328091494739
+        },
+        {
+          "extra_ms": 4608,
+          "achieved_a_ratio": 2.427970200881088,
+          "step_ms": 30.509251868352294
+        },
+        {
+          "extra_ms": 4352,
+          "achieved_a_ratio": 2.081882080527745,
+          "step_ms": 26.814698474481702
+        },
+        {
+          "extra_ms": 4224,
+          "achieved_a_ratio": 2.0328699783621342,
+          "step_ms": 26.28531865775585
+        }
+      ],
+      "method": "bisection",
+      "kind": "matmul",
+      "level_meaning": "matrix size"
+    }
+  },
+  "native_moves": [
+    {
+      "from": 16,
+      "to": 12,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "A->B",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.015765857882797718,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.015767871867865324,
+      "link": "native"
+    },
+    {
+      "from": 12,
+      "to": 16,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "B->A",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.01558637572452426,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.015587507747113705,
+      "link": "native"
+    },
+    {
+      "from": 16,
+      "to": 12,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "A->B",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.016001597978174686,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.016002409160137177,
+      "link": "native"
+    },
+    {
+      "from": 12,
+      "to": 16,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "B->A",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.015484922099858522,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.015485682990401983,
+      "link": "native"
+    },
+    {
+      "from": 16,
+      "to": 12,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "A->B",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.01578722894191742,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.01578802103176713,
+      "link": "native"
+    },
+    {
+      "from": 12,
+      "to": 16,
+      "layers": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "direction": "B->A",
+      "weight_bytes": 374383616,
+      "kv_bytes": 524288,
+      "measured_copy_s": 0.015524797607213259,
+      "emulated_link_s": 0.0,
+      "pause_s": 0.015525609720498323,
+      "link": "native"
+    }
+  ],
+  "native_move_gbps": 191.33319592099087,
+  "link_probes": {
+    "native": {
+      "bytes": 16777216,
+      "seconds": 0.0008248030208051205,
+      "measured_native_s": 0.0008239313028752804,
+      "gbps": 162.72700828494195
+    },
+    "10 Gbps": {
+      "bytes": 16777216,
+      "seconds": 0.013484317809343338,
+      "measured_native_s": 0.000697579700499773,
+      "gbps": 9.953616482325861
+    },
+    "1 Gbps": {
+      "bytes": 16777216,
+      "seconds": 0.13427710300311446,
+      "measured_native_s": 0.0007014470174908638,
+      "gbps": 0.9995578173658313
+    },
+    "0.1 Gbps": {
+      "bytes": 16777216,
+      "seconds": 1.342253380920738,
+      "measured_native_s": 0.0007085511460900307,
+      "gbps": 0.0999943303610317
+    }
+  },
+  "kv_bytes_per_token_per_layer": 1024
+}

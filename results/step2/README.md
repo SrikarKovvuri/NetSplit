@@ -4,6 +4,36 @@ Qwen2.5-1.5B-Instruct (FP32, 28 layers) runs split across two A6000 GPUs on one
 Insomnia node. Layers 0..k-1 sit on GPU 0, layers k..27 on GPU 1. Step 2 asks:
 when conditions change, should the system move layers, and when?
 
+## Two complementary studies
+
+Step 2 has two parts that answer the question at different time scales. This
+page is the **between-request** study; [migration/](migration/README.md) is the
+**mid-request** study.
+
+| | Between requests (this page) | Mid-request ([migration/](migration/README.md)) |
+| --- | --- | --- |
+| Question | Which split, and when to switch, as conditions change across requests | Should a long answer move layers while it is generating, given link speed and tokens left |
+| Model | Qwen2.5-1.5B, FP32 | Qwen2.5-1.5B and 0.5B, bf16 |
+| Workload | Batch 4, 64-token answers, 30-request runs | Batch 1, 512 or 2048-token answers |
+| Slowdown | A second process time-slicing the GPU (mild, strong) | Calibrated delay on GPU A (1.5x, 2x, 3x), checked against Step 1's matmul injector |
+| Network | 2-6 ms delay per crossing; moves over PCIe, plus one 2 Gbit/s case | Moves over native (191-255 Gbit/s), 10, 1 and 0.1 Gbit/s links |
+| Also covers | Memory caps, 9 decision rules vs an offline oracle, 6 detectors | Break-even map (link speed x tokens left), live link re-measurement, launch floor |
+| Code | `netsplit.step2` | `netsplit.migration` |
+
+**Where they agree**
+
+- **Cheap moves pay off.** Between requests, adaptive rules finished 3-10% faster than static-14. Within one request at 2-3x slowdown, moving was 15-23% faster than a fixed split.
+- **Greedy moving is dangerous on slow links, and savings-based rules fix it.** Greedy lost 21-133% at 2 Gbit/s; naive lost 39-207% at 0.1 Gbit/s. In both studies the cost-aware rules stayed within 1% of never moving.
+- **The move cost was measured independently and matches.** 7.6 ms per FP32 layer is about 25 GB/s. The bf16 native move path is 191 Gbit/s, about 24 GB/s.
+- **Small slowdowns are hard to act on.** Mild time-slicing on GPU 0 barely changes stage times. A 1.5x per-layer delay at batch 1 is mostly hidden by the CPU kernel-launch floor (gains within ±3%).
+- **Outputs never changed.** Every live run in both studies, including moves with KV cache mid-request, produced identical tokens.
+
+**What each adds**
+
+- **Between requests:** which rule to use. Forecast, lambda and break-even are within 0.7% of the oracle, and greedy blows up as moves get expensive. Also how to detect a change: CUSUM finds 97% in about 1.5 requests. Also that a shared GPU costs a fixed "touch" penalty, and how memory caps force moves.
+- **Mid-request:** where the move/no-move boundary lies as tokens left x saved time per token versus copy time, measured down to 0.1 Gbit/s on two model sizes. The rule moves on the slowest link when enough tokens remain (0.5B, 3x, 2048 tokens: -7.3%). Re-measuring the link while generating wins when the link recovers (-11.2%) and avoids a 30 s copy when it drops. Its rule is the forecast rule with the horizon known exactly: the tokens left in the answer.
+- **Shared limit:** neither controller sees the future. A slowdown that ends or moves to the other GPU right after a move costs extra: up to +5.3% mid-request at 1 Gbit/s.
+
 ## Short answer
 
 - **Yes, move, and move fast.** On one node, moving a layer takes 7.6 ms
