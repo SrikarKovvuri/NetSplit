@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from netsplit.controller import CostAware, Fixed, Naive, Profiler, State, break_even_tokens, copy_s, step_ms
-from netsplit.simulate import break_even_map, simulate
+from netsplit.migration.controller import CostAware, Fixed, Naive, Profiler, State, break_even_tokens, copy_s, step_ms
+from netsplit.migration.simulate import break_even_map, simulate
 
 
 def state(**kw):
@@ -72,8 +72,8 @@ torch = pytest.importorskip("torch")
 
 def test_moving_layers_mid_generation_keeps_outputs(tmp_path):
     from netsplit.correctness import tiny_model
-    from netsplit.migrate import DynamicSplit, Link
-    from netsplit.step2 import generate
+    from netsplit.migration.migrate import DynamicSplit, Link
+    from netsplit.migration.experiments import generate
 
     def workload():
         ids = [[5 + (r * 7 + i) % 80 for i in range(16)] for r in range(2)]
@@ -108,14 +108,14 @@ def test_moving_layers_mid_generation_keeps_outputs(tmp_path):
 
 def test_cap_rejects_infeasible_split():
     from netsplit.correctness import tiny_model
-    from netsplit.migrate import DynamicSplit, Link
+    from netsplit.migration.migrate import DynamicSplit, Link
     runner = DynamicSplit(tiny_model(), 16, ("cpu", "cpu"), max_layers_per_gpu=16)
     with pytest.raises(ValueError):
         runner.move(10, None, Link())
 
 
 def test_matmul_slowdown_slows_cpu_layers():
-    from netsplit.migrate import Slowdown
+    from netsplit.migration.migrate import Slowdown
     s = Slowdown("cpu", "matmul")
     s.set(64)
     assert s.buffers[0].shape == (64, 64)
@@ -129,8 +129,8 @@ def test_matmul_slowdown_slows_cpu_layers():
 
 def test_live_link_estimate_tracks_mid_request_change():
     from netsplit.correctness import tiny_model
-    from netsplit.migrate import DynamicSplit, Link
-    from netsplit.step2 import generate
+    from netsplit.migration.migrate import DynamicSplit, Link
+    from netsplit.migration.experiments import generate
 
     class Watch:  # dynamic (gets probes) but never moves
         name = "watch"
@@ -150,7 +150,7 @@ def test_live_link_estimate_tracks_mid_request_change():
 
 
 def test_static_policy_variant_shares_rule():
-    from netsplit.controller import POLICIES
+    from netsplit.migration.controller import POLICIES
     s = state(link_gbps=0.1, tokens_left=200)
     assert POLICIES["ours-static"]().decide(s) is None and POLICIES["ours-static"].name == "ours-static"
 

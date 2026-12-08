@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=netsplit-step2
+#SBATCH --job-name=netsplit-migration
 #SBATCH --account=edu
 #SBATCH --partition=burst
 #SBATCH --qos=burst
@@ -10,8 +10,8 @@
 #SBATCH --mem=48G
 #SBATCH --time=04:00:00
 # Usage (from the source directory):
-#   sbatch scripts/step2.sbatch 1.5B   # profile (if missing) + sweep + report
-#   sbatch scripts/step2.sbatch 0.5B --factors 2 --trials 2
+#   sbatch scripts/migration.sbatch 1.5B   # profile (if missing) + sweep + report
+#   sbatch scripts/migration.sbatch 0.5B --factors 2 --trials 2
 set -euo pipefail
 : "${SLURM_JOB_ID:?Submit with sbatch}"
 size=${1:?Model size: 1.5B or 0.5B}
@@ -27,8 +27,8 @@ nvidia-smi --query-gpu=index,name,memory.total --format=csv | tee "$out/gpus-$SL
 nvidia-smi topo -m >> "$out/gpus-$SLURM_JOB_ID.txt"
 git rev-parse HEAD > "$out/source-$SLURM_JOB_ID.txt" 2>/dev/null || true
 if [[ ! -f $out/profile.json ]]; then
-    "$py" -m netsplit.step2 profile --model "$model" --output "$out" "$@"
+    "$py" -m netsplit.migration profile --model "$model" --output "$out" "$@"
 fi
-"$py" -m netsplit.step2 sweep --model "$model" --output "$out" "$@"
-"$py" -m netsplit.step2 report --output "$out"
+"$py" -m netsplit.migration sweep --model "$model" --output "$out" "$@"
+"$py" -m netsplit.migration report --output "$out"
 echo NETSPLIT_STEP2_DONE

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-time Step 2 setup on Insomnia: venv + both Qwen checkpoints on scratch.
-# Run on the LOGIN node (compute nodes have no internet):  bash scripts/step2-setup.sh
+# Run on the LOGIN node (compute nodes have no internet):  bash scripts/migration-setup.sh
 # Large files are fetched as byte ranges (scripts/fetch-chunked.sh) because the
 # login node drops single transfers after ~390 MB.
 set -euo pipefail

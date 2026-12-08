@@ -38,7 +38,7 @@ def percentile(values, q):
 def load(path, dtype):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    from .runner import require_version
+    from ..runner import require_version
     require_version()
     tok = AutoTokenizer.from_pretrained(path, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(path, local_files_only=True, torch_dtype=getattr(torch, dtype),
@@ -51,7 +51,7 @@ def load(path, dtype):
 def setup(args):
     import torch
     from .migrate import DynamicSplit
-    from .workload import make_workload
+    from ..workload import make_workload
     if args.devices == "cuda" and torch.cuda.device_count() < 2:
         sys.exit("Two visible CUDA GPUs are required")
     devices = ("cuda:0", "cuda:1") if args.devices == "cuda" else ("cpu", "cpu")
@@ -420,7 +420,7 @@ def main(argv=None):
     args = parser().parse_args(argv)
     args.links = parse_links(args.links)
     if args.command == "report":
-        from .step2_report import dynamic_report, report
+        from .report import dynamic_report, report
         report(args.output)
         dynamic_report(args.output)  # no-op without scenario results
     elif args.command == "simulate":
@@ -430,7 +430,7 @@ def main(argv=None):
         profile(args)
     elif args.command == "scenarios":
         scenarios(args)
-        from .step2_report import dynamic_report
+        from .report import dynamic_report
         dynamic_report(args.output)
     elif args.command == "recalibrate":
         recalibrate(args)
