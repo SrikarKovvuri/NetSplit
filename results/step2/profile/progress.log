@@ -1,0 +1,70 @@
+correctness passed=True
+('none', 'none') alpha=0.0 k=0 step=18.32ms gpu0=None gpu1=16.563872867160374
+('none', 'none') alpha=0.0 k=4 step=18.77ms gpu0=2.615146659669422 gpu1=14.26212165469215
+('none', 'none') alpha=0.0 k=8 step=18.71ms gpu0=4.951422956254747 gpu1=11.865592381310842
+('none', 'none') alpha=0.0 k=12 step=18.69ms gpu0=7.26714513415382 gpu1=9.524885298713805
+('none', 'none') alpha=0.0 k=14 step=18.73ms gpu0=8.472880757044232 gpu1=8.36376276470366
+('none', 'none') alpha=0.0 k=16 step=18.72ms gpu0=9.649558370075528 gpu1=7.178213603912838
+('none', 'none') alpha=0.0 k=20 step=18.65ms gpu0=11.947176040165008 gpu1=4.813850425538563
+('none', 'none') alpha=0.0 k=24 step=18.62ms gpu0=14.25227835821727 gpu1=2.473082909508357
+('none', 'none') alpha=0.0 k=28 step=18.52ms gpu0=16.760384090363033 gpu1=None
+('mild', 'none') alpha=0.0 k=0 step=18.29ms gpu0=None gpu1=16.53612033904545
+('mild', 'none') alpha=0.0 k=4 step=20.75ms gpu0=2.534377652501303 gpu1=14.133320626758394
+('mild', 'none') alpha=0.0 k=8 step=20.73ms gpu0=4.94258593756055 gpu1=11.77816074613541
+('mild', 'none') alpha=0.0 k=12 step=20.32ms gpu0=8.353192662435864 gpu1=7.500079745338077
+('mild', 'none') alpha=0.0 k=14 step=20.80ms gpu0=8.460999186076815 gpu1=8.302713893708729
+('mild', 'none') alpha=0.0 k=16 step=20.70ms gpu0=10.58389837779696 gpu1=5.6693297794887
+('mild', 'none') alpha=0.0 k=20 step=20.17ms gpu0=12.85761727227105 gpu1=3.7754864881909085
+('mild', 'none') alpha=0.0 k=24 step=20.49ms gpu0=15.142426929776631 gpu1=1.8899047677479093
+('mild', 'none') alpha=0.0 k=28 step=20.74ms gpu0=17.606610858251177 gpu1=None
+('strong', 'none') alpha=0.0 k=0 step=18.54ms gpu0=None gpu1=16.782099860055105
+('strong', 'none') alpha=0.0 k=4 step=27.66ms gpu0=2.012511495559935 gpu1=11.208311338273306
+('strong', 'none') alpha=0.0 k=8 step=29.65ms gpu0=5.989716340625097 gpu1=9.297242921496194
+('strong', 'none') alpha=0.0 k=12 step=31.71ms gpu0=10.315330036102779 gpu1=7.552446955726261
+('strong', 'none') alpha=0.0 k=14 step=36.20ms gpu0=13.775766418093728 gpu1=6.600650166708325
+('strong', 'none') alpha=0.0 k=16 step=34.07ms gpu0=14.717489863198901 gpu1=5.657125064304897
+('strong', 'none') alpha=0.0 k=20 step=36.30ms gpu0=19.077475502377464 gpu1=3.773609657136221
+('strong', 'none') alpha=0.0 k=24 step=38.26ms gpu0=22.941591444469633 gpu1=1.8909861587342762
+('strong', 'none') alpha=0.0 k=28 step=39.51ms gpu0=27.116929553803942 gpu1=None
+('none', 'mild') alpha=0.0 k=0 step=20.60ms gpu0=None gpu1=18.304589135306223
+('none', 'mild') alpha=0.0 k=4 step=20.26ms gpu0=2.629025008943346 gpu1=15.736109733581543
+('none', 'mild') alpha=0.0 k=8 step=20.57ms gpu0=5.014466550615099 gpu1=13.482659582107786
+('none', 'mild') alpha=0.0 k=12 step=20.27ms gpu0=7.349392769828675 gpu1=10.934370525299556
+('none', 'mild') alpha=0.0 k=14 step=20.51ms gpu0=8.527530670166016 gpu1=9.318079978700668
+('none', 'mild') alpha=0.0 k=16 step=20.30ms gpu0=9.668820835295177 gpu1=8.409642635829865
+('none', 'mild') alpha=0.0 k=20 step=20.45ms gpu0=12.071757740444607 gpu1=5.992430232820057
+('none', 'mild') alpha=0.0 k=24 step=20.52ms gpu0=14.43945344289144 gpu1=3.036259057029845
+('none', 'mild') alpha=0.0 k=28 step=18.60ms gpu0=16.835174530271498 gpu1=None
+('none', 'strong') alpha=0.0 k=0 step=38.91ms gpu0=None gpu1=29.232787752908372
+('none', 'strong') alpha=0.0 k=4 step=31.54ms gpu0=2.6377366383870444 gpu1=25.821515643407427
+('none', 'strong') alpha=0.0 k=8 step=29.71ms gpu0=5.0209615419781395 gpu1=22.51981002565414
+('none', 'strong') alpha=0.0 k=12 step=28.44ms gpu0=7.40960000810169 gpu1=18.80412849547371
+('none', 'strong') alpha=0.0 k=14 step=27.73ms gpu0=8.584316480727423 gpu1=15.003139011443608
+('none', 'strong') alpha=0.0 k=16 step=26.30ms gpu0=9.67825618622795 gpu1=14.355354869176471
+('none', 'strong') alpha=0.0 k=20 step=24.35ms gpu0=11.990856609647237 gpu1=10.165383127000597
+('none', 'strong') alpha=0.0 k=24 step=22.58ms gpu0=14.535397620428176 gpu1=5.073182987788367
+('none', 'strong') alpha=0.0 k=28 step=18.65ms gpu0=16.892475461202956 gpu1=None
+('none', 'none') alpha=2.0 k=0 step=18.41ms gpu0=None gpu1=16.649351695227246
+('none', 'none') alpha=2.0 k=4 step=20.70ms gpu0=2.609114923174419 gpu1=11.800464236547077
+('none', 'none') alpha=2.0 k=8 step=20.87ms gpu0=5.007153798663427 gpu1=9.673550726875426
+('none', 'none') alpha=2.0 k=12 step=21.01ms gpu0=7.344405302925716 gpu1=7.514636168404231
+('none', 'none') alpha=2.0 k=14 step=21.06ms gpu0=8.508171217782158 gpu1=6.548676574040973
+('none', 'none') alpha=2.0 k=16 step=21.26ms gpu0=9.712537916879805 gpu1=5.578735767848908
+('none', 'none') alpha=2.0 k=20 step=21.80ms gpu0=11.983481376890152 gpu1=3.7682879955049544
+('none', 'none') alpha=2.0 k=24 step=22.24ms gpu0=14.31627735259041 gpu1=1.8856843104438177
+('none', 'none') alpha=2.0 k=28 step=18.77ms gpu0=17.006933878338526 gpu1=None
+('none', 'none') alpha=6.0 k=0 step=18.61ms gpu0=None gpu1=16.84977374001155
+('none', 'none') alpha=6.0 k=4 step=28.42ms gpu0=2.6223238271380227 gpu1=11.204842189001658
+('none', 'none') alpha=6.0 k=8 step=28.86ms gpu0=5.0136466934567405 gpu1=9.308439875405933
+('none', 'none') alpha=6.0 k=12 step=29.09ms gpu0=7.433939820244198 gpu1=7.429889535147046
+('none', 'none') alpha=6.0 k=14 step=29.27ms gpu0=8.579682032267252 gpu1=6.501352143666101
+('none', 'none') alpha=6.0 k=16 step=29.51ms gpu0=9.77156366620745 gpu1=5.571003406766861
+('none', 'none') alpha=6.0 k=20 step=30.00ms gpu0=12.117950015597874 gpu1=3.714179042785887
+('none', 'none') alpha=6.0 k=24 step=30.69ms gpu0=14.40430073511033 gpu1=1.888555165321108
+('none', 'none') alpha=6.0 k=28 step=18.80ms gpu0=17.03505721924797 gpu1=None
+move 1 layers: 7.7 ms
+move 2 layers: 15.3 ms
+move 4 layers: 30.5 ms
+move 8 layers: 60.8 ms
+move 14 layers: 106.5 ms
+cost model: decode step MAPE 8.20%, request MAPE 7.81%

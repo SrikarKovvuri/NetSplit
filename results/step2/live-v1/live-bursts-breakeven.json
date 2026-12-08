@@ -1,0 +1,1775 @@
+{
+  "scenario": "bursts-2",
+  "policy": "breakeven",
+  "detector": "cusum",
+  "total_s": 48.41500761033967,
+  "moves": 10,
+  "scale": 1.0,
+  "rows": [
+    {
+      "epoch": 0,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 14,
+      "k_end": 14,
+      "latency_s": 1.249290144070983,
+      "ttft_s": 0.0762780369259417,
+      "decode": {
+        "k": 14,
+        "steps": 63,
+        "step_ms": 18.612827351760295,
+        "gpu0_stage_ms": 8.447495627024818,
+        "gpu1_stage_ms": 8.276864975217789,
+        "handoff_ms": 0.09239263525084844,
+        "return_ms": 0.012679111094228805
+      },
+      "segments": [
+        {
+          "k": 14,
+          "steps": 63,
+          "step_ms": 18.612827351760295,
+          "gpu0_stage_ms": 8.447495627024818,
+          "gpu1_stage_ms": 8.276864975217789,
+          "handoff_ms": 0.09239263525084844,
+          "return_ms": 0.012679111094228805
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.0,
+        1.081227353728052
+      ],
+      "alpha_estimate_ms": 0.005251773370490414
+    },
+    {
+      "epoch": 1,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 14,
+      "k_end": 14,
+      "latency_s": 1.2463333164341748,
+      "ttft_s": 0.0777706722728908,
+      "decode": {
+        "k": 14,
+        "steps": 63,
+        "step_ms": 18.54218649751847,
+        "gpu0_stage_ms": 8.412730883038233,
+        "gpu1_stage_ms": 8.239394051688057,
+        "handoff_ms": 0.09409726978767485,
+        "return_ms": 0.012421587334265785
+      },
+      "segments": [
+        {
+          "k": 14,
+          "steps": 63,
+          "step_ms": 18.54218649751847,
+          "gpu0_stage_ms": 8.412730883038233,
+          "gpu1_stage_ms": 8.239394051688057,
+          "handoff_ms": 0.09409726978767485,
+          "return_ms": 0.012421587334265785
+        }
+      ],
+      "moves": [
+        {
+          "from": 14,
+          "to": 20,
+          "seconds": 0.045071640983223915,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9892623801797576,
+        1.081227353728052
+      ],
+      "alpha_estimate_ms": 0.00597532875892211
+    },
+    {
+      "epoch": 2,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 1.2508077761158347,
+      "ttft_s": 0.07897933572530746,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 18.593792877500018,
+        "gpu0_stage_ms": 11.923696230328272,
+        "gpu1_stage_ms": 4.7801229688856335,
+        "handoff_ms": 0.09466666704605496,
+        "return_ms": 0.012849269848730829
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 18.593792877500018,
+          "gpu0_stage_ms": 11.923696230328272,
+          "gpu1_stage_ms": 4.7801229688856335,
+          "handoff_ms": 0.09466666704605496,
+          "return_ms": 0.012849269848730829
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9892623801797576,
+        1.1569566603813273
+      ],
+      "alpha_estimate_ms": 0.006473868645344686
+    },
+    {
+      "epoch": 3,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 1.2505896310321987,
+      "ttft_s": 0.07797372993081808,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 18.606536075591094,
+        "gpu0_stage_ms": 11.932947855147104,
+        "gpu1_stage_ms": 4.78442923227946,
+        "handoff_ms": 0.09418565046692652,
+        "return_ms": 0.012454095222647227
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 18.606536075591094,
+          "gpu0_stage_ms": 11.932947855147104,
+          "gpu1_stage_ms": 4.78442923227946,
+          "handoff_ms": 0.09418565046692652,
+          "return_ms": 0.012454095222647227
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9892623801797576,
+        1.1569566603813273
+      ],
+      "alpha_estimate_ms": 0.006035773042738665
+    },
+    {
+      "epoch": 4,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 2.434735835995525,
+      "ttft_s": 0.14954876992851496,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 36.266095891949675,
+        "gpu0_stage_ms": 19.089935726589626,
+        "gpu1_stage_ms": 3.7731042475927445,
+        "handoff_ms": 6.642515810709151,
+        "return_ms": 0.012332698404197656
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 36.266095891949675,
+          "gpu0_stage_ms": 19.089935726589626,
+          "gpu1_stage_ms": 3.7731042475927445,
+          "handoff_ms": 6.642515810709151,
+          "return_ms": 0.012332698404197656
+        }
+      ],
+      "moves": [
+        {
+          "from": 20,
+          "to": 8,
+          "seconds": 0.09158666292205453,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.5950289964064697,
+        0.9452306281225769
+      ],
+      "alpha_estimate_ms": 3.280140154754626
+    },
+    {
+      "epoch": 5,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 2.003584820777178,
+      "ttft_s": 0.11461235163733363,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 29.977075851684997,
+        "gpu0_stage_ms": 6.0905473043048195,
+        "gpu1_stage_ms": 9.274105389912924,
+        "handoff_ms": 6.791602308787997,
+        "return_ms": 0.012399746090291984
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 29.977075851684997,
+          "gpu0_stage_ms": 6.0905473043048195,
+          "gpu1_stage_ms": 9.274105389912924,
+          "handoff_ms": 6.791602308787997,
+          "return_ms": 0.012399746090291984
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.2359982930564963,
+        0.8407272035839648
+      ],
+      "alpha_estimate_ms": 3.3547169276370963
+    },
+    {
+      "epoch": 6,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2717226217500865,
+      "ttft_s": 0.08859964786097407,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.77325644627923,
+        "gpu0_stage_ms": 4.9944218378218395,
+        "gpu1_stage_ms": 11.88307353428432,
+        "handoff_ms": 0.09639009502198961,
+        "return_ms": 0.012708571488185534
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.77325644627923,
+          "gpu0_stage_ms": 4.9944218378218395,
+          "gpu1_stage_ms": 11.88307353428432,
+          "handoff_ms": 0.09639009502198961,
+          "return_ms": 0.012708571488185534
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.0039819509545367,
+        1.060141783200929
+      ],
+      "alpha_estimate_ms": 0.007265233453039365
+    },
+    {
+      "epoch": 7,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2446696236729622,
+      "ttft_s": 0.07947147497907281,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.488781674513742,
+        "gpu0_stage_ms": 4.914502098446801,
+        "gpu1_stage_ms": 11.68263364216638,
+        "handoff_ms": 0.09551085709106355,
+        "return_ms": 0.012591746088767808
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.488781674513742,
+          "gpu0_stage_ms": 4.914502098446801,
+          "gpu1_stage_ms": 11.68263364216638,
+          "handoff_ms": 0.09551085709106355,
+          "return_ms": 0.012591746088767808
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.0039819509545367,
+        1.060141783200929
+      ],
+      "alpha_estimate_ms": 0.0067672017878674705
+    },
+    {
+      "epoch": 8,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2491349983029068,
+      "ttft_s": 0.07873252592980862,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.571317846339845,
+        "gpu0_stage_ms": 4.934262873634459,
+        "gpu1_stage_ms": 11.744588700551835,
+        "handoff_ms": 0.09591720655323967,
+        "return_ms": 0.01298082544512692
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.571317846339845,
+          "gpu0_stage_ms": 4.934262873634459,
+          "gpu1_stage_ms": 11.744588700551835,
+          "handoff_ms": 0.09591720655323967,
+          "return_ms": 0.01298082544512692
+        }
+      ],
+      "moves": [
+        {
+          "from": 8,
+          "to": 20,
+          "seconds": 0.09004709776490927,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9891545446685223,
+        1.045886730503337
+      ],
+      "alpha_estimate_ms": 0.007164916197135085
+    },
+    {
+      "epoch": 9,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 1.2468122490681708,
+      "ttft_s": 0.0785268940962851,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 18.53781696852474,
+        "gpu0_stage_ms": 11.894677873641726,
+        "gpu1_stage_ms": 4.7508540910387795,
+        "handoff_ms": 0.09845942873803396,
+        "return_ms": 0.012385523818906338
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 18.53781696852474,
+          "gpu0_stage_ms": 11.894677873641726,
+          "gpu1_stage_ms": 4.7508540910387795,
+          "handoff_ms": 0.09845942873803396,
+          "return_ms": 0.012385523818906338
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9891545446685223,
+        1.1508028687544702
+      ],
+      "alpha_estimate_ms": 0.008138376476421938
+    },
+    {
+      "epoch": 10,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 2.427043369039893,
+      "ttft_s": 0.14586025709286332,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 36.20264330317104,
+        "gpu0_stage_ms": 19.041895154922727,
+        "gpu1_stage_ms": 3.766139439174107,
+        "handoff_ms": 6.617675690423875,
+        "return_ms": 0.012413460347387526
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 36.20264330317104,
+          "gpu0_stage_ms": 19.041895154922727,
+          "gpu1_stage_ms": 3.766139439174107,
+          "handoff_ms": 6.617675690423875,
+          "return_ms": 0.012413460347387526
+        }
+      ],
+      "moves": [
+        {
+          "from": 20,
+          "to": 8,
+          "seconds": 0.09164558490738273,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.5909615066704983,
+        0.9437662747587913
+      ],
+      "alpha_estimate_ms": 3.2677604755835827
+    },
+    {
+      "epoch": 11,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 2.0068316222168505,
+      "ttft_s": 0.11154170800000429,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 30.077383979149754,
+        "gpu0_stage_ms": 6.362042419494144,
+        "gpu1_stage_ms": 9.267016183762323,
+        "handoff_ms": 6.762868858519054,
+        "return_ms": 0.012440380965551686
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 30.077383979149754,
+          "gpu0_stage_ms": 6.362042419494144,
+          "gpu1_stage_ms": 9.267016183762323,
+          "handoff_ms": 6.762868858519054,
+          "return_ms": 0.012440380965551686
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.293465531480297,
+        0.8401310003720904
+      ],
+      "alpha_estimate_ms": 3.3403705199402545
+    },
+    {
+      "epoch": 12,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2527355318889022,
+      "ttft_s": 0.09131422312930226,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.428851214666214,
+        "gpu0_stage_ms": 4.901783375512986,
+        "gpu1_stage_ms": 11.639647514101059,
+        "handoff_ms": 0.09475758719065833,
+        "return_ms": 0.012416507900943832
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.428851214666214,
+          "gpu0_stage_ms": 4.901783375512986,
+          "gpu1_stage_ms": 11.639647514101059,
+          "handoff_ms": 0.09475758719065833,
+          "return_ms": 0.012416507900943832
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9843732128856962,
+        1.039669621437831
+      ],
+      "alpha_estimate_ms": 0.006302947743752871
+    },
+    {
+      "epoch": 13,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2410648609511554,
+      "ttft_s": 0.07990341819822788,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.424616860491888,
+        "gpu0_stage_ms": 4.897385650210911,
+        "gpu1_stage_ms": 11.636780708555191,
+        "handoff_ms": 0.09734654048132518,
+        "return_ms": 0.01274260315334513
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.424616860491888,
+          "gpu0_stage_ms": 4.897385650210911,
+          "gpu1_stage_ms": 11.636780708555191,
+          "handoff_ms": 0.09734654048132518,
+          "return_ms": 0.01274260315334513
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9843732128856962,
+        1.039669621437831
+      ],
+      "alpha_estimate_ms": 0.007760472015286948
+    },
+    {
+      "epoch": 14,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2485968521796167,
+      "ttft_s": 0.08006428508087993,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.54163220536614,
+        "gpu0_stage_ms": 4.926668182251945,
+        "gpu1_stage_ms": 11.724856921604701,
+        "handoff_ms": 0.09473879398807647,
+        "return_ms": 0.012747682483186798
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.54163220536614,
+          "gpu0_stage_ms": 4.926668182251945,
+          "gpu1_stage_ms": 11.724856921604701,
+          "handoff_ms": 0.09473879398807647,
+          "return_ms": 0.012747682483186798
+        }
+      ],
+      "moves": [
+        {
+          "from": 8,
+          "to": 20,
+          "seconds": 0.09013020619750023,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9843732128856962,
+        1.039669621437831
+      ],
+      "alpha_estimate_ms": 0.006459138433583425
+    },
+    {
+      "epoch": 15,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 1.2435055347159505,
+      "ttft_s": 0.07830356899648905,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 18.48885113935149,
+        "gpu0_stage_ms": 11.86138872116331,
+        "gpu1_stage_ms": 4.738413243066697,
+        "handoff_ms": 0.09610971406338707,
+        "return_ms": 0.012327619000441499
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 18.48885113935149,
+          "gpu0_stage_ms": 11.86138872116331,
+          "gpu1_stage_ms": 4.738413243066697,
+          "handoff_ms": 0.09610971406338707,
+          "return_ms": 0.012327619000441499
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9843732128856962,
+        1.0963409037393081
+      ],
+      "alpha_estimate_ms": 0.006934566729866077
+    },
+    {
+      "epoch": 16,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 2.420453665778041,
+      "ttft_s": 0.1453426000662148,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 36.10626161689796,
+        "gpu0_stage_ms": 19.014008870200506,
+        "gpu1_stage_ms": 3.763859798037817,
+        "handoff_ms": 6.601114416879321,
+        "return_ms": 0.012290031693521001
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 36.10626161689796,
+          "gpu0_stage_ms": 19.014008870200506,
+          "gpu1_stage_ms": 3.763859798037817,
+          "handoff_ms": 6.601114416879321,
+          "return_ms": 0.012290031693521001
+        }
+      ],
+      "moves": [
+        {
+          "from": 20,
+          "to": 8,
+          "seconds": 0.09161787293851376,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.1561542676789192,
+        0.9432869794263857
+      ],
+      "alpha_estimate_ms": 3.2594181244843727
+    },
+    {
+      "epoch": 17,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.9996540970169008,
+      "ttft_s": 0.11498427111655474,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 29.908856110913412,
+        "gpu0_stage_ms": 6.351193897307865,
+        "gpu1_stage_ms": 9.275799887520927,
+        "handoff_ms": 6.7016137138245595,
+        "return_ms": 0.012569396815721005
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 29.908856110913412,
+          "gpu0_stage_ms": 6.351193897307865,
+          "gpu1_stage_ms": 9.275799887520927,
+          "handoff_ms": 6.7016137138245595,
+          "return_ms": 0.012569396815721005
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.2911692300879494,
+        0.8408697110657537
+      ],
+      "alpha_estimate_ms": 3.309807455518092
+    },
+    {
+      "epoch": 18,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.263312578201294,
+      "ttft_s": 0.09012442594394088,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.6154255347829,
+        "gpu0_stage_ms": 4.945207868303571,
+        "gpu1_stage_ms": 11.78113165355864,
+        "handoff_ms": 0.0927222857163066,
+        "return_ms": 0.012601904748451142
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.6154255347829,
+          "gpu0_stage_ms": 4.945207868303571,
+          "gpu1_stage_ms": 11.78113165355864,
+          "handoff_ms": 0.0927222857163066,
+          "return_ms": 0.012601904748451142
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9935648540645402,
+        1.0515684570171488
+      ],
+      "alpha_estimate_ms": 0.005377995430330662
+    },
+    {
+      "epoch": 19,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2464102027006447,
+      "ttft_s": 0.07872540270909667,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.528251383926662,
+        "gpu0_stage_ms": 4.927107031383212,
+        "gpu1_stage_ms": 11.711161356123666,
+        "handoff_ms": 0.09408253998983473,
+        "return_ms": 0.012619174632524688
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.528251383926662,
+          "gpu0_stage_ms": 4.927107031383212,
+          "gpu1_stage_ms": 11.711161356123666,
+          "handoff_ms": 0.09408253998983473,
+          "return_ms": 0.012619174632524688
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9935648540645402,
+        1.0515684570171488
+      ],
+      "alpha_estimate_ms": 0.0060667575091315025
+    },
+    {
+      "epoch": 20,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2465077587403357,
+      "ttft_s": 0.07962643075734377,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.515495465151847,
+        "gpu0_stage_ms": 4.928967135293143,
+        "gpu1_stage_ms": 11.697981955513121,
+        "handoff_ms": 0.0953889527018108,
+        "return_ms": 0.012608507958551248
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.515495465151847,
+          "gpu0_stage_ms": 4.928967135293143,
+          "gpu1_stage_ms": 11.697981955513121,
+          "handoff_ms": 0.0953889527018108,
+          "return_ms": 0.012608507958551248
+        }
+      ],
+      "moves": [
+        {
+          "from": 8,
+          "to": 20,
+          "seconds": 0.08974045282229781,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9935648540645402,
+        1.0515684570171488
+      ],
+      "alpha_estimate_ms": 0.006714630528132817
+    },
+    {
+      "epoch": 21,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 1.2583837313577533,
+      "ttft_s": 0.078980659134686,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 18.714301251170653,
+        "gpu0_stage_ms": 11.998468626113166,
+        "gpu1_stage_ms": 4.826374114505828,
+        "handoff_ms": 0.0937615240377093,
+        "return_ms": 0.012630857128117765
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 18.714301251170653,
+          "gpu0_stage_ms": 11.998468626113166,
+          "gpu1_stage_ms": 4.826374114505828,
+          "handoff_ms": 0.0937615240377093,
+          "return_ms": 0.012630857128117765
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9935648540645402,
+        1.1666809796442432
+      ],
+      "alpha_estimate_ms": 0.005912090780865327
+    },
+    {
+      "epoch": 22,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 2.4145542178303003,
+      "ttft_s": 0.15035662008449435,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 35.93293983962328,
+        "gpu0_stage_ms": 18.553210455273824,
+        "gpu1_stage_ms": 3.7666925664932007,
+        "handoff_ms": 6.585361291491796,
+        "return_ms": 0.012287999976367231
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 35.93293983962328,
+          "gpu0_stage_ms": 18.553210455273824,
+          "gpu1_stage_ms": 3.7666925664932007,
+          "handoff_ms": 6.585361291491796,
+          "return_ms": 0.012287999976367231
+        }
+      ],
+      "moves": [
+        {
+          "from": 20,
+          "to": 8,
+          "seconds": 0.09156777709722519,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.5495856459973465,
+        0.9438825699677375
+      ],
+      "alpha_estimate_ms": 3.2515405459320332
+    },
+    {
+      "epoch": 23,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.993073842022568,
+      "ttft_s": 0.11833280511200428,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 29.75106517976475,
+        "gpu0_stage_ms": 6.020546020023406,
+        "gpu1_stage_ms": 9.271614407736157,
+        "handoff_ms": 6.758326855916826,
+        "return_ms": 0.012554666633525538
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 29.75106517976475,
+          "gpu0_stage_ms": 6.020546020023406,
+          "gpu1_stage_ms": 9.271614407736157,
+          "handoff_ms": 6.758326855916826,
+          "return_ms": 0.012554666633525538
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.2211811554038834,
+        0.8405177116404439
+      ],
+      "alpha_estimate_ms": 3.3381566614731275
+    },
+    {
+      "epoch": 24,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2632488659583032,
+      "ttft_s": 0.09424934023991227,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.548964848002743,
+        "gpu0_stage_ms": 4.925268801431807,
+        "gpu1_stage_ms": 11.730695088704428,
+        "handoff_ms": 0.09675682584444682,
+        "return_ms": 0.012441396861085816
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.548964848002743,
+          "gpu0_stage_ms": 4.925268801431807,
+          "gpu1_stage_ms": 11.730695088704428,
+          "handoff_ms": 0.09675682584444682,
+          "return_ms": 0.012441396861085816
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9893443615187766,
+        1.047326734978999
+      ],
+      "alpha_estimate_ms": 0.007315011550718111
+    },
+    {
+      "epoch": 25,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2529137921519578,
+      "ttft_s": 0.07956326007843018,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.618207033132276,
+        "gpu0_stage_ms": 4.94433267532833,
+        "gpu1_stage_ms": 11.783148220607213,
+        "handoff_ms": 0.09508419060517871,
+        "return_ms": 0.012684698453143475
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.618207033132276,
+          "gpu0_stage_ms": 4.94433267532833,
+          "gpu1_stage_ms": 11.783148220607213,
+          "handoff_ms": 0.09508419060517871,
+          "return_ms": 0.012684698453143475
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9893443615187766,
+        1.047326734978999
+      ],
+      "alpha_estimate_ms": 0.006600344727112885
+    },
+    {
+      "epoch": 26,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 8,
+      "k_end": 8,
+      "latency_s": 1.2497315448708832,
+      "ttft_s": 0.07934966217726469,
+      "decode": {
+        "k": 8,
+        "steps": 63,
+        "step_ms": 18.57104730452337,
+        "gpu0_stage_ms": 4.932543512374636,
+        "gpu1_stage_ms": 11.749763034638905,
+        "handoff_ms": 0.09418514335439318,
+        "return_ms": 0.012760380977794292
+      },
+      "segments": [
+        {
+          "k": 8,
+          "steps": 63,
+          "step_ms": 18.57104730452337,
+          "gpu0_stage_ms": 4.932543512374636,
+          "gpu1_stage_ms": 11.749763034638905,
+          "handoff_ms": 0.09418514335439318,
+          "return_ms": 0.012760380977794292
+        }
+      ],
+      "moves": [
+        {
+          "from": 8,
+          "to": 20,
+          "seconds": 0.09001675993204117,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9893443615187766,
+        1.047326734978999
+      ],
+      "alpha_estimate_ms": 0.006188662364045527
+    },
+    {
+      "epoch": 27,
+      "condition": {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 1.2527621029876173,
+      "ttft_s": 0.07942355377599597,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 18.617791892398916,
+        "gpu0_stage_ms": 11.946873437790643,
+        "gpu1_stage_ms": 4.779268083118257,
+        "handoff_ms": 0.09544888919308073,
+        "return_ms": 0.01260546027194886
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 18.617791892398916,
+          "gpu0_stage_ms": 11.946873437790643,
+          "gpu1_stage_ms": 4.779268083118257,
+          "handoff_ms": 0.09544888919308073,
+          "return_ms": 0.01260546027194886
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        0.9893443615187766,
+        1.0846791313388648
+      ],
+      "alpha_estimate_ms": 0.006743074930466585
+    },
+    {
+      "epoch": 28,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 2.4041273687034845,
+      "ttft_s": 0.14319592667743564,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 35.88087133885849,
+        "gpu0_stage_ms": 18.523486909412203,
+        "gpu1_stage_ms": 3.764718214670817,
+        "handoff_ms": 6.571548969026596,
+        "return_ms": 0.01236012705143482
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 35.88087133885849,
+          "gpu0_stage_ms": 18.523486909412203,
+          "gpu1_stage_ms": 3.764718214670817,
+          "handoff_ms": 6.571548969026596,
+          "return_ms": 0.01236012705143482
+        }
+      ],
+      "moves": [],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.1081466767283807,
+        0.943467461818507
+      ],
+      "alpha_estimate_ms": 3.244670448236967
+    },
+    {
+      "epoch": 29,
+      "condition": {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      "k": 20,
+      "k_end": 20,
+      "latency_s": 2.4193140431307256,
+      "ttft_s": 0.15719775203615427,
+      "decode": {
+        "k": 20,
+        "steps": 63,
+        "step_ms": 35.89988777059175,
+        "gpu0_stage_ms": 18.533464855617947,
+        "gpu1_stage_ms": 3.7753026069156705,
+        "handoff_ms": 6.581141865442669,
+        "return_ms": 0.01237180945833051
+      },
+      "segments": [
+        {
+          "k": 20,
+          "steps": 63,
+          "step_ms": 35.89988777059175,
+          "gpu0_stage_ms": 18.533464855617947,
+          "gpu1_stage_ms": 3.7753026069156705,
+          "handoff_ms": 6.581141865442669,
+          "return_ms": 0.01237180945833051
+        }
+      ],
+      "moves": [
+        {
+          "from": 20,
+          "to": 8,
+          "seconds": 0.09167695511132479,
+          "forced": false,
+          "when": "end"
+        }
+      ],
+      "output_sha256": "1602a664041d0391a57ddd843e686a845d3607d1b03cee4bdd64a6854bcbbda2",
+      "sigma_estimate": [
+        1.547913829423477,
+        0.943467461818507
+      ],
+      "alpha_estimate_ms": 3.2494727376484516
+    }
+  ],
+  "scenario_spec": {
+    "name": "bursts-2",
+    "epochs": [
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "none",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      },
+      {
+        "contend": [
+          "strong",
+          "none"
+        ],
+        "alpha_ms": 0.0,
+        "cap": [
+          20,
+          20
+        ]
+      }
+    ]
+  }
+}

@@ -26,6 +26,9 @@ and [preview](results/preview/README.md) results remain separate historical
 campaigns. No hardware profiles were merged. CPU fixtures are software tests,
 not measurements of Qwen 1.5B accuracy or GPU performance.
 
+Step 2 (adaptive repartitioning: movable splits, migration, decision rules,
+simulator and live runs) is in `src/netsplit/step2`; see [Step 2 results](results/step2/README.md).
+
 ## Entry points
 
 Python 3.10+, CUDA-enabled PyTorch 2.5 or later, and **Transformers 4.46.3**.
